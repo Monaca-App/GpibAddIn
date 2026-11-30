@@ -27,10 +27,13 @@ TITLE, "AG_3458A"
 ; 計測開始前に1回実行し、以降の測定コマンドの高速な繰り返し実行を可能にする
 ; ==============================================================================
 COMMAND, "INIT"
+,PARAM, "INIT_CMD", List, "初期化コマンド", "RESET;END ALWAYS;OFORMAT ASCII;TRIG HOLD", "PRESET NORM;END ALWAYS;OFORMAT ASCII;TRIG HOLD"
+,PARAM, "SEND_INIT", List, "初期化コマンド送信", "ON", "OFF"
 ,SEQUENCE, 10, Gpib_Open
 ,SEQUENCE, 20, Gpib_Init
-,SEQUENCE, 30, Gpib_Send, "RESET;END ALWAYS;OFORMAT ASCII;TRIG HOLD"
-,SEQUENCE, 40, Exit
+,SEQUENCE, 25, Judge, EQU, "$SEND_INIT$", "ON", #SKIP_INIT#
+,SEQUENCE, 30, Gpib_Send, "$INIT_CMD$"
+,SEQUENCE, #SKIP_INIT#, Exit
 
 ; ==============================================================================
 ; 2. 直流電圧測定コマンド (DCV)

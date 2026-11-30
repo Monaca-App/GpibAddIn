@@ -1,27 +1,27 @@
+ï»¿; ==============================================================================
+; Common.Core.Commands Sample: Excel ãƒ‰ãƒ¡ã‚¤ãƒ³ (å…¨9ã‚³ãƒžãƒ³ãƒ‰ç¶²ç¾…)
+; å¯¾è±¡: Excel_Loop / Excel_Next / Excel_Wait / Excel_Judge / Excel_Jump
+;       Excel_Select / Excel_Break / Excel_Msg_Box / Excel_Exit
 ; ==============================================================================
-; Common.Core.Commands Sample: Excel ƒhƒƒCƒ“ (‘S8ƒRƒ}ƒ“ƒh–Ô—…)
-; ‘ÎÛ: Excel_Loop / Excel_Next / Excel_Wait / Excel_Judge / Excel_Jump
-;       Excel_Break / Excel_Msg_Box / Excel_Exit
-; ==============================================================================
-TITLE, "Core Excel ƒV[ƒg‡˜§ŒäƒTƒ“ƒvƒ‹"
+TITLE, "Core Excel ã‚·ãƒ¼ãƒˆé †åºåˆ¶å¾¡ã‚µãƒ³ãƒ—ãƒ«"
 
 COMMAND, "EX_LOOP_START"
-,PARAM, LOOP_CNT, Text, "”½•œ‰ñ”", "3"
-,PARAM, EXIT_TARGET, Text, "’EoæƒZƒ‹", ""
-,SEQUENCE, 10, Excel_Loop, "$LOOP_CNT$", "2"
+,PARAM, LOOP_CNT, Text, "åå¾©å›žæ•°", "3"
+,PARAM, EXIT_TARGET, Text, "è„±å‡ºå…ˆã‚»ãƒ«", ""
+,SEQUENCE, 10, Excel_Loop, "$LOOP_CNT$", "EXIT_TARGET"
 ,SEQUENCE, 20, Exit
 
 COMMAND, "EX_WAIT"
-,PARAM, WAIT_MS, Text, "‘Ò‹@ŽžŠÔ(ms)", "300"
+,PARAM, WAIT_MS, Text, "å¾…æ©Ÿæ™‚é–“(ms)", "300"
 ,SEQUENCE, 10, Excel_Wait, "$WAIT_MS$"
 ,SEQUENCE, 20, Exit
 
 COMMAND, "EX_JUDGE"
-,PARAM, COND, List, "”äŠrðŒ", "GTE", "EQU", "NEQ", "GT", "LT", "LTE"
-,PARAM, VAL1, Text, "”äŠr’l1", "10"
-,PARAM, VAL2, Text, "”äŠr’l2", "5"
-,PARAM, FALSE_TARGET, Text, "•s¬—§ŽžƒWƒƒƒ“ƒvæ", ""
-,SEQUENCE, 10, Excel_Judge, "$COND$", "$VAL1$", "$VAL2$", "4"
+,PARAM, COND, List, "æ¯”è¼ƒæ¡ä»¶", "GTE", "EQU", "NEQ", "GT", "LT", "LTE"
+,PARAM, VAL1, Text, "æ¯”è¼ƒå€¤1", "10"
+,PARAM, VAL2, Text, "æ¯”è¼ƒå€¤2", "5"
+,PARAM, FALSE_TARGET, Text, "ä¸æˆç«‹æ™‚ã‚¸ãƒ£ãƒ³ãƒ—å…ˆ", ""
+,SEQUENCE, 10, Excel_Judge, "$COND$", "$VAL1$", "$VAL2$", "FALSE_TARGET"
 ,SEQUENCE, 20, Exit
 
 COMMAND, "EX_LOOP_NEXT"
@@ -29,26 +29,34 @@ COMMAND, "EX_LOOP_NEXT"
 ,SEQUENCE, 20, Exit
 
 COMMAND, "EX_MSGBOX", "RESULT_DATA"
-,PARAM, MSG_TEXT, Text, "Šm”FƒƒbƒZ[ƒW", "ƒ‹[ƒv‚ªŠ®—¹‚µ‚Ü‚µ‚½BI—¹ƒXƒeƒbƒv‚Öi‚Ý‚Ü‚·‚©H"
-,PARAM, TITLE_TEXT, Text, "ƒ^ƒCƒgƒ‹", "Core Excel ƒTƒ“ƒvƒ‹"
-,PARAM, BTN_TYPE, List, "ƒ{ƒ^ƒ“Ží•Ê", "OKCancel", "YesNo", "OK"
-,PARAM, CANCEL_TARGET, Text, "ƒLƒƒƒ“ƒZƒ‹ŽžƒWƒƒƒ“ƒvæ", ""
-,PARAM, RESULT_DATA, Text, "‘I‘ðŒ‹‰Ê", ""
-,SEQUENCE, 10, Excel_Msg_Box, "$MSG_TEXT$", "$TITLE_TEXT$", "$BTN_TYPE$", "RESULT_DATA", "4"
+,PARAM, MSG_TEXT, Text, "ç¢ºèªãƒ¡ãƒƒã‚»ãƒ¼ã‚¸", "ãƒ«ãƒ¼ãƒ—ãŒå®Œäº†ã—ã¾ã—ãŸã€‚çµ‚äº†ã‚¹ãƒ†ãƒƒãƒ—ã¸é€²ã¿ã¾ã™ã‹ï¼Ÿ"
+,PARAM, TITLE_TEXT, Text, "ã‚¿ã‚¤ãƒˆãƒ«", "Core Excel ã‚µãƒ³ãƒ—ãƒ«"
+,PARAM, BTN_TYPE, List, "ãƒœã‚¿ãƒ³ç¨®åˆ¥", "OKCancel", "YesNo", "OK"
+,PARAM, CANCEL_TARGET, Text, "ã‚­ãƒ£ãƒ³ã‚»ãƒ«æ™‚ã‚¸ãƒ£ãƒ³ãƒ—å…ˆ", ""
+,PARAM, RESULT_DATA, Text, "é¸æŠžçµæžœ", ""
+,SEQUENCE, 10, Excel_Msg_Box, "$MSG_TEXT$", "$TITLE_TEXT$", "$BTN_TYPE$", "RESULT_DATA", "CANCEL_TARGET"
 ,SEQUENCE, 20, Exit
 
 COMMAND, "EX_JUMP"
-,PARAM, JUMP_TARGET, Text, "ƒWƒƒƒ“ƒvæƒZƒ‹", ""
-,SEQUENCE, 10, Excel_Jump, "1"
+,PARAM, JUMP_TARGET, Text, "ã‚¸ãƒ£ãƒ³ãƒ—å…ˆã‚»ãƒ«", ""
+,SEQUENCE, 10, Excel_Jump, "JUMP_TARGET"
+,SEQUENCE, 20, Exit
+
+COMMAND, "EX_SELECT"
+,PARAM, SELECT_NO, Text, "é¸æŠžç•ªå·(1-3)", "1"
+,PARAM, DEST_1, Text, "ã‚¸ãƒ£ãƒ³ãƒ—å…ˆ1", ""
+,PARAM, DEST_2, Text, "ã‚¸ãƒ£ãƒ³ãƒ—å…ˆ2", ""
+,PARAM, DEST_3, Text, "ã‚¸ãƒ£ãƒ³ãƒ—å…ˆ3", ""
+,SEQUENCE, 10, Excel_Select, "$SELECT_NO$", "DEST_1", "DEST_2", "DEST_3"
 ,SEQUENCE, 20, Exit
 
 COMMAND, "EX_BREAK"
-,PARAM, BREAK_TARGET, Text, "’EoæƒZƒ‹", ""
-,SEQUENCE, 10, Excel_Break, "1"
+,PARAM, BREAK_TARGET, Text, "è„±å‡ºå…ˆã‚»ãƒ«", ""
+,SEQUENCE, 10, Excel_Break, "BREAK_TARGET"
 ,SEQUENCE, 20, Exit
 
 COMMAND, "EX_EXIT"
-,PARAM, END_MSG, Text, "I—¹ƒƒbƒZ[ƒW", "Š®—¹"
-,PARAM, ERR_CODE, Text, "I—¹ƒR[ƒh", "0"
+,PARAM, END_MSG, Text, "çµ‚äº†ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸", "å®Œäº†"
+,PARAM, ERR_CODE, Text, "çµ‚äº†ã‚³ãƒ¼ãƒ‰", "0"
 ,SEQUENCE, 10, Excel_Exit, "$END_MSG$", "$ERR_CODE$"
 ,SEQUENCE, 20, Exit

@@ -1,0 +1,131 @@
+; ==============================================================================
+; GPIB Macro Script
+; 生成AI: Antigravity (Gemini)
+; 対象機器: Keysight Technologies (Agilent) E3631A Triple Output DC Power Supply (3出力 直流安定化電源)
+; 機器名称: KS_E3631A
+; 準拠マニュアル: Keysight E3631A Triple Output DC Power Supply User's Guide (E3631-90002) (https://www.keysight.com/find/E3631A)
+; 作成日: 2026-11-26
+; ==============================================================================
+TITLE, "KS_E3631A"
+,DEVICEBOARD, 0 ; GPIBボード番号
+,DEVICEADDRESS1ST, 5 ; プライマリアドレス(既定値:5)
+,DEVICEADDRESS2ND, -1 ; セカンダリアドレス(不使用)
+,DELIMITER, LF ; デリミタ設定(LF)
+,EOI, true ; EOI送出あり
+,SERIALSTATUS, 1, "未使用"
+,SERIALSTATUS, 2, "未使用"
+,SERIALSTATUS, 3, "未使用"
+,SERIALSTATUS, 4, "クエスチョナブルサマリ(QUES)"
+,SERIALSTATUS, 5, "メッセージあり(MAV)"
+,SERIALSTATUS, 6, "標準イベントサマリ(ESB)"
+,SERIALSTATUS, 7, "サービスリクエスト(RQS/MSS)"
+,SERIALSTATUS, 8, "未使用"
+
+; ==============================================================================
+; 通信オープン・機器初期化コマンド (INIT)
+; 計測開始前に1回実行し、以降の測定・制御コマンドの高速な繰り返し実行を可能にする
+; ==============================================================================
+COMMAND, "INIT"
+,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;:OUTPut OFF", "*RST;*CLS;:OUTPut OFF"
+,PARAM, "SEND_INIT", List, "初期化コマンド送信", "ON", "OFF"
+,SEQUENCE, 10, Gpib_Open
+,SEQUENCE, 20, Gpib_Init
+,SEQUENCE, 25, Judge, EQU, "$SEND_INIT$", "ON", #SKIP_INIT#
+,SEQUENCE, 30, Gpib_Send, "$INIT_CMD$"
+,SEQUENCE, #SKIP_INIT#, Exit
+
+; ==============================================================================
+; 出力電圧測定コマンド (MEAS_VOLT)
+; 単発測定(COUNT=1)と連続測定を統合し、規定回数到達時はWaitをスキップして即時終了する
+; ==============================================================================
+COMMAND, "MEAS_VOLT", "RESULT_DATA"
+,PARAM, "CHANNEL", List, "測定チャネル", "P6V", "P25V", "N25V"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100", "500", "1000"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000", "5000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+5.000120E+00"
+; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Gpib_Send, "INSTrument:SELect $CHANNEL$"
+,SEQUENCE, 30, Param_Set, "MEAS_VOLT", "0", "LOOP_CNT"
+; --- 測定ループ開始 ---
+,SEQUENCE, #LOOP_START#, Gpib_Send, "MEASure:VOLTage:DC? $CHANNEL$"
+,SEQUENCE, 50, Gpib_DebugData, "$DEBUG_VAL$"
+,SEQUENCE, 60, Gpib_Receive
+,SEQUENCE, 70, Gpib_Wait, "0", 5000
+; --- タイムスタンプ有無によるパース分岐 ---
+,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 100, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+; --- 取得回数判定（規定回数到達時はWaitをスキップして即時終了） ---
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "MEAS_VOLT", "LOOP_CNT", "1"
+,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 130, Wait, $INTERVAL$
+,SEQUENCE, 140, Jump, #LOOP_START#
+; --- 終了処理 ---
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 160, Exit
+
+; ==============================================================================
+; 出力電流測定コマンド (MEAS_CURR)
+; 単発測定(COUNT=1)と連続測定を統合し、規定回数到達時はWaitをスキップして即時終了する
+; ==============================================================================
+COMMAND, "MEAS_CURR", "RESULT_DATA"
+,PARAM, "CHANNEL", List, "測定チャネル", "P6V", "P25V", "N25V"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100", "500", "1000"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000", "5000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+1.250400E-01"
+; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Gpib_Send, "INSTrument:SELect $CHANNEL$"
+,SEQUENCE, 30, Param_Set, "MEAS_CURR", "0", "LOOP_CNT"
+; --- 測定ループ開始 ---
+,SEQUENCE, #LOOP_START#, Gpib_Send, "MEASure:CURRent:DC? $CHANNEL$"
+,SEQUENCE, 50, Gpib_DebugData, "$DEBUG_VAL$"
+,SEQUENCE, 60, Gpib_Receive
+,SEQUENCE, 70, Gpib_Wait, "0", 5000
+; --- タイムスタンプ有無によるパース分岐 ---
+,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 100, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+; --- 取得回数判定（規定回数到達時はWaitをスキップして即時終了） ---
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "MEAS_CURR", "LOOP_CNT", "1"
+,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 130, Wait, $INTERVAL$
+,SEQUENCE, 140, Jump, #LOOP_START#
+; --- 終了処理 ---
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 160, Exit
+
+; ==============================================================================
+; チャネル別電圧・電流リミット設定コマンド (SET_OUTPUT)
+; ==============================================================================
+COMMAND, "SET_OUTPUT"
+,PARAM, "CHANNEL", List, "出力チャネル", "P6V", "P25V", "N25V"
+,PARAM, "VOLT", Text, "出力電圧値(V)", "5.00"
+,PARAM, "CURR", Text, "電流リミット(A)", "1.00"
+,SEQUENCE, 10, Gpib_Send, "APPLy $CHANNEL$, $VOLT$, $CURR$"
+,SEQUENCE, 20, Exit
+
+; ==============================================================================
+; 全チャネル出力 ON/OFF 制御コマンド (OUTP_SET)
+; ==============================================================================
+COMMAND, "OUTP_SET"
+,PARAM, "OUTP_STATE", List, "出力状態", "OFF", "ON"
+,SEQUENCE, 10, Gpib_Send, "OUTPut $OUTP_STATE$"
+,SEQUENCE, 20, Exit
+
+; ==============================================================================
+; 通信終了・解放コマンド (CLOSE)
+; ==============================================================================
+COMMAND, "CLOSE"
+,SEQUENCE, 10, Gpib_Send, ":OUTPut OFF"
+,SEQUENCE, 20, Gpib_Close
+,SEQUENCE, 30, Exit

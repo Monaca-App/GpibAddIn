@@ -1,0 +1,157 @@
+; ==============================================================================
+; GPIB Macro Script
+; 生成AI: Antigravity (Gemini)
+; 対象機器: 横河計測株式会社 (YOKOGAWA) WT310E / WT330E デジタルパワーメータ (デジタルパワーメータ (電力計))
+; 機器名称: YOKO_WT310E
+; 準拠マニュアル: WT310E / WT310EH / WT332E / WT333E 通信インタフェース ユーザーズマニュアル (IM WT310E-17JA) (https://tmi.yokogawa.com/)
+; 作成日: 2026-11-26
+; ==============================================================================
+TITLE, "YOKO_WT310E"
+,DEVICEBOARD, 0 ; GPIBボード番号
+,DEVICEADDRESS1ST, 1 ; プライマリアドレス(既定値:1)
+,DEVICEADDRESS2ND, -1 ; セカンダリアドレス(不使用)
+,DELIMITER, LF ; デリミタ設定(LF)
+,EOI, true ; EOI送出あり
+,SERIALSTATUS, 1, "未使用"
+,SERIALSTATUS, 2, "未使用"
+,SERIALSTATUS, 3, "エラーキューあり(EAV)"
+,SERIALSTATUS, 4, "拡張イベントサマリ(EES)"
+,SERIALSTATUS, 5, "メッセージあり(MAV)"
+,SERIALSTATUS, 6, "標準イベントサマリ(ESB)"
+,SERIALSTATUS, 7, "サービスリクエスト(RQS/MSS)"
+,SERIALSTATUS, 8, "未使用"
+
+; ==============================================================================
+; 通信オープン・機器初期化コマンド (INIT)
+; 計測開始前に1回実行し、以降の測定・制御コマンドの高速な繰り返し実行を可能にする
+; ==============================================================================
+COMMAND, "INIT"
+,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;:COMMunicate:HEADer OFF;:NUMeric:FORMat ASCii", "*RST;*CLS;:COMMunicate:HEADer OFF;:NUMeric:FORMat ASCii"
+,PARAM, "SEND_INIT", List, "初期化コマンド送信", "ON", "OFF"
+,SEQUENCE, 10, Gpib_Open
+,SEQUENCE, 20, Gpib_Init
+,SEQUENCE, 25, Judge, EQU, "$SEND_INIT$", "ON", #SKIP_INIT#
+,SEQUENCE, 30, Gpib_Send, "$INIT_CMD$"
+,SEQUENCE, #SKIP_INIT#, Exit
+
+; ==============================================================================
+; 有効電力 (P) 測定コマンド (MEAS_POWER)
+; 単発測定(COUNT=1)と連続測定を統合し、規定回数到達時はWaitをスキップして即時終了する
+; ==============================================================================
+COMMAND, "MEAS_POWER", "RESULT_DATA"
+,PARAM, "ELEM", List, "測定エレメント", "1", "SIGMA"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100", "500", "1000"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000", "5000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+125.430000E+00"
+; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Gpib_Send, ":NUMeric:NORMal:NUMber 1;:NUMeric:NORMal:ITEM1 P,$ELEM$"
+,SEQUENCE, 30, Param_Set, "MEAS_POWER", "0", "LOOP_CNT"
+; --- 測定ループ開始 ---
+,SEQUENCE, #LOOP_START#, Gpib_Send, ":NUMeric:NORMal:VALue?"
+,SEQUENCE, 50, Gpib_DebugData, "$DEBUG_VAL$"
+,SEQUENCE, 60, Gpib_Receive
+,SEQUENCE, 70, Gpib_Wait, "0", 5000
+; --- タイムスタンプ有無によるパース分岐 ---
+,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 100, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+; --- 取得回数判定（規定回数到達時はWaitをスキップして即時終了） ---
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "MEAS_POWER", "LOOP_CNT", "1"
+,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 130, Wait, $INTERVAL$
+,SEQUENCE, 140, Jump, #LOOP_START#
+; --- 終了処理 ---
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 160, Exit
+
+; ==============================================================================
+; 実効電圧 (Urms) 測定コマンド (MEAS_VRMS)
+; 単発測定(COUNT=1)と連続測定を統合し、規定回数到達時はWaitをスキップして即時終了する
+; ==============================================================================
+COMMAND, "MEAS_VRMS", "RESULT_DATA"
+,PARAM, "ELEM", List, "測定エレメント", "1", "SIGMA"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100", "500", "1000"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000", "5000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+100.120000E+00"
+; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Gpib_Send, ":NUMeric:NORMal:NUMber 1;:NUMeric:NORMal:ITEM1 U,$ELEM$"
+,SEQUENCE, 30, Param_Set, "MEAS_VRMS", "0", "LOOP_CNT"
+; --- 測定ループ開始 ---
+,SEQUENCE, #LOOP_START#, Gpib_Send, ":NUMeric:NORMal:VALue?"
+,SEQUENCE, 50, Gpib_DebugData, "$DEBUG_VAL$"
+,SEQUENCE, 60, Gpib_Receive
+,SEQUENCE, 70, Gpib_Wait, "0", 5000
+; --- タイムスタンプ有無によるパース分岐 ---
+,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 100, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+; --- 取得回数判定（規定回数到達時はWaitをスキップして即時終了） ---
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "MEAS_VRMS", "LOOP_CNT", "1"
+,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 130, Wait, $INTERVAL$
+,SEQUENCE, 140, Jump, #LOOP_START#
+; --- 終了処理 ---
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 160, Exit
+
+; ==============================================================================
+; 実効電流 (Irms) 測定コマンド (MEAS_IRMS)
+; 単発測定(COUNT=1)と連続測定を統合し、規定回数到達時はWaitをスキップして即時終了する
+; ==============================================================================
+COMMAND, "MEAS_IRMS", "RESULT_DATA"
+,PARAM, "ELEM", List, "測定エレメント", "1", "SIGMA"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100", "500", "1000"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000", "5000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+1.253000E+00"
+; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Gpib_Send, ":NUMeric:NORMal:NUMber 1;:NUMeric:NORMal:ITEM1 I,$ELEM$"
+,SEQUENCE, 30, Param_Set, "MEAS_IRMS", "0", "LOOP_CNT"
+; --- 測定ループ開始 ---
+,SEQUENCE, #LOOP_START#, Gpib_Send, ":NUMeric:NORMal:VALue?"
+,SEQUENCE, 50, Gpib_DebugData, "$DEBUG_VAL$"
+,SEQUENCE, 60, Gpib_Receive
+,SEQUENCE, 70, Gpib_Wait, "0", 5000
+; --- タイムスタンプ有無によるパース分岐 ---
+,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 100, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+; --- 取得回数判定（規定回数到達時はWaitをスキップして即時終了） ---
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "MEAS_IRMS", "LOOP_CNT", "1"
+,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 130, Wait, $INTERVAL$
+,SEQUENCE, 140, Jump, #LOOP_START#
+; --- 終了処理 ---
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 160, Exit
+
+; ==============================================================================
+; 電圧・電流測定レンジ設定コマンド (SET_RANGE)
+; ==============================================================================
+COMMAND, "SET_RANGE"
+,PARAM, "VOLT_RANGE", List, "電圧レンジ(V)", "150", "15", "30", "60", "300", "600"
+,PARAM, "CURR_RANGE", List, "電流レンジ(A)", "5", "0.5", "1", "2", "10", "20"
+,SEQUENCE, 10, Gpib_Send, ":INPut:VOLTage:RANGe $VOLT_RANGE$;:INPut:CURRent:RANGe $CURR_RANGE$"
+,SEQUENCE, 20, Exit
+
+; ==============================================================================
+; 通信終了・解放コマンド (CLOSE)
+; ==============================================================================
+COMMAND, "CLOSE"
+,SEQUENCE, 10, Gpib_Send, "*CLS"
+,SEQUENCE, 20, Gpib_Close
+,SEQUENCE, 30, Exit

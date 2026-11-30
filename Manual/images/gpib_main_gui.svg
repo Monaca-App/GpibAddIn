@@ -17,6 +17,11 @@
       <stop offset="55%" stop-color="#22C55E" />
       <stop offset="100%" stop-color="#15803D" />
     </radialGradient>
+    <radialGradient id="ledRed" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FCA5A5" />
+      <stop offset="55%" stop-color="#EF4444" />
+      <stop offset="100%" stop-color="#B91C1C" />
+    </radialGradient>
     <style>
       .ui { font-family: 'Yu Gothic UI', 'Meiryo UI', 'Segoe UI', sans-serif; }
       .mono { font-family: 'Consolas', 'BIZ UDGothic', 'MS Gothic', monospace; }
@@ -99,20 +104,20 @@
       <circle cx="530" cy="13" r="11" fill="url(#ledGreen)" stroke="#14532D" stroke-width="1.4" />
     </g>
 
-    <!-- ③ バス全体制御パネル AllStatus (REN / LLO / DCL / IFC) ※ポート接続時表示 -->
+    <!-- ③ バス全体制御パネル AllStatus (REN / LLO / DCL / IFC) ※左寄せ配置 -->
     <rect x="10" y="104" width="544" height="40" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2" />
-    <g transform="translate(18, 110)">
-      <rect x="0" y="0" width="124" height="28" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.4" rx="3" />
-      <text x="62" y="19" class="mono" font-size="12.5" font-weight="700" fill="#14532D" text-anchor="middle">REN</text>
+    <g transform="translate(22, 110)">
+      <rect x="0" y="0" width="60" height="28" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.4" rx="3" />
+      <text x="30" y="19" class="mono" font-size="12" font-weight="700" fill="#14532D" text-anchor="middle">REN</text>
 
-      <rect x="134" y="0" width="124" height="28" class="bus-btn" />
-      <text x="196" y="19" class="mono" font-size="12.5" font-weight="700" fill="#1E293B" text-anchor="middle">LLO</text>
+      <rect x="68" y="0" width="60" height="28" class="bus-btn" />
+      <text x="98" y="19" class="mono" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">LLO</text>
 
-      <rect x="268" y="0" width="124" height="28" class="bus-btn" />
-      <text x="330" y="19" class="mono" font-size="12.5" font-weight="700" fill="#1E293B" text-anchor="middle">DCL</text>
+      <rect x="136" y="0" width="60" height="28" class="bus-btn" />
+      <text x="166" y="19" class="mono" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">DCL</text>
 
-      <rect x="402" y="0" width="126" height="28" class="bus-btn" />
-      <text x="465" y="19" class="mono" font-size="12.5" font-weight="700" fill="#B91C1C" text-anchor="middle">IFC</text>
+      <rect x="204" y="0" width="60" height="28" class="bus-btn" />
+      <text x="234" y="19" class="mono" font-size="12" font-weight="700" fill="#B91C1C" text-anchor="middle">IFC</text>
     </g>
 
     <!-- ④ 登録機器切り替えタブ (TabControl1) -->
@@ -167,24 +172,24 @@
       <rect x="304" y="0" width="58" height="26" class="dev-btn" />
       <text x="333" y="17" class="mono" font-size="12" font-weight="700" fill="#1E293B" text-anchor="middle">SPL</text>
 
-      <!-- STB 8bit ランプ (Bit7 左 -> Bit0 右) -->
-      <g transform="translate(370, 4)">
-        <rect x="0"   y="0" width="16" height="18" fill="#E2E8F0" stroke="#64748B" stroke-width="1" />
-        <rect x="19"  y="0" width="16" height="18" fill="#22C55E" stroke="#15803D" stroke-width="1.2" />
-        <rect x="38"  y="0" width="16" height="18" fill="#E2E8F0" stroke="#64748B" stroke-width="1" />
-        <rect x="57"  y="0" width="16" height="18" fill="#22C55E" stroke="#15803D" stroke-width="1.2" />
-        <rect x="76"  y="0" width="16" height="18" fill="#E2E8F0" stroke="#64748B" stroke-width="1" />
-        <rect x="95"  y="0" width="16" height="18" fill="#E2E8F0" stroke="#64748B" stroke-width="1" />
-        <rect x="114" y="0" width="16" height="18" fill="#E2E8F0" stroke="#64748B" stroke-width="1" />
-        <rect x="133" y="0" width="16" height="18" fill="#E2E8F0" stroke="#64748B" stroke-width="1" />
-        <text x="8"   y="13" class="mono" font-size="9" fill="#475569" text-anchor="middle">7</text>
-        <text x="27"  y="13" class="mono" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
-        <text x="46"  y="13" class="mono" font-size="9" fill="#475569" text-anchor="middle">5</text>
-        <text x="65"  y="13" class="mono" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
-        <text x="84"  y="13" class="mono" font-size="9" fill="#475569" text-anchor="middle">3</text>
-        <text x="103" y="13" class="mono" font-size="9" fill="#475569" text-anchor="middle">2</text>
-        <text x="122" y="13" class="mono" font-size="9" fill="#475569" text-anchor="middle">1</text>
-        <text x="141" y="13" class="mono" font-size="9" fill="#475569" text-anchor="middle">0</text>
+      <!-- STB 8bit ランプ (左から Bit0 -> Bit7、丸型 LED: ON=赤 LED_R / OFF=緑 LED_G) -->
+      <g transform="translate(370, 2)">
+        <circle cx="8"   cy="9" r="6.5" fill="url(#ledGreen)" stroke="#15803D" stroke-width="1" />
+        <circle cx="27"  cy="9" r="6.5" fill="url(#ledGreen)" stroke="#15803D" stroke-width="1" />
+        <circle cx="46"  cy="9" r="6.5" fill="url(#ledGreen)" stroke="#15803D" stroke-width="1" />
+        <circle cx="65"  cy="9" r="6.5" fill="url(#ledGreen)" stroke="#15803D" stroke-width="1" />
+        <circle cx="84"  cy="9" r="6.5" fill="url(#ledRed)"   stroke="#991B1B" stroke-width="1" />
+        <circle cx="103" cy="9" r="6.5" fill="url(#ledGreen)" stroke="#15803D" stroke-width="1" />
+        <circle cx="122" cy="9" r="6.5" fill="url(#ledRed)"   stroke="#991B1B" stroke-width="1" />
+        <circle cx="141" cy="9" r="6.5" fill="url(#ledGreen)" stroke="#15803D" stroke-width="1" />
+        <text x="8"   y="24" class="mono" font-size="8" fill="#64748B" text-anchor="middle">0</text>
+        <text x="27"  y="24" class="mono" font-size="8" fill="#64748B" text-anchor="middle">1</text>
+        <text x="46"  y="24" class="mono" font-size="8" fill="#64748B" text-anchor="middle">2</text>
+        <text x="65"  y="24" class="mono" font-size="8" fill="#64748B" text-anchor="middle">3</text>
+        <text x="84"  y="24" class="mono" font-size="8" font-weight="700" fill="#B91C1C" text-anchor="middle">4</text>
+        <text x="103" y="24" class="mono" font-size="8" fill="#64748B" text-anchor="middle">5</text>
+        <text x="122" y="24" class="mono" font-size="8" font-weight="700" fill="#B91C1C" text-anchor="middle">6</text>
+        <text x="141" y="24" class="mono" font-size="8" fill="#64748B" text-anchor="middle">7</text>
       </g>
     </g>
 
@@ -199,7 +204,7 @@
       <text x="26" y="330" fill="#1D4ED8">[ 2026/11/12 12:05:12.400 ] S:MEAS:VOLT:DC? AUTO,DEF</text>
       <text x="26" y="352" fill="#047857" font-weight="700">[ 2026/11/12 12:05:12.815 ] R:+5.00124000E+00</text>
       <text x="26" y="378" fill="#475569">; S:送信コマンド / R:計測器からの応答データ（受信バッファ SBuf へ自動格納）</text>
-      <text x="26" y="398" fill="#475569">; 環境設定 ➔ Debug ON 時は実機ボード未装着PCでも疑似応答で安全に検証可能</text>
+      <text x="26" y="398" fill="#475569">; 環境設定 ➔ デバッグ ON 時は実機ボード未装着PCでも疑似応答で安全に検証可能</text>
     </g>
 
     <!-- ⑦ 下部ステータスバー (3枠) -->
@@ -213,9 +218,9 @@
 
   <!-- 右側コールアウトパネル -->
   <rect x="610" y="26" width="328" height="544" class="callout-box" />
-  <text x="626" y="50" class="callout-title">① メニューバー（ドライバ切替・Debug対応）</text>
+  <text x="626" y="50" class="callout-title">① メニューバー（ドライバ切替・デバッグ対応）</text>
   <text x="626" y="68" class="callout-txt">・「環境設定...」から CONTEC / Interface 切替、</text>
-  <text x="626" y="84" class="callout-txt">  実機なし検証用の「Debug」モード切替が可能。</text>
+  <text x="626" y="84" class="callout-txt">  実機なし検証用の「デバッグ」モード切替が可能。</text>
 
   <text x="626" y="108" class="callout-title">② ツールバー ＆ 右端クリック開閉 LED ランプ</text>
   <text x="626" y="126" class="callout-txt">・右端の丸ランプクリックでもポート開閉を切替可能</text>
@@ -231,8 +236,8 @@
   <text x="626" y="266" class="callout-title">⑤ 機器個別制御パネル ＆ STB 8bit ランプ</text>
   <text x="626" y="284" class="callout-txt">・GTR/GTL、SDC、GET（周期連続トリガ）、REC、</text>
   <text x="626" y="300" class="callout-txt">  SND（単発送信）、SPL（シリアルポール）を搭載。</text>
-  <text x="626" y="316" class="callout-txt">・右側の 8bit ランプ（Bit7～0）は STB 応答ビットを</text>
-  <text x="626" y="332" class="callout-txt">  緑点灯し、ホバーでビット定義名称を表示します。</text>
+  <text x="626" y="316" class="callout-txt">・右側の 8bit 丸 LED（左から Bit0～7）は STB 応答を</text>
+  <text x="626" y="332" class="callout-txt">  赤点灯（ON=赤 / OFF=緑）し、ホバーで名称表示。</text>
 
   <text x="626" y="356" class="callout-title">⑥ 送受信ログ領域（TxtTerm）</text>
   <text x="626" y="374" class="callout-txt">・送信「S:」と受信「R:」をリアルタイム表示・記録。</text>

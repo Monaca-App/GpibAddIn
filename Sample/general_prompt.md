@@ -11,11 +11,11 @@
 ## 📚 参照ドキュメントおよび準拠規格
 
 1. **システム文法・構文規約（最優先遵守）**
-   * `Manual/GpibAddIn/マクロスクリプト取扱説明書.Md`（GPIBマクロスクリプト 総合取扱説明書 兼 AI自動生成指示書）
+   * `Manual/Apr/GpibAddIn/マクロスクリプト取扱説明書.Md`（GPIBマクロスクリプト 総合取扱説明書 兼 AI自動生成指示書）
 2. **GPIB バス制御個別仕様**
-   * `Manual/GpibAddIn/GPIB/Gpib_Open.Md` / `Manual/GpibAddIn/GPIB/Gpib_Close.Md`（GPIB ボード接続・切断）
-   * `Manual/GpibAddIn/GPIB/Gpib_DCL.Md` / `Manual/GpibAddIn/GPIB/Gpib_IFC.Md`（デバイスクリア・インターフェースクリア）
-   * `Manual/GpibAddIn/GPIB/Gpib_LLO.Md` / `Manual/GpibAddIn/GPIB/Gpib_REN.Md`（ローカルロックアウト・リモートイネーブル制御）
+   * `Manual/Apr/GpibAddIn/GPIB/Gpib_Open.Md` / `Manual/Apr/GpibAddIn/GPIB/Gpib_Close.Md`（GPIB ボード接続・切断）
+   * `Manual/Apr/GpibAddIn/GPIB/Gpib_DCL.Md` / `Manual/Apr/GpibAddIn/GPIB/Gpib_IFC.Md`（デバイスクリア・インターフェースクリア）
+   * `Manual/Apr/GpibAddIn/GPIB/Gpib_LLO.Md` / `Manual/Apr/GpibAddIn/GPIB/Gpib_REN.Md`（ローカルロックアウト・リモートイネーブル制御）
 
 ---
 
@@ -52,6 +52,8 @@
 
 ### A. 処理手順定義（`SEQUENCE`）
 `,SEQUENCE, [ステップキー], [マクロコマンド名], [引数1], [引数2]...`
+* **【制限事項】`List` 選択肢内のカンマ `,` 禁止と回避策**: Excel のリスト生成（データ入力規則）の制限により、`,`（カンマ）を含む文字列を `List` パラメータの選択肢にしてはなりません。実コマンド引数等に `,` を含む候補を切り替える場合は、カンマを含まない **識別子のリスト** を定義し、シーケンス内の **`Judge` 分岐** によって実際のカンマ付き文字列を直接埋め込んで回避してください。
+* **【必須規約】コマンド命名規則（重複防止）**: 機器ごとに一意な英数字識別子を `TITLE` に設定し、同一 `TITLE` 内および `GENERAL` ブロック内で `COMMAND` 名を重複させないこと（`GENERAL` 配下には用途を識別できるプレフィックスを付与すること）。
 
 ---
 
@@ -97,6 +99,8 @@
 - [ ] 日本語を含むCSVスクリプトは、日本語Excelの制限に準拠して Shift-JIS (CP932) で記載・保存されているか？
 - [ ] `GENERAL` や `COMMAND` の行は行頭から始まっているか？
 - [ ] `SEQUENCE` の行の先頭は、すべて漏れなくカンマ（`,`）から始まっているか？
+- [ ] 【制限事項】Excel のリスト生成の制限に準拠し、`List` 型パラメータの選択肢に `,`（カンマ）を含む文字列が一切使われていないか（`,` を含む引数を切り替える場合は、識別子のリストとシーケンス内 `Judge` 分岐による文字列埋め込みで回避しているか）
+- [ ] 【命名規則】機器ごとに一意な `TITLE` 識別子が設定され、同一 `TITLE` 内および `GENERAL` ブロック内で `COMMAND` 名が重複していないか
 - [ ] `SEQUENCE` の行の末尾に、`; コメント` が残っていないか？
 - [ ] コメント行は行頭に `;` が記述されているか？
 

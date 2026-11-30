@@ -14,26 +14,26 @@
 ### コマンド構文
 
 ```csv
-,SEQUENCE, [ステップキー], Excel_Break, "[ExitJumpParamNo]"
+,SEQUENCE, [ステップキー], Excel_Break, "[ExitJumpParamKey]"
 ```
 
 ### パラメータ（引数）一覧
 
 | 引数位置 | 引数名 | 説明 | 指定方法 / 有効な入力値 |
 | :--- | :--- | :--- | :--- |
-| 引数1 | `ExitJumpParamNo` | 脱出先または再開先のシート行を保持する公開パラメータ番号（任意・省略可）。 | `1` 以上の整数（`"1"`, `"2"`, ...、`$PARAMキー$` 置換可）または省略 |
+| 引数1 | `ExitJumpParamKey` | 脱出先または再開先のシート行を保持する公開パラメータキー名（任意・省略可）。 | 定義済み公開パラメータキー名（例: `"EXIT_DEST"`）または省略 |
 
 ---
 
 ## 🔄 特殊置換規約・分岐規約の適用
 
 本コマンドにおける実行コンテキスト別の動作ルールです。
-* **動的置換（`$`）**: 引数 1 `ExitJumpParamNo` で `$PARAMキー$` による動的置換を利用できます。（適用可能な引数: 引数 1 `ExitJumpParamNo`）
-* **ジャンプ先指定（`#`）**: ミニシーケンス内ラベル `#ラベル名#` ではなく、公開パラメータ番号を介して脱出先シート行を指定します。（適用可能な引数: 非適用）
+* **動的置換（`$`）**: 引数 1 は公開パラメータのキー名を指定します（`"$EXIT_DEST$"` のように `$` 付き表記もキー名 `"EXIT_DEST"` として解決されます）。
+* **ジャンプ先指定（`#`）**: ミニシーケンス内ラベル `#ラベル名#` ではなく、公開パラメータキー名を介して脱出先シート行を指定します。（適用可能な引数: 非適用）
 * **共通コマンド指定（`@`）**: 本コマンドは外部マクロを呼び出さないため適用されません。（適用可能な引数: 非適用）
 * **カンマのエスケープ**: 引数文字列自体にカンマを含める場合は、必ず `","` と二重引用符で囲んで記述します。
 * **エイリアス（別名）**: `ExcelBreak`
-* **ループ実行中かつ脱出先が解決可能な場合**: 最上位のループフレームを Pop 解放し、`ExitJumpParamNo` の解決番地（省略時は [`Excel_Loop`](./Excel_Loop.Md) の第 2 引数で登録された既定脱出先番地）へ `現在位置` を更新して実行を継続します。
+* **ループ実行中かつ脱出先が解決可能な場合**: 最上位のループフレームを Pop 解放し、`ExitJumpParamKey` の解決番地（省略時は [`Excel_Loop`](./Excel_Loop.Md) の第 2 引数で登録された既定脱出先番地）へ `現在位置` を更新して実行を継続します。
 * **ループ外または脱出先未指定の場合（ブレークポイント一時中断）**: ループ中であれば最上位フレームを Pop したうえで、再開先番地（または `targetRow + 2`）を `現在位置` に設定し、`Start` 連続ループのみを一時中断します。
 
 ---
@@ -52,7 +52,7 @@ COMMAND, "POLL_READY_OR_BREAK", "RESP"
 ,SEQUENCE, 020, Gpib_Receive, "RESP"
 ; RESP が "READY" と一致すれば次行 (Excel_Break) へ進み、不一致なら #CONTINUE_LOOP# へ分岐
 ,SEQUENCE, 030, Judge, "EQU", "$RESP$", "READY", #CONTINUE_LOOP#
-,SEQUENCE, 040, Excel_Break, 1
+,SEQUENCE, 040, Excel_Break, "EXIT_DEST"
 ,SEQUENCE, #CONTINUE_LOOP#, Exit
 ```
 
@@ -78,7 +78,7 @@ sequenceDiagram
     Bridge->>Engine: ExecuteStepAsync(rowData, cancellationToken)
     Engine->>Cmd: ExecuteAsync(context, args, cancellationToken)
     activate Cmd
-    Cmd-->>Engine: AnalysisResult.ExcelBreak(ExitJumpParamNo)
+    Cmd-->>Engine: AnalysisResult.ExcelBreak(resolvedExitParamNo)
     deactivate Cmd
     Engine-->>Bridge: ExcelStepExecutionResult (Flow=Break, ParamNo)
     alt ループスタック非空 かつ 脱出先 (ParamNo または frame.ExitTarget) あり
@@ -98,10 +98,10 @@ sequenceDiagram
 
 入力データの異常に対し、解析エンジンおよびブリッジ層が実行するセーフティ規約です。
 
-1. **不正なパラメータ番号の指定**:
-   - `ExitJumpParamNo` に `0` 以下の整数や非数値文字列が指定された場合、`_log.LogError` に記録し `ExcelSequenceFlow.Halt` で安全停止します。
+1. **未定義・非公開パラメータキー名の指定**:
+   - `ExitJumpParamKey` に未定義キーや `Work` 型内部パラメータが指定された場合、`_log.LogError` に記録し `ExcelSequenceFlow.Halt` で安全停止します。
 2. **指定された脱出先セルが解決不能な場合**:
-   - `ExitJumpParamNo`（または `Excel_Loop` 側の既定脱出先）に未定義の名前や空行番地が入力されている場合、ブリッジ層でエラーログを記録し安全停止（`Halt`）します。
+   - `ExitJumpParamKey`（または `Excel_Loop` 側の既定脱出先）に未定義の名前や空行番地が入力されている場合、ブリッジ層でエラーログを記録し安全停止（`Halt`）します。
 
 ---
 
@@ -120,5 +120,5 @@ sequenceDiagram
 | No | テストカテゴリ | テスト条件（入力値） | 期待される結果（出力値） | 検証の目的 / 観点 |
 | :---: | :--- | :--- | :--- | :--- |
 | **1** | 正常系 | 引数省略で実行 | `Flow = Break` かつ `TargetParamNumber = 0` が返る | ブレークポイント中断・既定脱出の基本検証 |
-| **2** | 正常系 | 脱出先番号指定（`"2"`） | `Flow = Break` かつ `TargetParamNumber = 2` が返る | 明示脱出先パラメータ番号指定の検証 |
-| **3** | 異常系 | `0` 以下のパラメータ番号指定（`"0"`） | エラーログが出力され `Flow = Halt` が返る | 不正パラメータ番号に対する防御検証 |
+| **2** | 正常系 | 脱出先キー名指定（`"EXIT_DEST"`） | `Flow = Break` かつ `EXIT_DEST` 列へ解決 | 明示脱出先パラメータキー名指定の検証 |
+| **3** | 異常系 | 未定義キー／数値指定（`"2"`） | エラーログが出力され `Flow = Halt` が返る | 未定義パラメータキーに対する防御検証 |

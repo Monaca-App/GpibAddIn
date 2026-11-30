@@ -1,0 +1,131 @@
+; ==============================================================================
+; GPIB Macro Script
+; 生成AI: Antigravity (Gemini)
+; 対象機器: Rohde & Schwarz R&S FSV / FSVA Signal and Spectrum Analyzer (シグナル・スペクトラムアナライザ)
+; 機器名称: RS_FSV
+; 準拠マニュアル: R&S FSVA and R&S FSV User Manual (https://www.rohde-schwarz.com/manual/r-s-fsv-signal-and-spectrum-analyzer-manuals-sur-60824.html)
+; 作成日: 2026-11-26
+; ==============================================================================
+TITLE, "RS_FSV"
+,DEVICEBOARD, 0 ; GPIBボード番号
+,DEVICEADDRESS1ST, 20 ; プライマリアドレス(既定値:20)
+,DEVICEADDRESS2ND, -1 ; セカンダリアドレス(不使用)
+,DELIMITER, LF ; デリミタ設定(LF)
+,EOI, true ; EOI送出あり
+,SERIALSTATUS, 1, "未使用"
+,SERIALSTATUS, 2, "未使用"
+,SERIALSTATUS, 3, "エラーキューあり(EAV)"
+,SERIALSTATUS, 4, "クエスチョナブルサマリ(QUES)"
+,SERIALSTATUS, 5, "メッセージあり(MAV)"
+,SERIALSTATUS, 6, "標準イベントサマリ(ESB)"
+,SERIALSTATUS, 7, "サービスリクエスト(RQS/MSS)"
+,SERIALSTATUS, 8, "オペレーションサマリ(OPER)"
+
+; ==============================================================================
+; 通信オープン・機器初期化コマンド (INIT)
+; 計測開始前に1回実行し、以降の測定・制御コマンドの高速な繰り返し実行を可能にする
+; ==============================================================================
+COMMAND, "INIT"
+,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;INITiate:CONTinuous OFF", "*RST;*CLS;INITiate:CONTinuous OFF"
+,PARAM, "SEND_INIT", List, "初期化コマンド送信", "ON", "OFF"
+,SEQUENCE, 10, Gpib_Open
+,SEQUENCE, 20, Gpib_Init
+,SEQUENCE, 25, Judge, EQU, "$SEND_INIT$", "ON", #SKIP_INIT#
+,SEQUENCE, 30, Gpib_Send, "$INIT_CMD$"
+,SEQUENCE, #SKIP_INIT#, Exit
+
+; ==============================================================================
+; マーカピークレベル測定コマンド (MEAS_PEAK_LVL)
+; 単発測定(COUNT=1)と連続測定を統合し、規定回数到達時はWaitをスキップして即時終了する
+; ==============================================================================
+COMMAND, "MEAS_PEAK_LVL", "RESULT_DATA"
+,PARAM, "MARKER", List, "マーカ番号", "1", "2", "3", "4"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100", "500", "1000"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000", "5000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "-12.345000E+00"
+; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Gpib_Send, "INITiate:CONTinuous OFF"
+,SEQUENCE, 30, Param_Set, "MEAS_PEAK_LVL", "0", "LOOP_CNT"
+; --- 測定ループ開始 ---
+,SEQUENCE, #LOOP_START#, Gpib_Send, "INITiate:IMMediate;*WAI;CALCulate:MARKer$MARKER$:MAXimum:PEAK;CALCulate:MARKer$MARKER$:Y?"
+,SEQUENCE, 50, Gpib_DebugData, "$DEBUG_VAL$"
+,SEQUENCE, 60, Gpib_Receive
+,SEQUENCE, 70, Gpib_Wait, "0", 5000
+; --- タイムスタンプ有無によるパース分岐 ---
+,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 100, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+; --- 取得回数判定（規定回数到達時はWaitをスキップして即時終了） ---
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "MEAS_PEAK_LVL", "LOOP_CNT", "1"
+,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 130, Wait, $INTERVAL$
+,SEQUENCE, 140, Jump, #LOOP_START#
+; --- 終了処理 ---
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 160, Exit
+
+; ==============================================================================
+; マーカピーク周波数測定コマンド (MEAS_PEAK_FREQ)
+; 単発測定(COUNT=1)と連続測定を統合し、規定回数到達時はWaitをスキップして即時終了する
+; ==============================================================================
+COMMAND, "MEAS_PEAK_FREQ", "RESULT_DATA"
+,PARAM, "MARKER", List, "マーカ番号", "1", "2", "3", "4"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100", "500", "1000"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000", "5000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+2.450000E+09"
+; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Gpib_Send, "INITiate:CONTinuous OFF"
+,SEQUENCE, 30, Param_Set, "MEAS_PEAK_FREQ", "0", "LOOP_CNT"
+; --- 測定ループ開始 ---
+,SEQUENCE, #LOOP_START#, Gpib_Send, "INITiate:IMMediate;*WAI;CALCulate:MARKer$MARKER$:MAXimum:PEAK;CALCulate:MARKer$MARKER$:X?"
+,SEQUENCE, 50, Gpib_DebugData, "$DEBUG_VAL$"
+,SEQUENCE, 60, Gpib_Receive
+,SEQUENCE, 70, Gpib_Wait, "0", 5000
+; --- タイムスタンプ有無によるパース分岐 ---
+,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 100, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+; --- 取得回数判定（規定回数到達時はWaitをスキップして即時終了） ---
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "MEAS_PEAK_FREQ", "LOOP_CNT", "1"
+,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 130, Wait, $INTERVAL$
+,SEQUENCE, 140, Jump, #LOOP_START#
+; --- 終了処理 ---
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 160, Exit
+
+; ==============================================================================
+; 中心周波数・スパン設定コマンド (SET_FREQ_SPAN)
+; ==============================================================================
+COMMAND, "SET_FREQ_SPAN"
+,PARAM, "CENTER_FREQ", Text, "中心周波数(Hz)", "2.45E9"
+,PARAM, "SPAN_FREQ", Text, "スパン(Hz)", "100E6"
+,SEQUENCE, 10, Gpib_Send, "SENSe:FREQuency:CENTer $CENTER_FREQ$;:SENSe:FREQuency:SPAN $SPAN_FREQ$"
+,SEQUENCE, 20, Exit
+
+; ==============================================================================
+; 分解能帯域幅 (RBW)・リファレンスレベル設定コマンド (SET_RBW_REF)
+; ==============================================================================
+COMMAND, "SET_RBW_REF"
+,PARAM, "RBW", Text, "分解能帯域幅RBW(Hz)", "100E3"
+,PARAM, "REF_LVL", Text, "リファレンスレベル(dBm)", "0.0"
+,SEQUENCE, 10, Gpib_Send, "SENSe:BANDwidth:RESolution $RBW$;:DISPlay:TRACe:Y:RLEVel $REF_LVL$"
+,SEQUENCE, 20, Exit
+
+; ==============================================================================
+; 通信終了・解放コマンド (CLOSE)
+; ==============================================================================
+COMMAND, "CLOSE"
+,SEQUENCE, 10, Gpib_Send, "INITiate:CONTinuous ON"
+,SEQUENCE, 20, Gpib_Close
+,SEQUENCE, 30, Exit

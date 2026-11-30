@@ -15,7 +15,7 @@
 ### コマンド構文
 
 ```csv
-,SEQUENCE, [ステップキー], Excel_Loop, "<Count>", "[ExitJumpParamNo]"
+,SEQUENCE, [ステップキー], Excel_Loop, "<Count>", "[ExitJumpParamKey]"
 ```
 
 ### パラメータ（引数）一覧
@@ -23,20 +23,20 @@
 | 引数位置 | 引数名 | 説明 | 指定方法 / 有効な入力値 |
 | :--- | :--- | :--- | :--- |
 | 引数1 | `Count` | ループ区間を繰り返す最大反復回数（必須）。 | `1` 以上の整数（10 進 `"5"`、16 進 `"0x0A"`、2 進 `"0b101"`）または `$PARAMキー$` 置換 |
-| 引数2 | `ExitJumpParamNo` | ループ途中で引数省略の [`Excel_Break`](./Excel_Break.Md) が実行された際の既定脱出先を保持するシート側公開パラメータ番号（任意・省略可）。 | `1` 以上の整数（`"1"`, `"2"`, ...）または省略 |
+| 引数2 | `ExitJumpParamKey` | ループ途中で引数省略の [`Excel_Break`](./Excel_Break.Md) が実行された際の既定脱出先を保持するシート側公開パラメータキー名（任意・省略可）。 | 定義済み公開パラメータキー名（例: `"BREAK_DEST"`）または省略 |
 
 ---
 
 ## 🔄 特殊置換規約・分岐規約の適用
 
 本コマンドの引数およびシート展開における解釈ルールです。
-* **動的置換（`$`）**: 引数 1 `Count` および引数 2 `ExitJumpParamNo` の双方で `$PARAMキー$` による変数置換を利用できます。
-* **ジャンプ先指定（`#`）**: ミニシーケンス内ラベル `#ラベル名#` ではなく、公開パラメータ番号を介して既定脱出先シート行を指定します。（適用可能な引数: 非適用）
+* **動的置換（`$`）**: 引数 1 `Count` で `$PARAMキー$` による変数置換を利用できます。引数 2 `ExitJumpParamKey` は公開パラメータのキー名を指定します。
+* **ジャンプ先指定（`#`）**: ミニシーケンス内ラベル `#ラベル名#` ではなく、公開パラメータキー名を介して既定脱出先シート行を指定します。（適用可能な引数: 非適用）
 * **共通コマンド指定（`@`）**: 本コマンドは外部マクロを呼び出さないため適用されません。（適用可能な引数: 非適用）
 * **カンマのエスケープ**: 引数文字列自体にカンマを含める場合は、必ず `","` と二重引用符で囲んで記述します。
 * **エイリアス（別名）**: `ExcelLoop`
 * **ミニシーケンス内でのフロー保持**: 同一ミニシーケンス内で `Excel_Loop` の後ろに初期化用の通常ステップ（`Flow = Next`）が続く場合でも、ドライバ（`ParameterizedSequenceDriver`）は `LoopStart` フロー情報を上書き消失させずにブリッジ層へ伝播します。
-* **既定脱出先ドロップダウンの自動付与**: 引数 2 `ExitJumpParamNo` に定数パラメータ番号を指定した場合、シート配置時に該当パラメータ列の下段セルへ遷移先候補ドロップダウンが自動付与されます。
+* **既定脱出先ドロップダウンの自動付与**: 引数 2 `ExitJumpParamKey` に公開パラメータキー名を指定した場合、シート配置時に該当パラメータ列の下段セルへ遷移先候補ドロップダウンが自動付与されます。
 
 ---
 
@@ -50,7 +50,7 @@
 COMMAND, "EXCEL_LOOP_BEGIN", ""
 ,PARAM, "REPEAT_CNT", Number, "反復回数", "5"
 ,PARAM, "BREAK_DEST", Text, "Break時脱出先", ""
-,SEQUENCE, 010, Excel_Loop, "$REPEAT_CNT$", 2
+,SEQUENCE, 010, Excel_Loop, "$REPEAT_CNT$", "BREAK_DEST"
 ```
 
 ### 実行時の挙動・シート状態変化
@@ -76,7 +76,7 @@ sequenceDiagram
     Engine->>Cmd: ExecuteAsync(context, args, cancellationToken)
     activate Cmd
     alt Count >= 1 (有効な反復回数)
-        Cmd-->>Engine: AnalysisResult.ExcelLoopStart(Count, ExitJumpParamNo)
+        Cmd-->>Engine: AnalysisResult.ExcelLoopStart(Count, resolvedExitParamNo)
         Engine-->>Bridge: ExcelStepExecutionResult (Flow=LoopStart, LoopCount=Count)
         Bridge->>Stack: Push(StartCell = 次行番地, MaxCount = Count, CurrentCount = 1)
         Bridge->>Bridge: 現在位置を次行番地 (targetRow + 2) へ更新
@@ -119,6 +119,6 @@ sequenceDiagram
 | No | テストカテゴリ | テスト条件（入力値） | 期待される結果（出力値） | 検証の目的 / 観点 |
 | :---: | :--- | :--- | :--- | :--- |
 | **1** | 正常系 | `$PARAM$` 展開による反復回数指定・脱出先省略 `("$CNT$")`（`CNT = "5"`） | `Flow = LoopStart`, `LoopCount = 5`, `TargetParamNumber = 0` が返る | 基本ループ開始動作および `$PARAM$` 展開の検証 |
-| **2** | 正常系 | 16 進数回数指定＋脱出先番号指定 `("0x04", "2")` | `Flow = LoopStart`, `LoopCount = 4`, `TargetParamNumber = 2` が返る | 基数自動認識および既定脱出先パラメータ番号保持の検証 |
+| **2** | 正常系 | 16 進数回数指定＋脱出先キー名指定 `("0x04", "EXIT_ROW")` | `Flow = LoopStart`, `LoopCount = 4`, `EXIT_ROW` 列保持 | 基数自動認識および既定脱出先パラメータキー名保持の検証 |
 | **3** | 異常系 | `0` 回の反復回数指定 `("0")` | エラーログが出力され `Flow = Halt` が返る | 不正ループ回数に対する安全停止検証 |
-| **4** | 異常系 | 不正な脱出先パラメータ番号指定 `("3", "-1")` | エラーログが出力され `Flow = Halt` が返る | 負数の脱出先番号に対する安全停止検証 |
+| **4** | 異常系 | 未定義の脱出先パラメータキー指定 `("3", "UNKNOWN_EXIT")` | エラーログが出力され `Flow = Halt` が返る | 未定義脱出先キーに対する安全停止検証 |

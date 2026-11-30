@@ -1,0 +1,107 @@
+; ==============================================================================
+; GPIB Macro Script
+; 生成AI: Antigravity (Gemini)
+; 対象機器: Tektronix TDS2000B / TDS2000C Series Digital Storage Oscilloscope (デジタルオシロスコープ)
+; 機器名称: TEK_TDS2000
+; 準拠マニュアル: TDS200, TDS1000/TDS2000, TDS1000B/TDS2000B, TPS2000 Programmer Manual (https://www.tek.com/-/manual/tq0084-primer-programmer-manual)
+; 作成日: 2026-11-26
+; ==============================================================================
+TITLE, "TEK_TDS2000"
+,DEVICEBOARD, 0 ; GPIBボード番号
+,DEVICEADDRESS1ST, 1 ; プライマリアドレス(既定値:1)
+,DEVICEADDRESS2ND, -1 ; セカンダリアドレス(不使用)
+,DELIMITER, LF ; デリミタ設定(LF)
+,EOI, true ; EOI送出あり
+,SERIALSTATUS, 1, "未使用"
+,SERIALSTATUS, 2, "未使用"
+,SERIALSTATUS, 3, "イベントキューあり(EAV)"
+,SERIALSTATUS, 4, "未使用"
+,SERIALSTATUS, 5, "メッセージあり(MAV)"
+,SERIALSTATUS, 6, "標準イベントサマリ(ESB)"
+,SERIALSTATUS, 7, "サービスリクエスト(RQS/MSS)"
+,SERIALSTATUS, 8, "未使用"
+
+; ==============================================================================
+; 通信オープン・機器初期化コマンド (INIT)
+; 計測開始前に1回実行し、以降の測定・制御コマンドの高速な繰り返し実行を可能にする
+; ==============================================================================
+COMMAND, "INIT"
+,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;HEADer OFF", "*RST;*CLS;HEADer OFF"
+,PARAM, "SEND_INIT", List, "初期化コマンド送信", "ON", "OFF"
+,SEQUENCE, 10, Gpib_Open
+,SEQUENCE, 20, Gpib_Init
+,SEQUENCE, 25, Judge, EQU, "$SEND_INIT$", "ON", #SKIP_INIT#
+,SEQUENCE, 30, Gpib_Send, "$INIT_CMD$"
+,SEQUENCE, #SKIP_INIT#, Exit
+
+; ==============================================================================
+; 波形自動計測パラメータ取得コマンド (MEAS_PARAM)
+; 単発測定(COUNT=1)と連続測定を統合し、規定回数到達時はWaitをスキップして即時終了する
+; ==============================================================================
+COMMAND, "MEAS_PARAM", "RESULT_DATA"
+,PARAM, "SOURCE", List, "対象チャネル", "CH1", "CH2", "CH3", "CH4"
+,PARAM, "MEAS_TYPE", List, "計測項目", "PK2PK", "FREQ", "MEAN", "CRMS", "PERI", "MINI", "MAXI", "RISe", "FALL"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100", "500", "1000"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000", "5000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+3.301200E+00"
+; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Gpib_Send, "MEASUrement:IMMed:SOUrce1 $SOURCE$;:MEASUrement:IMMed:TYPe $MEAS_TYPE$"
+,SEQUENCE, 30, Param_Set, "MEAS_PARAM", "0", "LOOP_CNT"
+; --- 測定ループ開始 ---
+,SEQUENCE, #LOOP_START#, Gpib_Send, "MEASUrement:IMMed:VALue?"
+,SEQUENCE, 50, Gpib_DebugData, "$DEBUG_VAL$"
+,SEQUENCE, 60, Gpib_Receive
+,SEQUENCE, 70, Gpib_Wait, "0", 5000
+; --- タイムスタンプ有無によるパース分岐 ---
+,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 100, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+; --- 取得回数判定（規定回数到達時はWaitをスキップして即時終了） ---
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "MEAS_PARAM", "LOOP_CNT", "1"
+,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 130, Wait, $INTERVAL$
+,SEQUENCE, 140, Jump, #LOOP_START#
+; --- 終了処理 ---
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 160, Exit
+
+; ==============================================================================
+; チャネル垂直・水平スケール設定コマンド (SET_CH_SCALE)
+; ==============================================================================
+COMMAND, "SET_CH_SCALE"
+,PARAM, "CHANNEL", List, "チャネル", "CH1", "CH2", "CH3", "CH4"
+,PARAM, "V_SCALE", Text, "垂直スケール(V/div)", "1.0"
+,PARAM, "H_SCALE", Text, "水平スケール(s/div)", "1.0E-3"
+,SEQUENCE, 10, Gpib_Send, "$CHANNEL$:SCAle $V_SCALE$;:HORizontal:MAIn:SCAle $H_SCALE$"
+,SEQUENCE, 20, Exit
+
+; ==============================================================================
+; エッジトリガ設定コマンド (SET_TRIG)
+; ==============================================================================
+COMMAND, "SET_TRIG"
+,PARAM, "TRIG_SRC", List, "トリガソース", "CH1", "CH2", "EXT"
+,PARAM, "TRIG_SLOPE", List, "スロープ", "RISE", "FALL"
+,PARAM, "TRIG_LEVEL", Text, "トリガレベル(V)", "1.0"
+,SEQUENCE, 10, Gpib_Send, "TRIGger:MAIn:TYPe EDGE;:TRIGger:MAIn:EDGE:SOUrce $TRIG_SRC$;:TRIGger:MAIn:EDGE:SLOpe $TRIG_SLOPE$;:TRIGger:MAIn:LEVel $TRIG_LEVEL$"
+,SEQUENCE, 20, Exit
+
+; ==============================================================================
+; 波形取り込み開始・停止コマンド (ACQ_CTRL)
+; ==============================================================================
+COMMAND, "ACQ_CTRL"
+,PARAM, "ACQ_STATE", List, "取り込み状態", "RUN", "STOP"
+,SEQUENCE, 10, Gpib_Send, "ACQuire:STATE $ACQ_STATE$"
+,SEQUENCE, 20, Exit
+
+; ==============================================================================
+; 通信終了・解放コマンド (CLOSE)
+; ==============================================================================
+COMMAND, "CLOSE"
+,SEQUENCE, 10, Gpib_Send, "HEADer OFF"
+,SEQUENCE, 20, Gpib_Close
+,SEQUENCE, 30, Exit

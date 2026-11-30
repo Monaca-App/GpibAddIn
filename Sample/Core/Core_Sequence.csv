@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; Common.Core.Commands Sample: Sequence ドメイン (主要フロー制御コマンド網羅)
-; 対象: Version / Loop / Next / Break / Judge / Jump / Equal / Call / Return
+; 対象: Version / Loop / Next / Break / Judge / Jump / Equal
 ;       OnError / SetError / ClearError / Wait / WaitMs / WaitSec / Msg_Box / Exit
 ; ==============================================================================
 TITLE, "Core Sequence フロー制御サンプル"

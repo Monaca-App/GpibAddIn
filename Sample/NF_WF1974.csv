@@ -1,0 +1,107 @@
+; ==============================================================================
+; GPIB Macro Script
+; 生成AI: Antigravity (Gemini)
+; 対象機器: 株式会社エヌエフ回路設計ブロック (NF Corporation) WF1973 / WF1974 マルチファンクションジェネレータ (ファンクションジェネレータ (信号発生器))
+; 機器名称: NF_WF1974
+; 準拠マニュアル: WF1973 / WF1974 取扱説明書 外部制御 (SCPI-1999) (https://www.nfcorp.co.jp/)
+; 作成日: 2026-11-26
+; ==============================================================================
+TITLE, "NF_WF1974"
+,DEVICEBOARD, 0 ; GPIBボード番号
+,DEVICEADDRESS1ST, 2 ; プライマリアドレス(既定値:2)
+,DEVICEADDRESS2ND, -1 ; セカンダリアドレス(不使用)
+,DELIMITER, LF ; デリミタ設定(LF)
+,EOI, true ; EOI送出あり
+,SERIALSTATUS, 1, "未使用"
+,SERIALSTATUS, 2, "未使用"
+,SERIALSTATUS, 3, "エラーキューあり(EAV)"
+,SERIALSTATUS, 4, "クエスチョナブルサマリ(QUES)"
+,SERIALSTATUS, 5, "メッセージあり(MAV)"
+,SERIALSTATUS, 6, "標準イベントサマリ(ESB)"
+,SERIALSTATUS, 7, "サービスリクエスト(RQS/MSS)"
+,SERIALSTATUS, 8, "オペレーションサマリ(OPER)"
+
+; ==============================================================================
+; 通信オープン・機器初期化コマンド (INIT)
+; 計測開始前に1回実行し、以降の測定・制御コマンドの高速な繰り返し実行を可能にする
+; ==============================================================================
+COMMAND, "INIT"
+,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;:OUTPut1:STATe OFF;:OUTPut2:STATe OFF", "*RST;*CLS;:OUTPut1:STATe OFF;:OUTPut2:STATe OFF"
+,PARAM, "SEND_INIT", List, "初期化コマンド送信", "ON", "OFF"
+,SEQUENCE, 10, Gpib_Open
+,SEQUENCE, 20, Gpib_Init
+,SEQUENCE, 25, Judge, EQU, "$SEND_INIT$", "ON", #SKIP_INIT#
+,SEQUENCE, 30, Gpib_Send, "$INIT_CMD$"
+,SEQUENCE, #SKIP_INIT#, Exit
+
+; ==============================================================================
+; 設定周波数リードバック取得コマンド (READ_FREQ)
+; 単発測定(COUNT=1)と連続測定を統合し、規定回数到達時はWaitをスキップして即時終了する
+; ==============================================================================
+COMMAND, "READ_FREQ", "RESULT_DATA"
+,PARAM, "CH", List, "チャネル番号", "1", "2"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100", "500", "1000"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000", "5000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+1.000000E+03"
+; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 30, Param_Set, "READ_FREQ", "0", "LOOP_CNT"
+; --- 測定ループ開始 ---
+,SEQUENCE, #LOOP_START#, Gpib_Send, ":SOURce$CH$:FREQuency:CW?"
+,SEQUENCE, 50, Gpib_DebugData, "$DEBUG_VAL$"
+,SEQUENCE, 60, Gpib_Receive
+,SEQUENCE, 70, Gpib_Wait, "0", 5000
+; --- タイムスタンプ有無によるパース分岐 ---
+,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 100, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+; --- 取得回数判定（規定回数到達時はWaitをスキップして即時終了） ---
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "READ_FREQ", "LOOP_CNT", "1"
+,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 130, Wait, $INTERVAL$
+,SEQUENCE, 140, Jump, #LOOP_START#
+; --- 終了処理 ---
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 160, Exit
+
+; ==============================================================================
+; 基本波形・周波数・振幅・オフセット設定コマンド (SET_WAVE)
+; ==============================================================================
+COMMAND, "SET_WAVE"
+,PARAM, "CH", List, "チャネル番号", "1", "2"
+,PARAM, "SHAPE", List, "波形種別", "SIN", "SQU", "RAMP", "PULS", "NOIS", "DC"
+,PARAM, "FREQ", Text, "周波数(Hz)", "1000"
+,PARAM, "AMPL", Text, "振幅(Vpp)", "1.00"
+,PARAM, "OFFSET", Text, "DCオフセット(V)", "0.00"
+,SEQUENCE, 10, Gpib_Send, ":SOURce$CH$:FUNCtion:SHAPe $SHAPE$;:SOURce$CH$:FREQuency:CW $FREQ$;:SOURce$CH$:VOLTage:LEVel:IMMediate:AMPLitude $AMPL$VPP;:SOURce$CH$:VOLTage:LEVel:IMMediate:OFFSet $OFFSET$"
+,SEQUENCE, 20, Exit
+
+; ==============================================================================
+; 出力位相設定コマンド (SET_PHASE)
+; ==============================================================================
+COMMAND, "SET_PHASE"
+,PARAM, "CH", List, "チャネル番号", "1", "2"
+,PARAM, "PHASE", Text, "位相角(deg)", "0.0"
+,SEQUENCE, 10, Gpib_Send, ":SOURce$CH$:PHASe:ADJust $PHASE$DEG"
+,SEQUENCE, 20, Exit
+
+; ==============================================================================
+; チャネル出力 ON/OFF 制御コマンド (OUTP_SET)
+; ==============================================================================
+COMMAND, "OUTP_SET"
+,PARAM, "CH", List, "チャネル番号", "1", "2"
+,PARAM, "OUTP_STATE", List, "出力状態", "OFF", "ON"
+,SEQUENCE, 10, Gpib_Send, ":OUTPut$CH$:STATe $OUTP_STATE$"
+,SEQUENCE, 20, Exit
+
+; ==============================================================================
+; 通信終了・解放コマンド (CLOSE)
+; ==============================================================================
+COMMAND, "CLOSE"
+,SEQUENCE, 10, Gpib_Send, ":OUTPut1:STATe OFF;:OUTPut2:STATe OFF"
+,SEQUENCE, 20, Gpib_Close
+,SEQUENCE, 30, Exit

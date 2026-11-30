@@ -39,7 +39,7 @@
 
 ### 2. マルチベンダー対応（GPIBドライバ）
 * CONTEC 製ボード（`CGPIB.dll`）および Interface 製ボード（`GPC4304.dll`）の両ドライバに対応し、メイン画面のメニュー（[環境設定...] ➔ [CONTEC] または [Interface]）からワンクリックで、環境や保有ハードウェアに合わせて柔軟に切り替え可能です。
-* メイン画面のメニュー（[環境設定...] ➔ [Debug]）を有効にすることで、実機ハードウェアやドライバー DLL が存在しない環境でも完全な動作シミュレーションが可能です（実機やGPIBボード、各メーカー提供ドライバーがないPCでも、シーケンス作成やUI連携テストを行えます）。
+* メイン画面のメニュー（[環境設定...] ➔ [デバッグ]）を有効にすることで、実機ハードウェアやドライバー DLL が存在しない環境でも完全な動作シミュレーションが可能です（実機やGPIBボード、各メーカー提供ドライバーがないPCでも、シーケンス作成やUI連携テストを行えます）。
 
 ### 3. 複数台接続＆機能特化型CSVの柔軟な混在運用
 * **同型機の複数台マルチ接続（台数分ロードで自動連番）**:
@@ -99,7 +99,7 @@
 | セル位置 | 先頭セル（基準） | +1列 | +2列 | +3列 | +4列 | +5列以降 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **役割** | **Label (実行)** | **Wait (待機)** | **Command** | **Result (結果)** | **Param 1** | **Param 2...** |
-| **上段セル**<br>*(項目名/Help)* | — | 待機時間(ms) | コマンド名 | 取得結果 | パラメータ名 | パラメータ名 |
+| **上段セル**<br>*(項目名/Help)* | — | `Wait(ms)` | `Command` | `Result` | パラメータ名 | パラメータ名 |
 | **下段セル**<br>*(設定値/ボタン)* | **[ 実行 ]**<br>*(ActiveX)* | `500` | `MEAS_VOLT` | `12.345 V` | `CH1` | `10V` |
 
 <br>
@@ -139,8 +139,11 @@ Excel 上部に表示される専用リボンタブ（「アドイン」タブ�
 | **ツール (`tool`)** | **スタイル保存 (`Save_Style`)** | 現在選択されている行のセル装飾（背景色、罫線、フォント、列幅等）を読み取り、今後の新規作成時の既定テンプレートとして保存します。 |
 | **ツール (`tool`)** | **Startボタン配置 (`Start`)** | シート上に **4 列制御ブロック（`Start` 一括実行ボタン・`Step` 1行実行ボタン・`開始位置` 選択セル・`現在位置` 表示セル）** を配置します。 |
 | **ツール (`tool`)** | **シーケンス削除 (`Delete_Sequence`)** | 選択中のシーケンス行（2行分）または Start 制御ブロック行を、Excel内部の連携を安全に解除しながら削除します。 |
+| **ツール (`tool`)** | **スタイル適用 (`Align_Buttons`)** | アクティブシート上の全シーケンス行・制御ブロックへ保存済みスタイル（背景色・罫線・フォント・列幅・ボタンスタイル）を一括適用し、全 Monaca ボタンを現在のセルサイズへ整列・再描画します。 |
+| **ツール (`tool`)** | **テレメトリ分析 (`Telemetry_Analyzer`)** | テレメトリログ（`telemetry_*.jsonl`）のコマンド別集計・棒グラフ・ウォーターフォール・構造化ログを GUI で可視化分析します。 |
 | **GPIB制御 (`GPIB`)** | **ツール起動 (`ToolOpen`)** | 通信制御用アプリケーションのメイン操作画面を表示します。接続状態の確認や通信ログのモニタリングが可能です。 |
 | **GPIB制御 (`GPIB`)** | **シーケンス配置 (`Make_Sequence`)** | 初回配置列をシートの基準カラムとして同一列に整列生成します（既存シーケンス行では確認後に直下行へ自動挿入または直接書込）。 |
+| **GPIB制御 (`GPIB`)** | **環境起動配置 (`Place_EnvLauncher`)** | 「使い方」シート等のセットアップページ上の任意セルへ、ファイル指定付き GPIB 起動ブロック（2 行×3 列）を配置します。 |
 
 ---
 
@@ -155,22 +158,22 @@ Excel リボンメニューの **「ツール起動 (`ToolOpen`)」** ボタン�
   ├── ---------------------------- (セパレータ)
   ├── [✔] CONTEC
   ├── [ ] Interface
-  └── [✔] Debug
+  └── [✔] デバッグ
 ```
 
 ### 1. CONTEC / Interface（ドライバーメーカー切替）
 * **機能**: 使用する GPIB ドライバー（CONTEC 社製 `CGPIB.DLL` / Interface 社製 `gpc4304.dll`）をメニューから直接切り替えます。
 * **仕様**: 排他選択（どちらか一方のみチェック）となっており、選択したメーカーのドライバーへ即座に切り替わり自動保存されます。
-* **安全性**: 実機モード（Debug が OFF）の際に対象ドライバー DLL が存在しない場合は警告ダイアログが表示され、デバッグモード（シミュレーション）で安全に切り替えるか選択できます。また、通信ポートが開いている（接続中）状態では誤動作防止のため切り替えはブロックされます。
+* **安全性**: 実機モード（デバッグが OFF）の際に対象ドライバー DLL が存在しない場合は警告ダイアログが表示され、デバッグモード（シミュレーション）で安全に切り替えるか選択できます。また、通信ポートが開いている（接続中）状態では誤動作防止のため切り替えはブロックされます。
 
-### 2. Debug（デバッグ動作・シミュレーションモード切替）
-メニューの **[環境設定...] ➔ [Debug]** のチェックを切り替えることで、 **GPIB ボードや実機計測器が接続されていない PC 環境でもデバッグ動作・シミュレーションが可能** になります。
+### 2. デバッグ（デバッグ動作・シミュレーションモード切替）
+メニューの **[環境設定...] ➔ [デバッグ]** のチェックを切り替えることで、 **GPIB ボードや実機計測器が接続されていない PC 環境でもデバッグ動作・シミュレーションが可能** になります。
 
 * **用途**:
   * 実機や GPIB ボードがない開発用 PC やオフィス PC での動作確認
   * Excel 上でのシーケンス構築、リボンメニューの動作、ボタン配置やセル展開などの UI 連携テスト
 * **動作仕様**:
-  * メニューの [Debug] を有効（ON）にすることで、物理的な GPIB API（DLL）の呼び出しを安全にバイパスし、実機ハードウェアや各メーカー提供のドライバー（DLL）がインストールされていない PC 環境であっても、DLL 呼び出しを内部で安全にエミュレートし、擬似データを受信・展開してシーケンス処理をシミュレーション実行できます。
+  * メニューの [デバッグ] を有効（ON）にすることで、物理的な GPIB API（DLL）の呼び出しを安全にバイパスし、実機ハードウェアや各メーカー提供のドライバー（DLL）がインストールされていない PC 環境であっても、DLL 呼び出しを内部で安全にエミュレートし、擬似データを受信・展開してシーケンス処理をシミュレーション実行できます。
   * 実機制御を行う本番環境ではチェックを外して無効（OFF）にして運用してください。
 * **安全性**:
   * チェックを外して実機モードに戻そうとした際、対象 DLL がシステムにインストールされていない場合はエラー通知を表示して実機切り替えを安全に防御します。
@@ -179,7 +182,7 @@ Excel リボンメニューの **「ツール起動 (`ToolOpen`)」** ボタン�
 メニューの **[時刻表示] ➔ [時刻有効] / [時刻無効]** から、送受信データログの各行の先頭にミリ秒精度のタイムスタンプ（`[ yyyy/MM/dd HH:mm:ss.fff ]`）を付加してリアルタイム表示・記録するかどうかを切り替えることができます。
 
 ### 4. バージョン情報確認（オフライン完全対応）
-メニューの **[ヘルプ] ➔ [バージョン情報...]** を開くことで、現在稼働しているアプリケーションの正式バージョン番号（例: `Version 0.9.5.0`）、著作権情報、および動作環境（.NET Framework / OS 情報）をダイアログで確認できます。外部インターネット接続を一切行わないため、工場や研究所のオフラインPCでも安心してご利用いただけます。
+メニューの **[ヘルプ] ➔ [バージョン情報...]** を開くことで、現在稼働しているアプリケーションの正式バージョン番号（例: `Version 0.9.6.0`）、ロード済み拡張プラグインのバージョン一覧、著作権情報、および動作環境（.NET Framework / OS 情報）をダイアログで確認できます。外部インターネット接続を一切行わないため、工場や研究所のオフラインPCでも安心してご利用いただけます。
 
 ---
 
@@ -377,8 +380,9 @@ GpibAddIn で実行される制御コマンドや機器定義は、独自の階�
 | **`Text`** | 汎用テキスト入力。自由な文字列や数値を入力できます。 |
 | **`List`** | ドロップダウンリスト。定義された選択肢が Excel の「データの入力規則」としてセルへ自動適用されます。 |
 | **`Range`** | 測定結果展開用。受信したカンマ・改行区切りの配列データを、Excel セルへ縦横 2次元自動展開します。 |
-| **`Value`** | 数値検証付きの入力スタイル。 |
-| **`Work`** | マクロ内部の一時メモリ・バッファとして利用される領域。 |
+| **`Number`** | 数値検証付きの入力スタイル。設定値や上限値用。 |
+| **`Label`** | 実行行のラベル（ジャンプ先・遷移先セル番地／名前定義など）を指定するスタイル。 |
+| **`Work`** | マクロ内部の一時メモリ・バッファとして利用される領域（Excel シート列には展開されません）。 |
 
 ### 3. 複数台接続＆機能特化型運用の仕様
 
@@ -410,20 +414,33 @@ GpibAddIn で実行される制御コマンドや機器定義は、独自の階�
 
 このような高度で柔軟な測定ラインの構築も、プロパティ画面での簡単な操作だけでスムーズに実現できます。
 
-### 4. 同梱サンプルマクロスクリプト（CSV）＆ AI 自動生成プロンプト集
-機器のマニュアル（取扱説明書）をもとに、ChatGPT や Claude、Gemini などの AI にマクロスクリプト（CSV：全 **90 コマンド** ＝ GPIB 固有 27 コマンド ＋ 共通基盤 Core 63 コマンドを利用可能）を自動生成させるための専用指示書プロンプトおよび即実行可能なサンプル CSV が同梱されています。  
+### 4. 同梱サンプルマクロスクリプト（CSV）・Excel サンプルブック（XLSX）＆ AI 自動生成プロンプト集
+機器のマニュアル（取扱説明書）をもとに、ChatGPT や Claude、Gemini などの AI にマクロスクリプト（CSV：全 **91 コマンド** ＝ GPIB 固有 27 コマンド ＋ 共通基盤 Core 64 コマンドを利用可能）を自動生成させるための専用指示書プロンプト、即実行可能なサンプル CSV、および各機種対応の Excel サンプルブック（`.xlsx`）が同梱されています。  
 独自の機器プロンプトやスクリプトを新規作成する方法については、 **[`Sample/指示書.txt`](./Sample/指示書.txt)** を参考にしてください。
 
 * **[`Sample/指示書.txt`](./Sample/指示書.txt)**: AI プロンプトおよびマクロスクリプト自動生成の指示書・作成手順
 * **共通 GPIB 制御**: **[`Sample/General.csv`](./Sample/General.csv)** ／ **[`Sample/general_prompt.md`](./Sample/general_prompt.md)** （Open/Close/DCL/IFC/REN 等の共通制御マクロ＆プロンプト）
-* **Keysight / Agilent 3458A**: **[`Sample/AG_3458a.csv`](./Sample/AG_3458a.csv)** ／ **[`Sample/AG_3458a_prompt.md`](./Sample/AG_3458a_prompt.md)** （8½桁 高確度デジタルマルチメータ用マクロ＆プロンプト）
-* **HP 34401A**: **[`Sample/HP_34401.csv`](./Sample/HP_34401.csv)** ／ **[`Sample/HP_34401_prompt.md`](./Sample/HP_34401_prompt.md)** （6½桁 デジタルマルチメータ用マクロ＆プロンプト）
-* **YOKOGAWA GS200**: **[`Sample/Yoko_G200.csv`](./Sample/Yoko_G200.csv)** ／ **[`Sample/Yoko_G200_prompt.md`](./Sample/Yoko_G200_prompt.md)** （直流電圧・電流源用マクロ＆プロンプト）
+* **Keysight / Agilent 3458A**: **[`Sample/AG_3458a.csv`](./Sample/AG_3458a.csv)** ／ **[`Sample/AG_3458a.xlsx`](./Sample/AG_3458a.xlsx)** ／ **[`Sample/AG_3458a_prompt.md`](./Sample/AG_3458a_prompt.md)** （8½桁 高確度デジタルマルチメータ）
+* **HP 34401A**: **[`Sample/HP_34401.csv`](./Sample/HP_34401.csv)** ／ **[`Sample/HP_34401.xlsx`](./Sample/HP_34401.xlsx)** ／ **[`Sample/HP_34401_prompt.md`](./Sample/HP_34401_prompt.md)** （6½桁 デジタルマルチメータ）
+* **YOKOGAWA GS200**: **[`Sample/Yoko_G200.csv`](./Sample/Yoko_G200.csv)** ／ **[`Sample/Yoko_G200.xlsx`](./Sample/Yoko_G200.xlsx)** ／ **[`Sample/Yoko_G200_prompt.md`](./Sample/Yoko_G200_prompt.md)** （直流電圧・電流源）
+* **ADCMT 7461A**: **[`Sample/ADCMT_7461A.csv`](./Sample/ADCMT_7461A.csv)** ／ **[`Sample/ADCMT_7461A.xlsx`](./Sample/ADCMT_7461A.xlsx)** ／ **[`Sample/ADCMT_7461A_prompt.md`](./Sample/ADCMT_7461A_prompt.md)** （6½桁 デジタルマルチメータ）
+* **Anritsu MS2830A**: **[`Sample/Anritsu_MS2830A.csv`](./Sample/Anritsu_MS2830A.csv)** ／ **[`Sample/Anritsu_MS2830A.xlsx`](./Sample/Anritsu_MS2830A.xlsx)** ／ **[`Sample/Anritsu_MS2830A_prompt.md`](./Sample/Anritsu_MS2830A_prompt.md)** （シグナルアナライザ）
+* **HIOKI RM3545**: **[`Sample/Hioki_RM3545.csv`](./Sample/Hioki_RM3545.csv)** ／ **[`Sample/Hioki_RM3545.xlsx`](./Sample/Hioki_RM3545.xlsx)** ／ **[`Sample/Hioki_RM3545_prompt.md`](./Sample/Hioki_RM3545_prompt.md)** （抵抗計）
+* **Keithley 2400**: **[`Sample/Keithley_2400.csv`](./Sample/Keithley_2400.csv)** ／ **[`Sample/Keithley_2400.xlsx`](./Sample/Keithley_2400.xlsx)** ／ **[`Sample/Keithley_2400_prompt.md`](./Sample/Keithley_2400_prompt.md)** （ソースメータ / SMU）
+* **KIKUSUI PLZ-4W**: **[`Sample/Kiku_PLZ4W.csv`](./Sample/Kiku_PLZ4W.csv)** ／ **[`Sample/Kiku_PLZ4W.xlsx`](./Sample/Kiku_PLZ4W.xlsx)** ／ **[`Sample/Kiku_PLZ4W_prompt.md`](./Sample/Kiku_PLZ4W_prompt.md)** （多機能直流電子負荷装置）
+* **Keysight E3631A**: **[`Sample/KS_E3631A.csv`](./Sample/KS_E3631A.csv)** ／ **[`Sample/KS_E3631A.xlsx`](./Sample/KS_E3631A.xlsx)** ／ **[`Sample/KS_E3631A_prompt.md`](./Sample/KS_E3631A_prompt.md)** （トリプル出力直流電源）
+* **NF WF1974**: **[`Sample/NF_WF1974.csv`](./Sample/NF_WF1974.csv)** ／ **[`Sample/NF_WF1974.xlsx`](./Sample/NF_WF1974.xlsx)** ／ **[`Sample/NF_WF1974_prompt.md`](./Sample/NF_WF1974_prompt.md)** （マルチファンクションジェネレータ）
+* **Rohde & Schwarz FSV**: **[`Sample/RS_FSV.csv`](./Sample/RS_FSV.csv)** ／ **[`Sample/RS_FSV.xlsx`](./Sample/RS_FSV.xlsx)** ／ **[`Sample/RS_FSV_prompt.md`](./Sample/RS_FSV_prompt.md)** （シグナル＆スペクトラムアナライザ）
+* **Tektronix TDS2000B/C**: **[`Sample/Tek_TDS2000.csv`](./Sample/Tek_TDS2000.csv)** ／ **[`Sample/Tek_TDS2000.xlsx`](./Sample/Tek_TDS2000.xlsx)** ／ **[`Sample/Tek_TDS2000_prompt.md`](./Sample/Tek_TDS2000_prompt.md)** （デジタルストレージオシロスコープ）
+* **YOKOGAWA WT310E**: **[`Sample/Yoko_WT310E.csv`](./Sample/Yoko_WT310E.csv)** ／ **[`Sample/Yoko_WT310E.xlsx`](./Sample/Yoko_WT310E.xlsx)** ／ **[`Sample/Yoko_WT310E_prompt.md`](./Sample/Yoko_WT310E_prompt.md)** （デジタルパワーメータ）
+* **共通基盤コマンドサンプル (`Sample/Core/`・CSV 6 ファイル)**:
+  * **[`Sample/Core/Core_Array.csv`](./Sample/Core/Core_Array.csv)** ／ **[`Sample/Core/Core_Excel.csv`](./Sample/Core/Core_Excel.csv)** ／ **[`Sample/Core/Core_File.csv`](./Sample/Core/Core_File.csv)** ／ **[`Sample/Core/Core_Param.csv`](./Sample/Core/Core_Param.csv)** ／ **[`Sample/Core/Core_Sequence.csv`](./Sample/Core/Core_Sequence.csv)** ／ **[`Sample/Core/Core_Work.csv`](./Sample/Core/Core_Work.csv)**
+  * ※ `Core_*.xlsx` は TermAddIn 専用のため、GpibAddIn には CSV サンプルのみ同梱されます。
 
-### 5. Excel サンプルブック (`GpibSample.xlsx`)
-シーケンス行や実行ボタンがあらかじめ配置された Excel のサンプルファイルとして、本リポジトリに **[`Sample/GpibSample.xlsx`](./Sample/GpibSample.xlsx)** が用意されています。  
-本サンプルブックを実行する際は、事前にプロパティ画面から **[`Sample/General.csv`](./Sample/General.csv)** （共通制御用）と **[`Sample/AG_3458a.csv`](./Sample/AG_3458a.csv)** （3458A デジタルマルチメータ用）を読み込ませてください。  
-アドイン導入後、本ファイルを開くことで実際の動作イメージの確認やテスト実行をすぐにお試しいただけます。
+### 5. Excel サンプルブック (`GpibSample.xlsx` ＆ 各機種別 `.xlsx`)
+シーケンス行や実行ボタンがあらかじめ配置された基本サンプルブックとして **[`Sample/GpibSample.xlsx`](./Sample/GpibSample.xlsx)** が用意されているほか、上記 13 機種それぞれの専用 Excel サンプルブック（`Sample/*.xlsx`）も同梱されています。  
+`GpibSample.xlsx` を実行する際は、事前にプロパティ画面から **[`Sample/General.csv`](./Sample/General.csv)** （共通制御用）と **[`Sample/AG_3458a.csv`](./Sample/AG_3458a.csv)** （3458A デジタルマルチメータ用）を読み込ませてください。  
+アドイン導入後、各サンプルブックを開くことで実際の動作イメージの確認やテスト実行をすぐにお試しいただけます。
 
 ---
 
@@ -433,7 +450,7 @@ GpibAddIn で実行される制御コマンドや機器定義は、独自の階�
 
 * **設定ファイルパス**: `%USERPROFILE%\Desktop\Monaca\Setting.xml`（`<USER_DIR>\Desktop\Monaca\Setting.xml`）
   * ※ デスクトップ上の `Monaca` フォルダがデフォルトの配置先となります。
-  * ※ 購入後にメール（送信元: `sales@monaca-app-store.com`）で届くライセンスファイル（`GpibAddIn.License`）も本設定ファイルと同じフォルダ（`%USERPROFILE%\Desktop\Monaca\`）に配置します。
+  * ※ 購入後にメール（送信元: `sales@monaca-app-store.com`）で届くライセンスファイル（`GpibAddIn.License`）は `%USERPROFILE%\Desktop\Monaca\License\`（または `%USERPROFILE%\Desktop\Monaca\`）に配置します。
 * **主な設定項目**:
   * `Common` テーブル `Styles` セクション: 各セルの背景色、罫線スタイル、文字配置、列幅等の共通装飾テンプレート情報（全アドイン共通）
   * `Common` テーブル `System` (`Language`): UI 表示言語コード（`""` = 自動判別、`"ja-JP"` = 日本語、`"en-US"` = 英語）
@@ -470,7 +487,7 @@ GpibAddIn で実行される制御コマンドや機器定義は、独自の階�
 
 * ※ **【迷惑メールに関するご注意】**: 送信用メールアドレス（`sales@monaca-app-store.com`）からのご案内メールが届かない場合は、迷惑メールフォルダやゴミ箱をご確認いただくか、事前に受信許可（ホワイトリスト登録等）していただくようお願いいたします。
 * ※ サブスクリプションプランは自動更新しません。更新時は再度申し込んでください。
-* ※ **ライセンスの無いPC（評価版・ライセンス未適用環境）での制限事項**: Excelを開いた時点で、 **すでにシート上に記載されている既存シーケンスの動作確認（実行）は行えません** （動作確認できるのは、 **Excelをオープンした以降に追加したシーケンスのみ** となります）。
+* ※ **ライセンスの無いPC（試用環境・ライセンス未適用環境）での制限事項**: アドイン起動から **10 分間の期間限定版** として動作し、10 分超過後は未保有機能のコマンド実行をスルー（結果セルへ `"NOP"` 転記・初回のみ案内通知）します。
 * ※ **ライセンスの有るPCでの動作およびファイル互換性**: 正式ライセンスがあるPCでは、保存された既存シーケンスも含めて制限なく即座に全自動実行できます。また、ライセンスの無いPC（評価版環境やノートPC等）で作成したExcelファイルであっても、ライセンスの有るPC（本番運用PC）で開けば何ら問題なくそのまま自動測定を実行できます。事前準備と本番運用のシームレスな分業が可能です。
 
 ### ⚠️ ライセンス形態とご購入時（お支払い画面）の必須入力事項
@@ -516,7 +533,7 @@ GpibAddIn で実行される制御コマンドや機器定義は、独自の階�
 届いたライセンスファイルを、本アドインの **設定ファイルパス（`Setting.xml` と同じフォルダ）** に配置してください。
 
 1. **ライセンスファイルの配置先**:
-   * **配置パス**: `%USERPROFILE%\Desktop\Monaca\GpibAddIn.License`  
+   * **推奨配置パス**: `%USERPROFILE%\Desktop\Monaca\License\GpibAddIn.License`（従来の `%USERPROFILE%\Desktop\Monaca\GpibAddIn.License` でも認識されます）  
      （エクスプローラーのアドレスバーに `%USERPROFILE%\Desktop\Monaca` と入力して開くか、デスクトップ上の `Monaca` フォルダを開きます）
    * ※ インストール時に配置パスを変更した場合は、そちらに配置してください。
 2. **ライセンスの有効化（アクティベーション）**:

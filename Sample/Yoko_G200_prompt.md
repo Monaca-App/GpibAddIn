@@ -10,13 +10,13 @@
 ## 📚 1. 参照ドキュメントおよび準拠規格
 
 1. **システム文法・構文規約（最優先遵守）**
-   * `Manual/GpibAddIn/マクロスクリプト取扱説明書.Md`（GPIBマクロスクリプト 総合取扱説明書 兼 AI自動生成指示書）
+   * `Manual/Apr/GpibAddIn/マクロスクリプト取扱説明書.Md`（GPIBマクロスクリプト 総合取扱説明書 兼 AI自動生成指示書）
 2. **通信・制御個別仕様（GPIB 専用コマンドセットおよび共通基盤）**
-   * `Manual/GpibAddIn/GPIB/Gpib_Open.Md` / `Manual/GpibAddIn/GPIB/Gpib_Init.Md` / `Manual/GpibAddIn/GPIB/Gpib_Close.Md`（GPIB ボード接続・初期化・切断）
-   * `Manual/GpibAddIn/GPIB/Gpib_Send.Md` / `Manual/GpibAddIn/GPIB/Gpib_Receive.Md` / `Manual/GpibAddIn/GPIB/Gpib_Wait.Md` / `Manual/GpibAddIn/GPIB/Gpib_DebugData.Md`（GPIB 送受信・バス待機・デバッグ疑似データ設定）
-   * `Manual/Core/Work/Time_Stamp.Md` / `Manual/Core/Work/Set_Data.Md`（タイムスタンプ制御・受信データ抽出）
-   * `Manual/Core/Param/Param_Set.Md` / `Manual/Core/Param/Param_Add.Md` / `Manual/Core/Param/Exit.Md`（パラメータ設定・加算・終了制御）
-   * `Manual/Core/Sequence/Judge.Md` / `Manual/Core/Sequence/Jump.Md` / `Manual/Core/Sequence/Wait.Md`（比較判定・ジャンプ・周期ウェイト制御）
+   * `Manual/Apr/GpibAddIn/GPIB/Gpib_Open.Md` / `Manual/Apr/GpibAddIn/GPIB/Gpib_Init.Md` / `Manual/Apr/GpibAddIn/GPIB/Gpib_Close.Md`（GPIB ボード接続・初期化・切断）
+   * `Manual/Apr/GpibAddIn/GPIB/Gpib_Send.Md` / `Manual/Apr/GpibAddIn/GPIB/Gpib_Receive.Md` / `Manual/Apr/GpibAddIn/GPIB/Gpib_Wait.Md` / `Manual/Apr/GpibAddIn/GPIB/Gpib_DebugData.Md`（GPIB 送受信・バス待機・デバッグ疑似データ設定）
+   * `Manual/Apr/Core/Work/Time_Stamp.Md` / `Manual/Apr/Core/Work/Set_Data.Md`（タイムスタンプ制御・受信データ抽出）
+   * `Manual/Apr/Core/Param/Param_Set.Md` / `Manual/Apr/Core/Param/Param_Add.Md` / `Manual/Apr/Core/Param/Exit.Md`（パラメータ設定・加算・終了制御）
+   * `Manual/Apr/Core/Sequence/Judge.Md` / `Manual/Apr/Core/Sequence/Jump.Md` / `Manual/Apr/Core/Sequence/Wait.Md`（比較判定・ジャンプ・周期ウェイト制御）
 3. **対象機器マニュアル（通信仕様・SCPIコマンド仕様）**
    * 横河計測株式会社『GS200 ユーザーズマニュアル』（IM GS210-01JA）
    * URL: https://cdn.tmi.yokogawa.com/18/6218/files/IMGS210-01JA.pdf
@@ -37,7 +37,9 @@
 
 3. **PARAM 定義における「表示名（第5）」「初期値（第6）」の省略完全禁止（最重要）**
    * 書式: `,PARAM, [パラメータキー], [データ型], [表示名], [初期値], [追加選択肢...]`
-   * データ型は `Text`, `List`, `Range`, `Value`, `Label`, `Work` の6種類のみ使用可能です。
+   * データ型は `Text`, `List`, `Range`, `Number`, `Label`, `Work` の6種類のみ使用可能です。
+   * **【制限事項】`List` 選択肢内のカンマ `,` 禁止と回避策**: Excel のデータ入力規則（リスト生成）の制限により、`,`（カンマ）を含む文字列を `List` パラメータの選択肢にしてはなりません。実コマンド引数等に `,` を含む候補を切り替える場合は、カンマを含まない **分かりやすい識別子（ラベル）のリスト** を定義し、シーケンス内の **`Judge` 分岐** によって実際のカンマ付き文字列を直接埋め込んで回避してください。
+   * **【必須規約】コマンド命名規則（重複防止）**: 機器ごとに一意な英数字識別子を `TITLE` に設定し、同一 `TITLE` 内および `GENERAL` ブロック内で `COMMAND` 名を重複させないこと（`GENERAL` 配下には用途を識別できるプレフィックスを付与すること）。
    * **いかなるデータ型（`Range` 型や `Work` 型を含む）であっても、第5フィールド（表示名）および第6フィールド（初期値）の省略は絶対禁止** です（4フィールド以下で記述すると `IndexOutOfRangeException` が発生します）。初期値が空の場合は必ず `""` を明記してください。
      * 正しい例（Range型）: `,PARAM, "RESULT_DATA", Range, "測定データ結果", ""`
      * 正しい例（Work型）: `,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"`
@@ -46,7 +48,7 @@
    * `TITLE` ブロック配下では行末コメント（`; ...`）が許可されますが、`COMMAND` ブロック配下の `PARAM` 行および `SEQUENCE` 行では **行末コメントは完全禁止** です。コメントは必ず独立した行（行頭 `;`）として記述してください。
 
 5. **正式マクロコマンド名の厳守（旧コマンド名・存在しないコマンド名の使用禁止）**
-   * `SEQUENCE` 行の第4フィールドに指定するマクロコマンド名は、`Manual/GpibAddIn/マクロスクリプト取扱説明書.Md` の「5. マクロコマンド詳細リファレンス」に定義された正式名称のみを使用してください。
+   * `SEQUENCE` 行の第4フィールドに指定するマクロコマンド名は、`Manual/Apr/GpibAddIn/マクロスクリプト取扱説明書.Md` の「5. マクロコマンド詳細リファレンス」に定義された正式名称のみを使用してください。
    * **使用すべき正式コマンド名**:
      * GPIB通信制御: `Gpib_Open`, `Gpib_Init`, `Gpib_Send`, `Gpib_DebugData`, `Gpib_Receive`, `Gpib_SendReceive`, `Gpib_Wait`, `Gpib_Close`
      * ワークバッファ・時刻制御: `Time_Stamp`, `Set_Data`
@@ -169,6 +171,8 @@
 - [ ] ファイル先頭のヘッダコメントに、他者が再現できるよう自身のAIエンジン（モデル名・ティア等）を正確に判別できる `; 生成AI: <エージェント名> (<AIエンジン名>)` および GS200 の機器情報・マニュアルURLが記載されているか？
 - [ ] `TITLE` 配下の `SERIALSTATUS`（1〜8）の名称がすべて日本語に翻訳されているか？
 - [ ] すべての `PARAM`, `SEQUENCE`, および `TITLE` 配下設定行が行頭カンマ（`,`）から始まっているか？
+- [ ] 【制限事項】Excel のリスト生成の制限に準拠し、`List` 型パラメータの選択肢に `,`（カンマ）を含む文字列が一切使われていないか（`,` を含む引数を切り替える場合は、識別子のリストとシーケンス内 `Judge` 分岐による文字列埋め込みで回避しているか）
+- [ ] 【命名規則】機器ごとに一意な `TITLE` 識別子が設定され、同一 `TITLE` 内および `GENERAL` ブロック内で `COMMAND` 名が重複していないか
 - [ ] すべての `PARAM` 行が第5フィールド（表示名）と第6フィールド（初期値）を備えているか（4フィールド以下の行が存在しないか）？
 - [ ] `COMMAND` ブロック配下の `PARAM` 行・`SEQUENCE` 行に行末コメント（`;`）が一切含まれていないか？
 - [ ] 使用しているすべてのマクロコマンド名が、取扱説明書5章の正式名称（`Gpib_Open`, `Gpib_Init`, `Gpib_Send`, `Gpib_Receive`, `Gpib_Wait`, `Gpib_Close`, `Time_Stamp`, `Set_Data`, `Param_Set`, `Param_Add`, `Judge`, `Jump`, `Wait`, `Exit`）と完全一致しているか？

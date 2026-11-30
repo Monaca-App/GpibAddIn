@@ -1,42 +1,182 @@
-﻿ターミナルコマンド実行 を禁止した状態で、以下を実行してください
+ターミナルコマンド実行 を禁止した状態で、以下を実行してください
 ------------------------------------------------------------------------------------------
 
-Manual\GpibAddIn\マクロスクリプト取扱説明書.Md を読み込んで、
+Manual\Apr\GpibAddIn\マクロスクリプト取扱説明書.Md を読み込んで、
 https://cdn.tmi.yokogawa.com/18/6218/files/IMGS210-01JA.pdf を元に、
 
 G200 用の GPIBマクロスクリプト自動生成 AI指示書を
-Sample\GpibAddIn\Yoko_G200_prompt.md として作成してください
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\Yoko_G200_prompt.md として作成してください
 
 続いて その Yoko_G200_prompt.md から GPIBマクロスクリプト を
-Sample\GpibAddIn\Yoko_G200.csv として作成してください
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\Yoko_G200.csv として作成してください
 
 受信データの取得回数をパラメータで指定できるようにしてください。合わせてサンプリング周期を指定できるようにしてください
 取得データにタイムスタンプを追加するか否かをパラメータで指定できるようにしてください。
 
 ------------------------------------------------------------------------------------------
 
-Manual\GpibAddIn\マクロスクリプト取扱説明書.Md を読み込んで、
+Manual\Apr\GpibAddIn\マクロスクリプト取扱説明書.Md を読み込んで、
 https://dfzk-www.oss-cn-beijing.aliyuncs.com/www-PRD/resources/files/Ag_3458A_UserGuide_en.pdf を元に、
 
 3458a用の GPIBマクロスクリプト自動生成 AI指示書を
-Sample\GpibAddIn\AG_3458a_prompt.md として作成してください
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\AG_3458a_prompt.md として作成してください
 
 続いて その AG_3458a_prompt.md から GPIBマクロスクリプト を
-Sample\GpibAddIn\AG_3458a.csv として作成してください
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\AG_3458a.csv として作成してください
 
 受信データの取得回数をパラメータで指定できるようにしてください。合わせてサンプリング周期を指定できるようにしてください
 取得データにタイムスタンプを追加するか否かをパラメータで指定できるようにしてください。
 
 ------------------------------------------------------------------------------------------
 
-Manual\GpibAddIn\マクロスクリプト取扱説明書.Md を読み込んで、
+Manual\Apr\GpibAddIn\マクロスクリプト取扱説明書.Md を読み込んで、
 https://engineering.purdue.edu/~aae520/hp34401manual.pdf を元に、
 
 34401用の GPIBマクロスクリプト自動生成 AI指示書を
-Sample\GpibAddIn\HP_34401_prompt.md として作成してください
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\HP_34401_prompt.md として作成してください
 
 続いて その HP_34401_prompt.md から GPIBマクロスクリプト を
-Sample\GpibAddIn\HP_34401.csv として作成してください
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\HP_34401.csv として作成してください
+
+受信データの取得回数をパラメータで指定できるようにしてください。合わせてサンプリング周期を指定できるようにしてください
+取得データにタイムスタンプを追加するか否かをパラメータで指定できるようにしてください。
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\GpibAddIn\マクロスクリプト取扱説明書.Md を読み込んで、
+https://www.tek.com/en/manual/series-2400-sourcemeter-users-manual を元に、
+
+Keithley 2400 SourceMeter 用の GPIBマクロスクリプト自動生成 AI指示書を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\Keithley_2400_prompt.md として作成してください
+
+続いて その Keithley_2400_prompt.md から GPIBマクロスクリプト を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\Keithley_2400.csv として作成してください
+
+受信データの取得回数をパラメータで指定できるようにしてください。合わせてサンプリング周期を指定できるようにしてください
+取得データにタイムスタンプを追加するか否かをパラメータで指定できるようにしてください。
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\GpibAddIn\マクロスクリプト取扱説明書.Md を読み込んで、
+https://www.keysight.com/find/E3631A を元に、
+
+Keysight E3631A 用の GPIBマクロスクリプト自動生成 AI指示書を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\KS_E3631A_prompt.md として作成してください
+
+続いて その KS_E3631A_prompt.md から GPIBマクロスクリプト を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\KS_E3631A.csv として作成してください
+
+受信データの取得回数をパラメータで指定できるようにしてください。合わせてサンプリング周期を指定できるようにしてください
+取得データにタイムスタンプを追加するか否かをパラメータで指定できるようにしてください。
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\GpibAddIn\マクロスクリプト取扱説明書.Md を読み込んで、
+https://www.tek.com/-/manual/tq0084-primer-programmer-manual を元に、
+
+Tektronix TDS2000B/C 用の GPIBマクロスクリプト自動生成 AI指示書を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\Tek_TDS2000_prompt.md として作成してください
+
+続いて その Tek_TDS2000_prompt.md から GPIBマクロスクリプト を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\Tek_TDS2000.csv として作成してください
+
+受信データの取得回数をパラメータで指定できるようにしてください。合わせてサンプリング周期を指定できるようにしてください
+取得データにタイムスタンプを追加するか否かをパラメータで指定できるようにしてください。
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\GpibAddIn\マクロスクリプト取扱説明書.Md を読み込んで、
+https://kikusui.co.jp/ (PLZ-4W シリーズ 通信インターフェースマニュアル) を元に、
+
+KIKUSUI PLZ-4W シリーズ 用の GPIBマクロスクリプト自動生成 AI指示書を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\Kiku_PLZ4W_prompt.md として作成してください
+
+続いて その Kiku_PLZ4W_prompt.md から GPIBマクロスクリプト を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\Kiku_PLZ4W.csv として作成してください
+
+受信データの取得回数をパラメータで指定できるようにしてください。合わせてサンプリング周期を指定できるようにしてください
+取得データにタイムスタンプを追加するか否かをパラメータで指定できるようにしてください。
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\GpibAddIn\マクロスクリプト取扱説明書.Md を読み込んで、
+https://www.hioki.com/jp/products/detail?product_key=5643 (RM3545 通信コマンド取扱説明書) を元に、
+
+HIOKI RM3545 用の GPIBマクロスクリプト自動生成 AI指示書を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\Hioki_RM3545_prompt.md として作成してください
+
+続いて その Hioki_RM3545_prompt.md から GPIBマクロスクリプト を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\Hioki_RM3545.csv として作成してください
+
+受信データの取得回数をパラメータで指定できるようにしてください。合わせてサンプリング周期を指定できるようにしてください
+取得データにタイムスタンプを追加するか否かをパラメータで指定できるようにしてください。
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\GpibAddIn\マクロスクリプト取扱説明書.Md を読み込んで、
+https://www.adcmt.com/products/dmm/7451 (7461A / 7461P 取扱説明書) を元に、
+
+ADCMT 7461A 用の GPIBマクロスクリプト自動生成 AI指示書を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\ADCMT_7461A_prompt.md として作成してください
+
+続いて その ADCMT_7461A_prompt.md から GPIBマクロスクリプト を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\ADCMT_7461A.csv として作成してください
+
+受信データの取得回数をパラメータで指定できるようにしてください。合わせてサンプリング周期を指定できるようにしてください
+取得データにタイムスタンプを追加するか否かをパラメータで指定できるようにしてください。
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\GpibAddIn\マクロスクリプト取扱説明書.Md を読み込んで、
+https://www.nfcorp.co.jp/ (WF1973 / WF1974 取扱説明書 外部制御) を元に、
+
+NF WF1974 用の GPIBマクロスクリプト自動生成 AI指示書を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\NF_WF1974_prompt.md として作成してください
+
+続いて その NF_WF1974_prompt.md から GPIBマクロスクリプト を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\NF_WF1974.csv として作成してください
+
+受信データの取得回数をパラメータで指定できるようにしてください。合わせてサンプリング周期を指定できるようにしてください
+取得データにタイムスタンプを追加するか否かをパラメータで指定できるようにしてください。
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\GpibAddIn\マクロスクリプト取扱説明書.Md を読み込んで、
+https://www.rohde-schwarz.com/manual/r-s-fsv-signal-and-spectrum-analyzer-manuals-sur-60824.html を元に、
+
+Rohde & Schwarz FSV / FSVA 用の GPIBマクロスクリプト自動生成 AI指示書を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\RS_FSV_prompt.md として作成してください
+
+続いて その RS_FSV_prompt.md から GPIBマクロスクリプト を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\RS_FSV.csv として作成してください
+
+受信データの取得回数をパラメータで指定できるようにしてください。合わせてサンプリング周期を指定できるようにしてください
+取得データにタイムスタンプを追加するか否かをパラメータで指定できるようにしてください。
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\GpibAddIn\マクロスクリプト取扱説明書.Md を読み込んで、
+https://www.anritsu.com/ (MS2830A Signal Analyzer Operation Manual Remote Control) を元に、
+
+Anritsu MS2830A 用の GPIBマクロスクリプト自動生成 AI指示書を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\Anritsu_MS2830A_prompt.md として作成してください
+
+続いて その Anritsu_MS2830A_prompt.md から GPIBマクロスクリプト を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\Anritsu_MS2830A.csv として作成してください
+
+受信データの取得回数をパラメータで指定できるようにしてください。合わせてサンプリング周期を指定できるようにしてください
+取得データにタイムスタンプを追加するか否かをパラメータで指定できるようにしてください。
+
+------------------------------------------------------------------------------------------
+
+Manual\Apr\GpibAddIn\マクロスクリプト取扱説明書.Md を読み込んで、
+https://tmi.yokogawa.com/ (IM WT310E-17JA) を元に、
+
+YOKOGAWA WT310E 用の GPIBマクロスクリプト自動生成 AI指示書を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\Yoko_WT310E_prompt.md として作成してください
+
+続いて その Yoko_WT310E_prompt.md から GPIBマクロスクリプト を
+Apr\GPIB\ExtAnalysis\GpibAnalysis.GPIB\Sample\Yoko_WT310E.csv として作成してください
 
 受信データの取得回数をパラメータで指定できるようにしてください。合わせてサンプリング周期を指定できるようにしてください
 取得データにタイムスタンプを追加するか否かをパラメータで指定できるようにしてください。
