@@ -151,6 +151,8 @@ Excel 上部に表示される専用リボンタブ（「アドイン」タブ�
 
 Excel リボンメニューの **「ツール起動 (`ToolOpen`)」** ボタンから呼び出せるメイン画面のメニューバー **[環境設定...]（英語表記: [Settings...]）** から、使用する GPIB ドライバーのメーカー選択や、動作シミュレーションモードの切り替えを画面上から直接操作できます。
 
+![Monaca GPIB メイン画面](./Manual/images/gpib_main_gui.svg)
+
 ```
 [環境設定... / Settings...]
   ├── 環境設定（システム環境設定ダイアログ）
@@ -311,7 +313,7 @@ Excel リボンメニューの **「ツール起動 (`ToolOpen`)」** ボタン�
 
 > [!TIP]
 > **サンプルブックですぐに確認する場合**  
-> 動作確認用の Excel サンプルとして本リポジトリの **[`Sample/GpibSample.xlsx`](./Sample/GpibSample.xlsx)** を利用できます。あらかじめシーケンス配置や実行ボタンが設定されています。実行する際は、事前にプロパティ画面から **`General.csv`** と **`AG_3458a.csv`** を読み込ませてください。開くだけで実際の動作イメージを確認できます。
+> 動作確認用の Excel サンプルとして、本リポジトリの **`Sample/*.xlsx`（主要 13 機種別サンプルブック：例 [`Sample/AG_3458a.xlsx`](./Sample/AG_3458a.xlsx), [`Sample/HP_34401.xlsx`](./Sample/HP_34401.xlsx) 等）** を利用できます。あらかじめシーケンス配置や実行ボタンが設定されています。実行する際は、事前にプロパティ画面から **`General.csv`** と対象機種の CSV（例: **`AG_3458a.csv`**）を読み込ませてください。開くだけで実際の動作イメージを確認できます。
 
 ### ステップ 1: GPIBマクロスクリプトの登録
 1. **メイン画面の起動**: Excel リボンメニューの **「ツール起動 (ToolOpen)」** をクリックしてメイン画面を開きます。
@@ -437,9 +439,9 @@ GpibAddIn で実行される制御コマンドや機器定義は、独自の階�
   * **[`Sample/Core/Core_Array.csv`](./Sample/Core/Core_Array.csv)** ／ **[`Sample/Core/Core_Excel.csv`](./Sample/Core/Core_Excel.csv)** ／ **[`Sample/Core/Core_File.csv`](./Sample/Core/Core_File.csv)** ／ **[`Sample/Core/Core_Param.csv`](./Sample/Core/Core_Param.csv)** ／ **[`Sample/Core/Core_Sequence.csv`](./Sample/Core/Core_Sequence.csv)** ／ **[`Sample/Core/Core_Work.csv`](./Sample/Core/Core_Work.csv)**
   * ※ `Core_*.xlsx` は TermAddIn 専用のため、GpibAddIn には CSV サンプルのみ同梱されます。
 
-### 5. Excel サンプルブック (`GpibSample.xlsx` ＆ 各機種別 `.xlsx`)
-シーケンス行や実行ボタンがあらかじめ配置された基本サンプルブックとして **[`Sample/GpibSample.xlsx`](./Sample/GpibSample.xlsx)** が用意されているほか、上記 13 機種それぞれの専用 Excel サンプルブック（`Sample/*.xlsx`）も同梱されています。  
-`GpibSample.xlsx` を実行する際は、事前にプロパティ画面から **[`Sample/General.csv`](./Sample/General.csv)** （共通制御用）と **[`Sample/AG_3458a.csv`](./Sample/AG_3458a.csv)** （3458A デジタルマルチメータ用）を読み込ませてください。  
+### 5. Excel サンプルブック（主要 13 機種別 `.xlsx`）
+上記 13 機種それぞれのシーケンス行や実行ボタンがあらかじめ配置された専用 Excel サンプルブック（`Sample/*.xlsx`）が同梱されています。  
+各サンプルブックを実行する際は、事前にプロパティ画面から **[`Sample/General.csv`](./Sample/General.csv)** （共通制御用）と対象機種の CSV（例: **[`Sample/AG_3458a.csv`](./Sample/AG_3458a.csv)**）を読み込ませてください。  
 アドイン導入後、各サンプルブックを開くことで実際の動作イメージの確認やテスト実行をすぐにお試しいただけます。
 
 ---
