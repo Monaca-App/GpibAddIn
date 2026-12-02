@@ -58,12 +58,12 @@
     <!-- ① メニューバー (全6項目) -->
     <rect x="1" y="32" width="562" height="26" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
     <text x="12" y="49" class="ui" font-size="11.5" fill="#1E293B">ファイル(F)</text>
-    <text x="82" y="49" class="ui" font-size="11.5" fill="#1E293B">通信ポート(C)</text>
-    <text x="166" y="49" class="ui" font-size="11.5" fill="#1E293B">フォント(F)</text>
-    <rect x="232" y="34" width="76" height="22" rx="3" fill="#DBEAFE" />
-    <text x="239" y="49" class="ui" font-size="11.5" font-weight="700" fill="#1D4ED8">環境設定...</text>
-    <text x="318" y="49" class="ui" font-size="11.5" fill="#1E293B">時刻表示</text>
-    <text x="380" y="49" class="ui" font-size="11.5" fill="#1E293B">ヘルプ(H)</text>
+    <text x="82" y="49" class="ui" font-size="11.5" fill="#1E293B">ポート(P)</text>
+    <text x="146" y="49" class="ui" font-size="11.5" fill="#1E293B">フォント(T)</text>
+    <rect x="214" y="34" width="66" height="22" rx="3" fill="#DBEAFE" />
+    <text x="221" y="49" class="ui" font-size="11.5" font-weight="700" fill="#1D4ED8">設定(S)...</text>
+    <text x="290" y="49" class="ui" font-size="11.5" fill="#1E293B">時間表示(D)</text>
+    <text x="368" y="49" class="ui" font-size="11.5" fill="#1E293B">ヘルプ(H)</text>
 
     <!-- ② ツールバー + 右端 LED 接続ランプ (lblConnectLamp) -->
     <rect x="1" y="58" width="562" height="38" fill="url(#toolGrad)" stroke="#CBD5E1" stroke-width="1" />
@@ -204,7 +204,7 @@
       <text x="26" y="330" fill="#1D4ED8">[ 2026/11/12 12:05:12.400 ] S:MEAS:VOLT:DC? AUTO,DEF</text>
       <text x="26" y="352" fill="#047857" font-weight="700">[ 2026/11/12 12:05:12.815 ] R:+5.00124000E+00</text>
       <text x="26" y="378" fill="#475569">; S:送信コマンド / R:計測器からの応答データ（受信バッファ SBuf へ自動格納）</text>
-      <text x="26" y="398" fill="#475569">; 環境設定 ➔ デバッグ ON 時は実機ボード未装着PCでも疑似応答で安全に検証可能</text>
+      <text x="26" y="398" fill="#475569">; 設定(S)... ➔ DEBUG ON 時は実機ボード未装着PCでも疑似応答で安全に検証可能</text>
     </g>
 
     <!-- ⑦ 下部ステータスバー (3枠) -->
@@ -219,8 +219,8 @@
   <!-- 右側コールアウトパネル -->
   <rect x="610" y="26" width="328" height="544" class="callout-box" />
   <text x="626" y="50" class="callout-title">① メニューバー（ドライバ切替・デバッグ対応）</text>
-  <text x="626" y="68" class="callout-txt">・「環境設定...」から CONTEC / Interface 切替、</text>
-  <text x="626" y="84" class="callout-txt">  実機なし検証用の「デバッグ」モード切替が可能。</text>
+  <text x="626" y="68" class="callout-txt">・「設定(S)...」から CONTEC / INTERFACE 切替、</text>
+  <text x="626" y="84" class="callout-txt">  実機なし検証用の「DEBUG」モード切替が可能。</text>
 
   <text x="626" y="108" class="callout-title">② ツールバー ＆ 右端クリック開閉 LED ランプ</text>
   <text x="626" y="126" class="callout-txt">・右端の丸ランプクリックでもポート開閉を切替可能</text>

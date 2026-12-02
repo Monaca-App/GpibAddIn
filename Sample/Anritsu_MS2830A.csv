@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; GPIB Macro Script
-; 生成AI: Antigravity (Gemini)
+; 生成AI: Antigravity (Gemini 3.1 Pro)
 ; 対象機器: アンリツ株式会社 (Anritsu) MS2830A / MS269xA Signal Analyzer (SCPIモード) (シグナルアナライザ)
 ; 機器名称: ANRITSU_MS2830A
 ; 準拠マニュアル: MS2830A Signal Analyzer Operation Manual (Mainframe / Spectrum Analyzer Remote Control) (https://www.anritsu.com/)
@@ -10,7 +10,7 @@ TITLE, "ANRITSU_MS2830A"
 ,DEVICEBOARD, 0 ; GPIBボード番号
 ,DEVICEADDRESS1ST, 1 ; プライマリアドレス(既定値:1)
 ,DEVICEADDRESS2ND, -1 ; セカンダリアドレス(不使用)
-,DELIMITER, LF ; デリミタ設定(LF)
+,DELIMITER, 3 ; デリミタ設定(LF)
 ,EOI, true ; EOI送出あり
 ,SERIALSTATUS, 1, "未使用"
 ,SERIALSTATUS, 2, "未使用"

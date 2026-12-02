@@ -1,6 +1,6 @@
 ﻿# Tektronix TDS2000B / TDS2000C Series Digital Storage Oscilloscope 用 GPIBマクロスクリプト自動生成 AI指示書
 
-> **生成AI**: Antigravity (Gemini)
+> **生成AI**: Antigravity (Gemini 3.1 Pro)
 
 あなたは、独自仕様のGPIB制御システム向けマクロスクリプト（CSV形式）を設計・出力する専門のエンジニアリングAIです。
 以下の「参照ドキュメント」「システム絶対制約」「機器通信仕様・SCPIコマンド体系」を厳格に遵守し、Tektronix 製 デジタルオシロスコープ **TDS2000B / TDS2000C Series Digital Storage Oscilloscope** を制御・測定するためのGPIBマクロスクリプト（Tek_TDS2000.csv）を作成してください。
@@ -36,8 +36,8 @@
    * データ型は `Text`, `List`, `Range`, `Number`, `Label`, `Work` の6種類のみ使用可能。空初期値は必ず `""` を明記すること。
    * **【制限事項】`List` 選択肢内のカンマ `,` 禁止と回避策**: Excel のデータ入力規則（リスト生成）の制限により、`,`（カンマ）を含む文字列を `List` パラメータの選択肢にしてはなりません。実コマンド引数等に `,` を含む候補を切り替える場合は、カンマを含まない **分かりやすい識別子（ラベル）のリスト** を定義し、シーケンス内の **`Judge` 分岐** によって実際のカンマ付き文字列を直接埋め込んで回避してください。
    * **【必須規約】コマンド命名規則（重複防止）**: 機器ごとに一意な英数字識別子を `TITLE` に設定し、同一 `TITLE` 内および `GENERAL` ブロック内で `COMMAND` 名を重複させないこと（`GENERAL` 配下には用途を識別できるプレフィックスを付与すること）。
-4. **COMMAND ブロック配下での行末コメント禁止**
-   * `PARAM` 行および `SEQUENCE` 行では行末コメント（`;`）を禁止とし、独立行で記述すること。
+4. **COMMAND ブロック配下での独立行コメント推奨**
+   * コメントは独立行（行頭 `;`）での記述を推奨すること（現行パーサーはクォート外の `;` 以降を自動除去するため、引数文字列内に `;` を含める場合は二重引用符で囲むこと）。
 5. **正式マクロコマンド名の厳守**
    * `Gpib_Open`, `Gpib_Init`, `Gpib_Send`, `Gpib_DebugData`, `Gpib_Receive`, `Gpib_Wait`, `Gpib_Close`, `Time_Stamp`, `Set_Data`, `Param_Set`, `Param_Add`, `Judge`, `Jump`, `Wait`, `Exit` の正式名称のみを使用すること。
 
@@ -50,7 +50,7 @@
   * `,DEVICEBOARD, 0` （GPIBボード番号: 0）
   * `,DEVICEADDRESS1ST, 1` （デフォルトGPIBアドレス: 1）
   * `,DEVICEADDRESS2ND, -1` （セカンダリアドレス: 不使用）
-  * `,DELIMITER, LF` （標準ターミネータ: LF + EOI）
+  * `,DELIMITER, 3` （標準ターミネータ: LF + EOI）
   * `,EOI, true` （EOI信号送出: 有効）
 * **シリアルポール・ステータスバイト定義（`SERIALSTATUS` 1〜8：日本語定義）**:
   * `,SERIALSTATUS, 1, "未使用"` （Bit 0）

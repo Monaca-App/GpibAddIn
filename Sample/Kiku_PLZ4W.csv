@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; GPIB Macro Script
-; 生成AI: Antigravity (Gemini)
+; 生成AI: Antigravity (Gemini 3.1 Pro)
 ; 対象機器: 菊水電子工業株式会社 (KIKUSUI) PLZ-4W シリーズ (PLZ164W / PLZ334W / PLZ1004W) (多機能直流電子負荷装置)
 ; 機器名称: KIKU_PLZ4W
 ; 準拠マニュアル: PLZ-4W シリーズ 通信インターフェースマニュアル (https://kikusui.co.jp/)
@@ -10,7 +10,7 @@ TITLE, "KIKU_PLZ4W"
 ,DEVICEBOARD, 0 ; GPIBボード番号
 ,DEVICEADDRESS1ST, 11 ; プライマリアドレス(既定値:11)
 ,DEVICEADDRESS2ND, -1 ; セカンダリアドレス(不使用)
-,DELIMITER, LF ; デリミタ設定(LF)
+,DELIMITER, 3 ; デリミタ設定(LF)
 ,EOI, true ; EOI送出あり
 ,SERIALSTATUS, 1, "未使用"
 ,SERIALSTATUS, 2, "未使用"

@@ -4,7 +4,7 @@
 
 **Gpib_GET** は、現在選択されている対象 GPIB 機器に対して IEEE 488 アドレス指定コマンド **GET（Group Execute Trigger: `0x08`）** を送出し、ハードウェアバスレベルの測定開始トリガ（単発または周期連続トリガ）をかけるコマンドです。
 
-> 💡 **補足**: SCPI 文字列の `"*TRG"` よりも低遅延・高精度な同期トリガが可能であり、トリガ待機状態（`TRIG:SOUR BUS` / `INIT`）にある測定器を瞬時にトリガ起動する際に使用します。メイン画面連携時は 2 引数を同時指定することで画面上の「実行周期」と「実行回数」テキスト欄を更新でき、`Interval` に `1` 以上のミリ秒を指定した場合は周期タイマーが起動して停止操作または切断まで連続トリガを送出します（単発の即時トリガ送出を行う場合は `Interval` に `"0"` を指定します）。
+> 💡 **補足**: SCPI 文字列の `"*TRG"` よりも低遅延・高精度な同期トリガが可能であり、トリガ待機状態（`TRIG:SOUR BUS` / `INIT`）にある測定器を瞬時にトリガ起動する際に使用します。メイン画面連携時は 2 引数を同時指定することで画面上の「実行周期」と「実行回数」テキスト欄を更新でき、`Interval` に `1` 以上のミリ秒を指定した場合は周期タイマーが起動して指定回数（`Cycle`）到達で自動停止、またはツールバー「コマンド停止」／切断で即時停止するまで連続トリガを送出します（単発の即時トリガ送出を行う場合は `Interval` に `"0"` を指定します）。
 
 ---
 
@@ -83,7 +83,7 @@ sequenceDiagram
             end
             Cmd->>Parent: BtnSendGpibTriggerAsync()
             alt ParseInterval(TimerIntervalText) > 0
-                Parent->>Parent: tmrTimerEventRec 周期タイマー起動 (停止・切断まで連続送出)
+                Parent->>Parent: tmrTimerEventRec 周期タイマー起動 (指定回数到達または停止・切断まで連続送出)
             else ParseInterval(TimerIntervalText) == 0
                 Parent->>Dll: SendGpibTrigger(device) (単発即時 GET 送出)
                 Dll-->>Parent: GET 送出完了

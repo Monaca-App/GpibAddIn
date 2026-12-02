@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; GPIB Macro Script
-; 生成AI: Antigravity (Gemini)
+; 生成AI: Antigravity (Gemini 3.1 Pro)
 ; 対象機器: Tektronix TDS2000B / TDS2000C Series Digital Storage Oscilloscope (デジタルオシロスコープ)
 ; 機器名称: TEK_TDS2000
 ; 準拠マニュアル: TDS200, TDS1000/TDS2000, TDS1000B/TDS2000B, TPS2000 Programmer Manual (https://www.tek.com/-/manual/tq0084-primer-programmer-manual)
@@ -10,7 +10,7 @@ TITLE, "TEK_TDS2000"
 ,DEVICEBOARD, 0 ; GPIBボード番号
 ,DEVICEADDRESS1ST, 1 ; プライマリアドレス(既定値:1)
 ,DEVICEADDRESS2ND, -1 ; セカンダリアドレス(不使用)
-,DELIMITER, LF ; デリミタ設定(LF)
+,DELIMITER, 3 ; デリミタ設定(LF)
 ,EOI, true ; EOI送出あり
 ,SERIALSTATUS, 1, "未使用"
 ,SERIALSTATUS, 2, "未使用"

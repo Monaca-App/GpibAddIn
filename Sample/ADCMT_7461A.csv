@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; GPIB Macro Script
-; 生成AI: Antigravity (Gemini)
+; 生成AI: Antigravity (Gemini 3.1 Pro)
 ; 対象機器: 株式会社エーディーシー (ADCMT) 7461A / 7461P 6.5桁 デジタルマルチメータ (SCPIモード) (6.5桁 デジタルマルチメータ)
 ; 機器名称: ADCMT_7461A
 ; 準拠マニュアル: 7451A / 7461A / 7461P デジタルマルチメータ取扱説明書 (https://www.adcmt.com/products/dmm/7451)
@@ -10,7 +10,7 @@ TITLE, "ADCMT_7461A"
 ,DEVICEBOARD, 0 ; GPIBボード番号
 ,DEVICEADDRESS1ST, 1 ; プライマリアドレス(既定値:1)
 ,DEVICEADDRESS2ND, -1 ; セカンダリアドレス(不使用)
-,DELIMITER, CRLF ; デリミタ設定(CRLF)
+,DELIMITER, 1 ; デリミタ設定(CRLF)
 ,EOI, true ; EOI送出あり
 ,SERIALSTATUS, 1, "未使用"
 ,SERIALSTATUS, 2, "未使用"

@@ -1,5 +1,6 @@
 ; ==============================================================================
-; Common.Core.Commands Sample: Param ドメイン (全12コマンド網羅)
+; Common.Core.Commands Sample: Param ドメイン (主要12演算・変数コマンド網羅)
+; 生成AI: Antigravity (Gemini 3.1 Pro)
 ; 対象: Param_Set / Param_Get / Param_Add / Param_Mul / Param_Div / Param_Mod
 ;       ParamSub / ParamInc / ParamDec / ParamHexAdd / CalcExpression / Param_Move
 ; ==============================================================================
@@ -24,7 +25,7 @@ COMMAND, "INC_DEC_DEMO", "RESULT_DATA"
 ,PARAM, SUB_VAL, Text, "減算値", "10"
 ,PARAM, VAL_HEX, Text, "16進値", "0x0010"
 ,PARAM, HEX_ADD, Text, "16進加算値", "0x000A"
-,PARAM, RESULT_DATA, Text, "結果(16進加算後)", ""
+,PARAM, RESULT_DATA, Text, "16進加算結果", ""
 ,SEQUENCE, 10, ParamSub, "VAL_DEC", "$SUB_VAL$"
 ,SEQUENCE, 20, ParamInc, "VAL_DEC", "5"
 ,SEQUENCE, 30, ParamDec, "VAL_DEC", "2"

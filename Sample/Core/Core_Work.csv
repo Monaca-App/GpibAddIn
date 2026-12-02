@@ -1,5 +1,6 @@
 ; ==============================================================================
 ; Common.Core.Commands Sample: Work ドメイン (全5コマンド網羅)
+; 生成AI: Antigravity (Gemini 3.1 Pro)
 ; 対象: Time_Stamp / Set_Data / Get_Line / Skip_Line / Skip_Data
 ; ==============================================================================
 TITLE, "Core Work ワークテキスト処理サンプル"
@@ -13,7 +14,7 @@ COMMAND, "GET_TIMESTAMP", "RESULT_DATA"
 COMMAND, "PARSE_LINES", "RESULT_DATA"
 ,PARAM, SRC_TEXT, Text, "入力複数行テキスト", "HEADER_ECHO\r\nTEMP=25.4\r\nHUMID=48.2"
 ,PARAM, SKIP_CNT, List, "先頭スキップ行数", "1", "0", "2"
-,PARAM, TARGET_LINE, Text, "抽出行番号(1始まり)", "1"
+,PARAM, TARGET_LINE, Text, "抽出行番号", "1"
 ,PARAM, WORK_BUF, Work, "作業バッファ", ""
 ,PARAM, RESULT_DATA, Text, "抽出行結果", ""
 ,SEQUENCE, 10, Set_Data, "WORK_BUF", "$SRC_TEXT$"

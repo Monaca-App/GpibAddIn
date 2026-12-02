@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; GPIB Macro Script
-; 生成AI: Antigravity (Gemini)
+; 生成AI: Antigravity (Gemini 3.1 Pro)
 ; 対象機器: 日置電機株式会社 (HIOKI) RM3545 / RM3545-01 / RM3545-02 抵抗計 (精密抵抗計)
 ; 機器名称: HIOKI_RM3545
 ; 準拠マニュアル: 抵抗計 RM3545 通信コマンド取扱説明書 (https://www.hioki.com/jp/products/detail?product_key=5643)
@@ -10,7 +10,7 @@ TITLE, "HIOKI_RM3545"
 ,DEVICEBOARD, 0 ; GPIBボード番号
 ,DEVICEADDRESS1ST, 1 ; プライマリアドレス(既定値:1)
 ,DEVICEADDRESS2ND, -1 ; セカンダリアドレス(不使用)
-,DELIMITER, CRLF ; デリミタ設定(CRLF)
+,DELIMITER, 1 ; デリミタ設定(CRLF)
 ,EOI, true ; EOI送出あり
 ,SERIALSTATUS, 1, "イベントステータス0(ESB0)"
 ,SERIALSTATUS, 2, "イベントステータス1(ESB1)"

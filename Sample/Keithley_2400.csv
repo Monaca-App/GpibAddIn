@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; GPIB Macro Script
-; 生成AI: Antigravity (Gemini)
+; 生成AI: Antigravity (Gemini 3.1 Pro)
 ; 対象機器: Keithley Instruments (Tektronix) Series 2400 SourceMeter (2400 / 2410 / 2420) (ソースメータ (SMU / 直流電圧・電流源＆測定))
 ; 機器名称: KEITHLEY_2400
 ; 準拠マニュアル: Series 2400 SourceMeter User's Manual (2400S-900-01) (https://www.tek.com/en/manual/series-2400-sourcemeter-users-manual)
@@ -10,7 +10,7 @@ TITLE, "KEITHLEY_2400"
 ,DEVICEBOARD, 0 ; GPIBボード番号
 ,DEVICEADDRESS1ST, 24 ; プライマリアドレス(既定値:24)
 ,DEVICEADDRESS2ND, -1 ; セカンダリアドレス(不使用)
-,DELIMITER, LF ; デリミタ設定(LF)
+,DELIMITER, 3 ; デリミタ設定(LF)
 ,EOI, true ; EOI送出あり
 ,SERIALSTATUS, 1, "測定イベントサマリ(MSB)"
 ,SERIALSTATUS, 2, "未使用"

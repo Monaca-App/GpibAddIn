@@ -7,41 +7,48 @@ GENERAL, "GENERAL"
 ; ----------------------------------------------------------------------
 ;   GPIB ボードオープン
 ; ----------------------------------------------------------------------
-COMMAND, "GPIB Bord Open"
-,SEQUENCE, 1, Open
+COMMAND, "GPIB Board Open"
+,SEQUENCE, 1, Gpib_Open
+,SEQUENCE, 2, Exit
 
 ; ----------------------------------------------------------------------
 ;   GPIB ボードクローズ
 ; ----------------------------------------------------------------------
-COMMAND, "GPIB Bord Close"
-,SEQUENCE, 1, Close
+COMMAND, "GPIB Board Close"
+,SEQUENCE, 1, Gpib_Close
+,SEQUENCE, 2, Exit
 
 ; ----------------------------------------------------------------------
 ;   GPIB Device Clear
 ; ----------------------------------------------------------------------
 COMMAND, "GPIB Device Clear"
-,SEQUENCE, 1, DCL
+,SEQUENCE, 1, Gpib_DCL
+,SEQUENCE, 2, Exit
 
 ; ----------------------------------------------------------------------
 ;   GPIB Interface Clear
 ; ----------------------------------------------------------------------
 COMMAND, "GPIB Interface Clear"
-,SEQUENCE, 1, IFC
+,SEQUENCE, 1, Gpib_IFC
+,SEQUENCE, 2, Exit
 
 ; ----------------------------------------------------------------------
 ;   GPIB Local Lockout
 ; ----------------------------------------------------------------------
 COMMAND, "GPIB Local Lockout"
-,SEQUENCE, 1, LLO
+,SEQUENCE, 1, Gpib_LLO
+,SEQUENCE, 2, Exit
 
 ; ----------------------------------------------------------------------
 ;   GPIB Remote Disabled
 ; ----------------------------------------------------------------------
 COMMAND, "GPIB Remote Disabled"
 ,SEQUENCE, 1, Gpib_REN, "0"
+,SEQUENCE, 2, Exit
 
 ; ----------------------------------------------------------------------
 ;   GPIB Remote Enable
 ; ----------------------------------------------------------------------
 COMMAND, "GPIB Remote Enable"
-,SEQUENCE, 1, REN
+,SEQUENCE, 1, Gpib_REN, "1"
+,SEQUENCE, 2, Exit

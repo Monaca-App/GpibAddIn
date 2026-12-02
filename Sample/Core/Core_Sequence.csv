@@ -1,5 +1,6 @@
 ; ==============================================================================
 ; Common.Core.Commands Sample: Sequence ドメイン (主要フロー制御コマンド網羅)
+; 生成AI: Antigravity (Gemini 3.1 Pro)
 ; 対象: Version / Loop / Next / Break / Judge / Jump / Equal
 ;       OnError / SetError / ClearError / Wait / WaitMs / WaitSec / Msg_Box / Exit
 ; ==============================================================================
@@ -23,7 +24,7 @@ COMMAND, "LOOP_SUM", "RESULT_DATA"
 ,SEQUENCE, 10, CalcExpression, "ACC_VAL", "0"
 ,SEQUENCE, 20, Loop, "$LOOP_CNT$", "IDX_VAR", #LOOP_DONE#
 ,SEQUENCE, 30, Param_Add, "LOOP_SUM", "ACC_VAL", "10"
-,SEQUENCE, 40, Judge, LTE, "$ACC_VAL$", "$LIMIT_VAL$", #FORCE_BREAK#
+,SEQUENCE, 40, Judge, LE, "$ACC_VAL$", "$LIMIT_VAL$", #FORCE_BREAK#
 ,SEQUENCE, 50, Next, "IDX_VAR"
 ,SEQUENCE, #LOOP_DONE#, Param_Move, "LOOP_SUM", "ACC_VAL", "LOOP_SUM", "RESULT_DATA"
 ,SEQUENCE, 70, Exit

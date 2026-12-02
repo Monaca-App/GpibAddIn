@@ -1,5 +1,6 @@
 ; ==============================================================================
 ; Common.Core.Commands Sample: File ドメイン (全5コマンド網羅)
+; 生成AI: Antigravity (Gemini 3.1 Pro)
 ; 対象: Write_File / Append_File / Write_Line / Read_Line / Read_File
 ; ==============================================================================
 TITLE, "Core File ファイル入出力サンプル"
@@ -27,7 +28,7 @@ COMMAND, "LINE_WRITE"
 
 COMMAND, "LINE_READ", "RESULT_DATA"
 ,PARAM, FILE_PATH, Text, "読込ファイルパス", "./core_sample_test.txt"
-,PARAM, LINE_NO, Text, "読込行番号(1始まり)", "2"
+,PARAM, LINE_NO, Text, "読込行番号", "2"
 ,PARAM, ENC_NAME, List, "文字コード", "SJIS", "UTF8"
 ,PARAM, RESULT_DATA, Text, "抽出行データ", ""
 ,SEQUENCE, 10, Read_Line, "$FILE_PATH$", "$LINE_NO$", "RESULT_DATA", "$ENC_NAME$"

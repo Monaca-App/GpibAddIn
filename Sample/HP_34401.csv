@@ -11,7 +11,7 @@ TITLE, "HP_34401A"
 ,DEVICEBOARD, 0 ; GPIBボード番号
 ,DEVICEADDRESS1ST, 22 ; プライマリアドレス(34401A工場出荷時設定:22)
 ,DEVICEADDRESS2ND, -1 ; セカンダリアドレス(不使用)
-,DELIMITER, LF ; デリミタ設定(LF)
+,DELIMITER, 3 ; デリミタ設定(LF)
 ,EOI, true ; EOI送出あり
 ,SERIALSTATUS, 1, "未使用(Bit0)"
 ,SERIALSTATUS, 2, "未使用(Bit1)"

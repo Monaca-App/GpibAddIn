@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; GPIB Macro Script
-; 生成AI: Antigravity (Gemini)
+; 生成AI: Antigravity (Gemini 3.1 Pro)
 ; 対象機器: Keysight Technologies (Agilent) E3631A Triple Output DC Power Supply (3出力 直流安定化電源)
 ; 機器名称: KS_E3631A
 ; 準拠マニュアル: Keysight E3631A Triple Output DC Power Supply User's Guide (E3631-90002) (https://www.keysight.com/find/E3631A)
@@ -10,7 +10,7 @@ TITLE, "KS_E3631A"
 ,DEVICEBOARD, 0 ; GPIBボード番号
 ,DEVICEADDRESS1ST, 5 ; プライマリアドレス(既定値:5)
 ,DEVICEADDRESS2ND, -1 ; セカンダリアドレス(不使用)
-,DELIMITER, LF ; デリミタ設定(LF)
+,DELIMITER, 3 ; デリミタ設定(LF)
 ,EOI, true ; EOI送出あり
 ,SERIALSTATUS, 1, "未使用"
 ,SERIALSTATUS, 2, "未使用"

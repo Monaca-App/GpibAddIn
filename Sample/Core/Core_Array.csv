@@ -1,24 +1,30 @@
 ; ==============================================================================
 ; Common.Core.Commands Sample: Array ドメイン (全7コマンド網羅)
+; 生成AI: Antigravity (Gemini 3.1 Pro)
 ; 対象: Array_Init / Array_Set / Array_Get / Array_Split / Array_Join
 ;       Array_Replace / Array_Transpose
 ; ==============================================================================
 TITLE, "Core Array 2次元配列操作サンプル"
 
 COMMAND, "TABLE_BUILD", "RESULT_DATA"
-,PARAM, DELIM, List, "区切り文字", ",", "\t"
+,PARAM, DELIM, List, "区切り文字", "COMMA", "TAB"
+,PARAM, DELIM_CHAR, Work, "実区切り文字", ","
 ,PARAM, RESULT_DATA, Range, "構築テーブル結果", ""
-,SEQUENCE, 10, Array_Init, "RESULT_DATA", "3", "3", "$DELIM$"
-,SEQUENCE, 20, Array_Set, "RESULT_DATA", "0", "0", "$DELIM$", "CH"
-,SEQUENCE, 30, Array_Set, "RESULT_DATA", "1", "0", "$DELIM$", "VOLT"
-,SEQUENCE, 40, Array_Set, "RESULT_DATA", "2", "0", "$DELIM$", "JUDGE"
-,SEQUENCE, 50, Array_Set, "RESULT_DATA", "0", "1", "$DELIM$", "CH1"
-,SEQUENCE, 60, Array_Set, "RESULT_DATA", "1", "1", "$DELIM$", "3.30"
-,SEQUENCE, 70, Array_Set, "RESULT_DATA", "2", "1", "$DELIM$", "OK"
-,SEQUENCE, 80, Array_Set, "RESULT_DATA", "0", "2", "$DELIM$", "CH2"
-,SEQUENCE, 90, Array_Set, "RESULT_DATA", "1", "2", "$DELIM$", "5.01"
-,SEQUENCE, 100, Array_Set, "RESULT_DATA", "2", "2", "$DELIM$", "OK"
-,SEQUENCE, 110, Exit
+,SEQUENCE, 10, Equal, "$DELIM$", "TAB", #USE_TAB#
+,SEQUENCE, 20, Set_Data, "DELIM_CHAR", ","
+,SEQUENCE, 30, Jump, #BUILD_START#
+,SEQUENCE, #USE_TAB#, Set_Data, "DELIM_CHAR", "\t"
+,SEQUENCE, #BUILD_START#, Array_Init, "RESULT_DATA", "3", "3", "$DELIM_CHAR$"
+,SEQUENCE, 60, Array_Set, "RESULT_DATA", "0", "0", "$DELIM_CHAR$", "CH"
+,SEQUENCE, 70, Array_Set, "RESULT_DATA", "1", "0", "$DELIM_CHAR$", "VOLT"
+,SEQUENCE, 80, Array_Set, "RESULT_DATA", "2", "0", "$DELIM_CHAR$", "JUDGE"
+,SEQUENCE, 90, Array_Set, "RESULT_DATA", "0", "1", "$DELIM_CHAR$", "CH1"
+,SEQUENCE, 100, Array_Set, "RESULT_DATA", "1", "1", "$DELIM_CHAR$", "3.30"
+,SEQUENCE, 110, Array_Set, "RESULT_DATA", "2", "1", "$DELIM_CHAR$", "OK"
+,SEQUENCE, 120, Array_Set, "RESULT_DATA", "0", "2", "$DELIM_CHAR$", "CH2"
+,SEQUENCE, 130, Array_Set, "RESULT_DATA", "1", "2", "$DELIM_CHAR$", "5.01"
+,SEQUENCE, 140, Array_Set, "RESULT_DATA", "2", "2", "$DELIM_CHAR$", "OK"
+,SEQUENCE, 150, Exit
 
 COMMAND, "TABLE_JOIN_REPLACE", "RESULT_DATA"
 ,PARAM, OLD_STR, Text, "置換前文字列", "NG"
@@ -36,8 +42,8 @@ COMMAND, "TABLE_JOIN_REPLACE", "RESULT_DATA"
 COMMAND, "TABLE_SLICE_GET", "RESULT_DATA"
 ,PARAM, SRC_TBL, Work, "元テーブル", ""
 ,PARAM, SUB_TBL, Work, "切出テーブル", ""
-,PARAM, TARGET_X, Text, "取得列X(0始まり)", "0"
-,PARAM, TARGET_Y, Text, "取得行Y(0始まり)", "0"
+,PARAM, TARGET_X, Text, "取得列X", "0"
+,PARAM, TARGET_Y, Text, "取得行Y", "0"
 ,PARAM, RESULT_DATA, Text, "抽出セル値", ""
 ,SEQUENCE, 10, Array_Init, "SRC_TBL", "3", "2", ","
 ,SEQUENCE, 20, Array_Set, "SRC_TBL", "0", "0", ",", "A1"

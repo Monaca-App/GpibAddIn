@@ -78,7 +78,7 @@ sequenceDiagram
         alt DebugDLL == true または targetDevice == null
             Cmd-->>Script: 即座に完了 (IsCommandGo = true)
         else 実機ポーリング待機
-            loop 1〜20ms 周期 (経過時間 < TimeoutMs かつ 非キャンセル)
+            loop 1〜20ms 周期 (経過時間 <= TimeoutMs かつ 非キャンセル)
                 Cmd->>Dll: TryReadPhysicalLines(EquipmentId, 0, out lineStatus)
                 Cmd->>Dll: TrySerialPoll(targetDevice)
                 alt mask == 0 または (lineStatus & mask) != 0 または SrqLineStatus != 0

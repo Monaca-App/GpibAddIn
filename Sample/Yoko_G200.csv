@@ -11,7 +11,7 @@ TITLE, "YOKO_G200"
 ,DEVICEBOARD, 0 ; GPIBボード番号
 ,DEVICEADDRESS1ST, 1 ; プライマリアドレス(工場出荷時設定:1)
 ,DEVICEADDRESS2ND, -1 ; セカンダリアドレス(不使用)
-,DELIMITER, LF ; デリミタ設定(LF)
+,DELIMITER, 3 ; デリミタ設定(LF)
 ,EOI, true ; EOI送出あり
 ,SERIALSTATUS, 1, "機能拡張用(未使用)"
 ,SERIALSTATUS, 2, "機能拡張用(未使用)"

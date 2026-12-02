@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; GPIB Macro Script
-; 生成AI: Antigravity (Gemini)
+; 生成AI: Antigravity (Gemini 3.1 Pro)
 ; 対象機器: Rohde & Schwarz R&S FSV / FSVA Signal and Spectrum Analyzer (シグナル・スペクトラムアナライザ)
 ; 機器名称: RS_FSV
 ; 準拠マニュアル: R&S FSVA and R&S FSV User Manual (https://www.rohde-schwarz.com/manual/r-s-fsv-signal-and-spectrum-analyzer-manuals-sur-60824.html)
@@ -10,7 +10,7 @@ TITLE, "RS_FSV"
 ,DEVICEBOARD, 0 ; GPIBボード番号
 ,DEVICEADDRESS1ST, 20 ; プライマリアドレス(既定値:20)
 ,DEVICEADDRESS2ND, -1 ; セカンダリアドレス(不使用)
-,DELIMITER, LF ; デリミタ設定(LF)
+,DELIMITER, 3 ; デリミタ設定(LF)
 ,EOI, true ; EOI送出あり
 ,SERIALSTATUS, 1, "未使用"
 ,SERIALSTATUS, 2, "未使用"

@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; GPIB Macro Script
-; 生成AI: Antigravity (Gemini)
+; 生成AI: Antigravity (Gemini 3.1 Pro)
 ; 対象機器: 株式会社エヌエフ回路設計ブロック (NF Corporation) WF1973 / WF1974 マルチファンクションジェネレータ (ファンクションジェネレータ (信号発生器))
 ; 機器名称: NF_WF1974
 ; 準拠マニュアル: WF1973 / WF1974 取扱説明書 外部制御 (SCPI-1999) (https://www.nfcorp.co.jp/)
@@ -10,7 +10,7 @@ TITLE, "NF_WF1974"
 ,DEVICEBOARD, 0 ; GPIBボード番号
 ,DEVICEADDRESS1ST, 2 ; プライマリアドレス(既定値:2)
 ,DEVICEADDRESS2ND, -1 ; セカンダリアドレス(不使用)
-,DELIMITER, LF ; デリミタ設定(LF)
+,DELIMITER, 3 ; デリミタ設定(LF)
 ,EOI, true ; EOI送出あり
 ,SERIALSTATUS, 1, "未使用"
 ,SERIALSTATUS, 2, "未使用"

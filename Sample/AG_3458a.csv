@@ -11,7 +11,7 @@ TITLE, "AG_3458A"
 ,DEVICEBOARD, 0 ; GPIBボード番号
 ,DEVICEADDRESS1ST, 22 ; プライマリアドレス(3458A工場出荷時設定:22)
 ,DEVICEADDRESS2ND, -1 ; セカンダリアドレス(不使用)
-,DELIMITER, CRLF ; デリミタ設定(CRLF)
+,DELIMITER, 1 ; デリミタ設定(CRLF)
 ,EOI, true ; EOI送出あり(END ALWAYSコマンドと併用)
 ,SERIALSTATUS, 1, "サブプログラム実行完了"
 ,SERIALSTATUS, 2, "ハイまたはローリミット超過"
@@ -59,9 +59,9 @@ COMMAND, "DCV", "RESULT_DATA"
 ,SEQUENCE, 70, Gpib_Wait, "0", 5000
 ; --- タイムスタンプ有無によるパース分岐 ---
 ,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
-,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.8f"
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%u", "%s, %s, %0.8f"
 ,SEQUENCE, 100, Jump, #CHECK_COUNT#
-,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.8f"
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%u", "%0.8f"
 ; --- 取得回数判定（規定回数到達時はWaitをスキップして即時終了） ---
 ,SEQUENCE, #CHECK_COUNT#, Param_Add, "DCV", "LOOP_CNT", "1"
 ,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
@@ -94,9 +94,9 @@ COMMAND, "ACV", "RESULT_DATA"
 ,SEQUENCE, 70, Gpib_Wait, "0", 5000
 ; --- タイムスタンプ有無によるパース分岐 ---
 ,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
-,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.8f"
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%u", "%s, %s, %0.8f"
 ,SEQUENCE, 100, Jump, #CHECK_COUNT#
-,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.8f"
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%u", "%0.8f"
 ; --- 取得回数判定（規定回数到達時はWaitをスキップして即時終了） ---
 ,SEQUENCE, #CHECK_COUNT#, Param_Add, "ACV", "LOOP_CNT", "1"
 ,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
@@ -129,9 +129,9 @@ COMMAND, "OHM", "RESULT_DATA"
 ,SEQUENCE, 70, Gpib_Wait, "0", 5000
 ; --- タイムスタンプ有無によるパース分岐 ---
 ,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
-,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.8f"
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%u", "%s, %s, %0.8f"
 ,SEQUENCE, 100, Jump, #CHECK_COUNT#
-,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.8f"
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%u", "%0.8f"
 ; --- 取得回数判定（規定回数到達時はWaitをスキップして即時終了） ---
 ,SEQUENCE, #CHECK_COUNT#, Param_Add, "OHM", "LOOP_CNT", "1"
 ,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
@@ -164,9 +164,9 @@ COMMAND, "OHMF", "RESULT_DATA"
 ,SEQUENCE, 70, Gpib_Wait, "0", 5000
 ; --- タイムスタンプ有無によるパース分岐 ---
 ,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
-,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.8f"
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%u", "%s, %s, %0.8f"
 ,SEQUENCE, 100, Jump, #CHECK_COUNT#
-,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.8f"
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%u", "%0.8f"
 ; --- 取得回数判定（規定回数到達時はWaitをスキップして即時終了） ---
 ,SEQUENCE, #CHECK_COUNT#, Param_Add, "OHMF", "LOOP_CNT", "1"
 ,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
@@ -199,9 +199,9 @@ COMMAND, "DCI", "RESULT_DATA"
 ,SEQUENCE, 70, Gpib_Wait, "0", 5000
 ; --- タイムスタンプ有無によるパース分岐 ---
 ,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
-,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.8f"
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%u", "%s, %s, %0.8f"
 ,SEQUENCE, 100, Jump, #CHECK_COUNT#
-,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.8f"
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%u", "%0.8f"
 ; --- 取得回数判定（規定回数到達時はWaitをスキップして即時終了） ---
 ,SEQUENCE, #CHECK_COUNT#, Param_Add, "DCI", "LOOP_CNT", "1"
 ,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
@@ -234,9 +234,9 @@ COMMAND, "ACI", "RESULT_DATA"
 ,SEQUENCE, 70, Gpib_Wait, "0", 5000
 ; --- タイムスタンプ有無によるパース分岐 ---
 ,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
-,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.8f"
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%u", "%s, %s, %0.8f"
 ,SEQUENCE, 100, Jump, #CHECK_COUNT#
-,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.8f"
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%u", "%0.8f"
 ; --- 取得回数判定（規定回数到達時はWaitをスキップして即時終了） ---
 ,SEQUENCE, #CHECK_COUNT#, Param_Add, "ACI", "LOOP_CNT", "1"
 ,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
@@ -268,9 +268,9 @@ COMMAND, "FREQ", "RESULT_DATA"
 ,SEQUENCE, 70, Gpib_Wait, "0", 5000
 ; --- タイムスタンプ有無によるパース分岐 ---
 ,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
-,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.8f"
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%u", "%s, %s, %0.8f"
 ,SEQUENCE, 100, Jump, #CHECK_COUNT#
-,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.8f"
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%u", "%0.8f"
 ; --- 取得回数判定（規定回数到達時はWaitをスキップして即時終了） ---
 ,SEQUENCE, #CHECK_COUNT#, Param_Add, "FREQ", "LOOP_CNT", "1"
 ,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
