@@ -2,7 +2,7 @@
 
 ## 概要
 
-`Param_Move` は、コピー元コマンド（`<SrcCmd>`）の指定パラメータキー（`<SrcKey>`）の現在値を、コピー先コマンド（`<DstCmd>`）の指定パラメータキー（`<DstKey>`）へ直接転送・複写する共通パラメータ・呼出・ループ制御系コマンドです。  
+`Param_Move` は、コピー元コマンド（`<SrcCommand>`）の指定パラメータキー（`<SrcKey>`）の現在値を、コピー先コマンド（`<DstCommand>`）の指定パラメータキー（`<DstKey>`）へ直接転送・複写する共通パラメータ・呼出・ループ制御系コマンドです。  
 自コマンドを経由せずに別コマンド間で直接データを橋渡ししたい場合や、同一コマンド内の別パラメータへ値をバックアップ複写したい場合に使用します。
 
 > 💡 **補足**  
@@ -35,7 +35,7 @@
 本コマンドの引数における特殊記法および解釈ルールです。
 * **動的置換（`$`）**: 引数内で `$PARAMキー$` のように記述すると、実行時に変数プール（PARAM）の値へ動的置換されます。（適用可能な引数: 全引数対応）
 * **ジャンプ先指定（`#`）**: 本コマンドはジャンプ制御を行わないため適用されません。（適用可能な引数: 非適用）
-* **共通コマンド指定（`@`）**: 引数 1（`SrcCmd`）または引数 3（`DstCmd`）の先頭に `@` を付与した場合、共通基盤（`GENERAL`）のコマンドを対象として解決します。（適用可能な引数: 引数 1 `SrcCmd`、引数 3 `DstCmd`）
+* **共通コマンド指定（`@`）**: 引数 1（`SrcCommand`）または引数 3（`DstCommand`）の先頭に `@` を付与した場合、共通基盤（`GENERAL`）のコマンドを対象として解決します。（適用可能な引数: 引数 1 `SrcCommand`、引数 3 `DstCommand`）
 * **カンマのエスケープ**: 引数文字列自体にカンマを含める場合は、必ず `","` と二重引用符で囲んで記述します。
 * **エイリアス（別名）**: `MoveVar`, `CopyVar`, `Term_PARAM_Move`, `Analysis_Term_PARAM_Move`, `Gpib_ParamMove`
 
@@ -84,12 +84,12 @@ sequenceDiagram
     participant Engine as "シーケンス実行エンジン"
     participant Cmd as "Param_MoveCommand"
     participant Repo as "CommandManager / DB"
-    participant Src as "コピー元コマンド (SrcCmd)"
-    participant Dst as "コピー先コマンド (DstCmd)"
+    participant Src as "コピー元コマンド (SrcCommand)"
+    participant Dst as "コピー先コマンド (DstCommand)"
 
-    Engine->>Cmd: ExecuteAsync(SrcCmd, SrcKey, DstCmd, DstKey)
+    Engine->>Cmd: ExecuteAsync(SrcCommand, SrcKey, DstCommand, DstKey)
     activate Cmd
-    Cmd->>Repo: SrcCmd および DstCmd を解決
+    Cmd->>Repo: SrcCommand および DstCommand を解決
     activate Repo
     alt 双方のコマンドおよびキーが存在する場合
         Repo-->>Cmd: Src, Dst インスタンス返却
@@ -113,7 +113,7 @@ sequenceDiagram
 入力データの異常や実行時エラーに対し、解析・実行エンジンが実行するセーフティ規約です。
 
 1. **コピー元またはコピー先のコマンド／パラメータキー未定義**:
-   - 指定された `SrcCmd`/`SrcKey` または `DstCmd`/`DstKey` のいずれかが存在しない場合、暗黙の生成は行わずエラーログ（`_log.LogError`）を記録して直ちに安全停止（Halt）します。
+   - 指定された `SrcCommand`/`SrcKey` または `DstCommand`/`DstKey` のいずれかが存在しない場合、暗黙の生成は行わずエラーログ（`_log.LogError`）を記録して直ちに安全停止（Halt）します。
 2. **必須引数（4 引数）の不足**:
    - 引数が 4 個未満の場合は構文エラーとして検出し、不正な転送を防止して停止します。
 
