@@ -1,0 +1,177 @@
+; ==============================================================================
+; GPIB 2台構成・全27コマンド網羅 総合サンプル (GPIB_2Unit_AllCommands.csv)
+; 生成AI: Antigravity (Gemini 3.1 Pro)
+; 対象機器1: Keysight E3631A DC電源 (GPIBアドレス: 5 / Direct制御)
+; 対象機器2: Keysight (HP) 34401A 6.5桁 DMM (GPIBアドレス: 22 / 標準セッション制御)
+; 網羅コマンド: GPIB全27コマンド + Core主要制御コマンド (Time_Stamp/Set_Data/Param_Set/Param_Add/Judge/Jump/Wait/Exit)
+; ==============================================================================
+TITLE, "GPIB_2UNIT_ALL"
+,DEVICEBOARD, 0
+,DEVICEADDRESS1ST, 22
+,DEVICEADDRESS2ND, -1
+,DELIMITER, 3
+,EOI, true
+,SERIALSTATUS, 1, "未使用"
+,SERIALSTATUS, 2, "未使用"
+,SERIALSTATUS, 3, "エラーキューあり(EAV)"
+,SERIALSTATUS, 4, "クエスチョナブルサマリ(QUES)"
+,SERIALSTATUS, 5, "メッセージあり(MAV)"
+,SERIALSTATUS, 6, "イベントステータス(ESB)"
+,SERIALSTATUS, 7, "サービスリクエスト(RQS/MSS)"
+,SERIALSTATUS, 8, "オペレーションサマリ(OPER)"
+
+; ------------------------------------------------------------------------------
+; 1. バス初期化・接続機器検索 (Gpib_Open / Gpib_Init / Gpib_IFC / Gpib_REN / Gpib_DCL / Gpib_Find)
+; ------------------------------------------------------------------------------
+COMMAND, "G2U_BUS_INIT", "FOUND_ADDR"
+,PARAM, BOARD_NO, List, "GPIBボード番号", "0", "1"
+,PARAM, START_ADDR, Text, "検索開始アドレス", "1"
+,PARAM, FOUND_ADDR, Text, "検出アドレス結果", ""
+,SEQUENCE, 10, Gpib_Open, $BOARD_NO$
+,SEQUENCE, 20, Gpib_Init, $BOARD_NO$
+,SEQUENCE, 30, Gpib_IFC, $BOARD_NO$
+,SEQUENCE, 40, Gpib_REN, "1"
+,SEQUENCE, 50, Gpib_DCL, $BOARD_NO$
+,SEQUENCE, 60, Gpib_Find, $BOARD_NO$, "$START_ADDR$", 0, "FOUND_ADDR"
+,SEQUENCE, 70, Exit
+
+; ------------------------------------------------------------------------------
+; 2. 1台目: 電源(E3631A Addr 5) Direct制御 (Gpib_SDC / Gpib_SendDirect / Gpib_ReceiveDirect / Gpib_DebugData)
+; ------------------------------------------------------------------------------
+COMMAND, "G2U_PSU_SET_VOLT", "PSU_RESP"
+,PARAM, PSU_ADDR, Text, "電源GPIBアドレス", "5"
+,PARAM, OUTPUT_CH, List, "出力チャネル", "P6V", "P25V", "N25V"
+,PARAM, SET_VOLT, Text, "設定電圧(V)", "3.30"
+,PARAM, SET_CURR, Text, "制限電流(A)", "0.50"
+,PARAM, OUTPUT_SW, List, "出力状態", "ON", "OFF"
+,PARAM, DEBUG_VAL, Text, "デバッグ疑似応答", "+3.300000E+00"
+,PARAM, PSU_RESP, Text, "電源応答値", ""
+,SEQUENCE, 10, Gpib_SDC, $PSU_ADDR$
+,SEQUENCE, 20, Gpib_SendDirect, "$PSU_ADDR$", "APPL $OUTPUT_CH$,$SET_VOLT$,$SET_CURR$", "1"
+,SEQUENCE, 30, Gpib_SendDirect, "$PSU_ADDR$", "OUTP $OUTPUT_SW$", "1"
+,SEQUENCE, 40, Gpib_SendDirect, "$PSU_ADDR$", "MEAS:VOLT?", "1"
+,SEQUENCE, 50, Gpib_DebugData, "$DEBUG_VAL$"
+,SEQUENCE, 60, Gpib_ReceiveDirect, "$PSU_ADDR$", "PSU_RESP", "256"
+,SEQUENCE, 70, Exit
+
+; ------------------------------------------------------------------------------
+; 3. 2台目: DMM(34401A Addr 22) 複数回測定・タイムスタンプ3列出力 (Gpib_Send / Gpib_Wait / Gpib_Receive)
+; ------------------------------------------------------------------------------
+COMMAND, "G2U_DMM_MEAS_LOOP", "RESULT_DATA"
+,PARAM, MEAS_FUNC, List, "測定機能", "VOLT:DC", "VOLT:AC", "RES", "FRES", "CURR:DC"
+,PARAM, RANGE_VAL, List, "測定レンジ", "AUTO", "0.1", "1", "10", "100", "1000"
+,PARAM, COUNT, List, "取得回数", "5", "1", "10", "20", "50", "100"
+,PARAM, INTERVAL, List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000"
+,PARAM, TIMESTAMP_EN, List, "タイムスタンプ付加", "true", "false"
+,PARAM, DEBUG_VAL, Text, "デバッグ疑似測定値", "+3.300125E+00"
+,PARAM, RESULT_DATA, Range, "DMM測定結果", ""
+,PARAM, LOOP_CNT, Work, "ループカウンタ", "0"
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Param_Set, "G2U_DMM_MEAS_LOOP", "0", "LOOP_CNT"
+,SEQUENCE, 30, Gpib_Send, "CONF:$MEAS_FUNC$"
+,SEQUENCE, #LOOP_START#, Gpib_Send, "READ?"
+,SEQUENCE, 50, Gpib_Wait, "0x0010", 5000
+,SEQUENCE, 60, Gpib_DebugData, "$DEBUG_VAL$"
+,SEQUENCE, 70, Gpib_Receive
+,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 100, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "G2U_DMM_MEAS_LOOP", "LOOP_CNT", "1"
+,SEQUENCE, 130, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 140, Wait, $INTERVAL$
+,SEQUENCE, 150, Jump, #LOOP_START#
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 170, Exit
+
+; ------------------------------------------------------------------------------
+; 4. 送受信一括クエリ (Gpib_SendReceive)
+; ------------------------------------------------------------------------------
+COMMAND, "G2U_QUERY_IDN", "IDN_RESULT"
+,PARAM, QUERY_CMD, Text, "クエリ文字列", "*IDN?"
+,PARAM, TIMEOUT_MS, List, "タイムアウト(ms)", "3000", "1000", "5000", "10000"
+,PARAM, DEBUG_VAL, Text, "デバッグ疑似応答", "HEWLETT-PACKARD,34401A,0,11-5-2"
+,PARAM, IDN_RESULT, Text, "機器識別応答", ""
+,SEQUENCE, 10, Gpib_DebugData, "$DEBUG_VAL$"
+,SEQUENCE, 20, Gpib_SendReceive, "$QUERY_CMD$", "IDN_RESULT", $TIMEOUT_MS$
+,SEQUENCE, 30, Exit
+
+; ------------------------------------------------------------------------------
+; 5. 2台同時トリガ・ポーリング・SRQ制御 (Gpib_GET / Gpib_SPL / Gpib_PPL / Gpib_SRQSend)
+; ------------------------------------------------------------------------------
+COMMAND, "G2U_SYNC_TRIGGER", "POLL_RESULT"
+,PARAM, BOARD_NO, List, "GPIBボード番号", "0", "1"
+,PARAM, DMM_ADDR, Text, "DMMアドレス", "22"
+,PARAM, SRQ_SEND, List, "SRQ送出有無", "0", "1"
+,PARAM, SRQ_STB, Text, "SRQステータスバイト", "0x40"
+,PARAM, SPL_VAL, Work, "シリアルポール値", ""
+,PARAM, PPL_VAL, Work, "パラレルポール値", ""
+,PARAM, POLL_RESULT, Text, "ポール結果要約", ""
+,SEQUENCE, 10, Gpib_GET, "0", "1"
+,SEQUENCE, 20, Gpib_SPL, "SPL_VAL", $DMM_ADDR$
+,SEQUENCE, 30, Gpib_PPL, "$BOARD_NO$", "PPL_VAL"
+,SEQUENCE, 40, Gpib_SRQSend, $BOARD_NO$, "$SRQ_SEND$", "$SRQ_STB$"
+,SEQUENCE, 50, Set_Data, "POLL_RESULT", "SPL=$SPL_VAL$ / PPL=$PPL_VAL$"
+,SEQUENCE, 60, Exit
+
+; ------------------------------------------------------------------------------
+; 6. 非同期DMA転送 (Gpib_StartAsyncTransfer / Gpib_WaitAsyncTransfer)
+; ------------------------------------------------------------------------------
+COMMAND, "G2U_ASYNC_TRANSFER", "ASYNC_RESULT"
+,PARAM, BOARD_NO, List, "GPIBボード番号", "0", "1"
+,PARAM, BUF_SIZE, List, "受信バッファ長(B)", "256", "64", "1024"
+,PARAM, TIMEOUT_MS, List, "完了待機(ms)", "3000", "1000", "5000"
+,PARAM, TX_ID, Work, "転送ID", ""
+,PARAM, RX_LEN, Work, "受信長", "0"
+,PARAM, ASYNC_RESULT, Text, "非同期受信結果", ""
+,SEQUENCE, 10, Gpib_StartAsyncTransfer, $BOARD_NO$, "$BUF_SIZE$", "TX_ID"
+,SEQUENCE, 20, Gpib_WaitAsyncTransfer, $BOARD_NO$, "$TX_ID$", $TIMEOUT_MS$, "RX_LEN", "ASYNC_RESULT"
+,SEQUENCE, 30, Exit
+
+; ------------------------------------------------------------------------------
+; 7. 外部コマンドファイル一括送信 (Gpib_SendFile)
+; ------------------------------------------------------------------------------
+COMMAND, "G2U_SEND_BATCH_FILE"
+,PARAM, FILE_PATH, Text, "送信コマンドファイル", "./gpib_init_batch.txt"
+,PARAM, LINE_DELAY, List, "行間ウェイト(ms)", "50", "0", "100", "200"
+,SEQUENCE, 10, Gpib_SendFile, "$FILE_PATH$", "$LINE_DELAY$"
+,SEQUENCE, 20, Exit
+
+; ------------------------------------------------------------------------------
+; 8. GPIBボードレジスタ診断 (Gpib_ReadRegisterByte / Gpib_WriteRegisterByte)
+; ------------------------------------------------------------------------------
+COMMAND, "G2U_BOARD_REG_DIAG", "REG_VAL"
+,PARAM, BOARD_NO, List, "GPIBボード番号", "0", "1"
+,PARAM, REG_OFFSET, Text, "レジスタオフセット", "0x00"
+,PARAM, WRITE_EN, List, "レジスタ書込実行", "OFF", "ON"
+,PARAM, WRITE_VAL, Text, "書込バイト値", "0x00"
+,PARAM, REG_VAL, Text, "読出レジスタ値", ""
+,SEQUENCE, 10, Gpib_ReadRegisterByte, $BOARD_NO$, "$REG_OFFSET$", "REG_VAL"
+,SEQUENCE, 20, Judge, EQU, "$WRITE_EN$", "ON", #SKIP_WRITE#
+,SEQUENCE, 30, Gpib_WriteRegisterByte, $BOARD_NO$, "$REG_OFFSET$", "$WRITE_VAL$"
+,SEQUENCE, #SKIP_WRITE#, Exit
+
+; ------------------------------------------------------------------------------
+; 9. 2台個別リセット・ローカル復帰・ロックアウト (Gpib_LLO / Gpib_Reset / Gpib_GTL)
+; ------------------------------------------------------------------------------
+COMMAND, "G2U_DEVICE_RESET_LOCAL"
+,PARAM, BOARD_NO, List, "GPIBボード番号", "0", "1"
+,PARAM, PSU_ADDR, Text, "電源GPIBアドレス", "5"
+,PARAM, DMM_ADDR, Text, "DMM GPIBアドレス", "22"
+,PARAM, DO_LLO, List, "ローカルロックアウト", "OFF", "ON"
+,SEQUENCE, 10, Judge, EQU, "$DO_LLO$", "ON", #SKIP_LLO#
+,SEQUENCE, 20, Gpib_LLO, $BOARD_NO$
+,SEQUENCE, #SKIP_LLO#, Gpib_Reset, $PSU_ADDR$
+,SEQUENCE, 40, Gpib_Reset, $DMM_ADDR$
+,SEQUENCE, 50, Gpib_GTL, $PSU_ADDR$
+,SEQUENCE, 60, Gpib_GTL, $DMM_ADDR$
+,SEQUENCE, 70, Exit
+
+; ------------------------------------------------------------------------------
+; 10. バス終了・ボードクローズ (Gpib_REN / Gpib_Close)
+; ------------------------------------------------------------------------------
+COMMAND, "G2U_BUS_CLOSE"
+,PARAM, BOARD_NO, List, "GPIBボード番号", "0", "1"
+,SEQUENCE, 10, Gpib_REN, "0"
+,SEQUENCE, 20, Gpib_Close, $BOARD_NO$
+,SEQUENCE, 30, Exit
