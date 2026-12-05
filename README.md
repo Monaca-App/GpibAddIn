@@ -153,15 +153,7 @@ Excel リボンメニューの **「ツール起動 (`ToolOpen`)」** ボタン�
 
 ![Monaca GPIB メイン画面](./Manual/images/gpib_main_gui.svg)
 
-```
-[環境設定... / Settings...]
-  ├── 環境設定（システム環境設定ダイアログ）
-  ├── エラー履歴（エラー履歴ダイアログ）
-  ├── ---------------------------- (セパレータ)
-  ├── [✔] CONTEC
-  ├── [ ] Interface
-  └── [✔] デバッグ
-```
+![環境設定ドロップダウンメニュー構成](./Manual/images/gpib_settings_menu.svg)
 
 ### 1. CONTEC / Interface（ドライバーメーカー切替）
 * **機能**: 使用する GPIB ドライバー（CONTEC 社製 `CGPIB.DLL` / Interface 社製 `gpc4304.dll`）をメニューから直接切り替えます。

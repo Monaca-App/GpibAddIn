@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" font-family="Yu Gothic UI, Meiryo, sans-serif">
+  <rect x="8" y="8" width="624" height="314" rx="8" fill="#F3F5F8" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="8" y="8" width="624" height="34" rx="8" fill="#1E293B"/>
+  <rect x="8" y="30" width="624" height="12" fill="#1E293B"/>
+  <text x="22" y="30" fill="#FFFFFF" font-size="13" font-weight="bold">ファイル登録モード 設定 (DataFileModeForm)</text>
+  <text x="612" y="30" fill="#CBD5E1" font-size="13" text-anchor="end">×</text>
+
+  <rect x="24" y="56" width="592" height="204" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="40" y="84" fill="#1E293B" font-size="12" font-weight="bold">登録方式:</text>
+  <rect x="130" y="66" width="220" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="140" y="84" fill="#1E293B" font-size="11.5">XML / JSON / Registry</text>
+  <text x="338" y="84" fill="#64748B" font-size="11" text-anchor="end">▼</text>
+
+  <rect x="40" y="106" width="16" height="16" rx="3" fill="#2563EB"/>
+  <text x="48" y="119" fill="#FFFFFF" font-size="12" text-anchor="middle">✓</text>
+  <text x="64" y="119" fill="#1E293B" font-size="12">リカバリーセーブ（世代バックアップ保存）</text>
+
+  <rect x="330" y="106" width="16" height="16" rx="3" fill="#2563EB"/>
+  <text x="338" y="119" fill="#FFFFFF" font-size="12" text-anchor="middle">✓</text>
+  <text x="354" y="119" fill="#1E293B" font-size="12">リカバリーロード（破損時自動復旧）</text>
+
+  <rect x="40" y="138" width="16" height="16" rx="3" fill="#2563EB"/>
+  <text x="48" y="151" fill="#FFFFFF" font-size="12" text-anchor="middle">✓</text>
+  <text x="64" y="151" fill="#1E293B" font-size="12" font-weight="bold">暗号化 (AES 保護)</text>
+
+  <rect x="40" y="164" width="558" height="82" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="56" y="191" fill="#1E293B" font-size="12">パスワード:</text>
+  <rect x="150" y="174" width="260" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="160" y="191" fill="#334155" font-size="12">••••••••••••</text>
+
+  <text x="56" y="227" fill="#1E293B" font-size="12">確認:</text>
+  <rect x="150" y="210" width="260" height="24" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="160" y="227" fill="#334155" font-size="12">••••••••••••</text>
+  <text x="424" y="227" fill="#64748B" font-size="10.5">一致検証後に適用</text>
+
+  <rect x="424" y="276" width="90" height="32" rx="4" fill="#2563EB"/>
+  <text x="469" y="297" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">OK</text>
+  <rect x="526" y="276" width="90" height="32" rx="4" fill="#E2E8F0" stroke="#94A3B8"/>
+  <text x="571" y="297" fill="#1E293B" font-size="12" text-anchor="middle">キャンセル</text>
+</svg>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 310" width="740" height="310">
+  <defs>
+    <style>
+      .f { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }
+      .mono { font-family: Consolas, "Courier New", monospace; }
+      .hdr { font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .menu { font-size: 12px; font-weight: 600; fill: #1e293b; }
+      .item { font-size: 12px; fill: #0f172a; }
+      .item-b { font-size: 12px; font-weight: 600; fill: #0f172a; }
+      .note-t { font-size: 11px; font-weight: 700; fill: #0f766e; }
+      .note { font-size: 11px; fill: #475569; }
+      .chk { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    </style>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="740" height="310" rx="8" fill="#f1f5f9"/>
+
+  <!-- Top Menu Bar Mock -->
+  <rect x="16" y="16" width="708" height="34" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="32" y="37" class="f menu" style="fill:#64748b;">ファイル(F)</text>
+  <text x="114" y="37" class="f menu" style="fill:#64748b;">時刻表示(T)</text>
+  <!-- Active Menu Tab -->
+  <rect x="196" y="20" width="186" height="26" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="208" y="37" class="f hdr" style="fill:#0369a1;">環境設定... / Settings...</text>
+  <text x="398" y="37" class="f menu" style="fill:#64748b;">ヘルプ(H)</text>
+
+  <!-- Dropdown Menu Panel -->
+  <rect x="196" y="48" width="236" height="242" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" filter="url(#sh)"/>
+  <!-- Left Icon Gutter -->
+  <path d="M202,49 H232 V289 H202 A5,5 0 0 1 197,284 V54 A5,5 0 0 1 202,49 Z" fill="#f8fafc"/>
+  <line x1="232" y1="49" x2="232" y2="289" stroke="#e2e8f0"/>
+
+  <!-- Item 1: 環境設定 -->
+  <rect x="200" y="56" width="228" height="34" rx="4" fill="#f0f9ff"/>
+  <circle cx="215" cy="73" r="7" fill="#0284c7"/>
+  <text x="215" y="77" text-anchor="middle" class="f" style="font-size:9px;fill:#ffffff;">⚙</text>
+  <text x="242" y="77" class="f item-b">環境設定...</text>
+
+  <!-- Item 2: エラー履歴 -->
+  <circle cx="215" cy="111" r="7" fill="#f59e0b"/>
+  <text x="215" y="115" text-anchor="middle" class="f" style="font-size:9px;font-weight:700;fill:#ffffff;">!</text>
+  <text x="242" y="115" class="f item">エラー履歴...</text>
+
+  <!-- Separator -->
+  <line x1="204" y1="138" x2="424" y2="138" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+
+  <!-- Item 3: [✔] CONTEC -->
+  <rect x="207" y="152" width="16" height="16" rx="3" fill="#0d9488"/>
+  <text x="215" y="164" text-anchor="middle" class="f chk">✓</text>
+  <text x="242" y="165" class="f item-b">CONTEC</text>
+
+  <!-- Item 4: [ ] Interface -->
+  <rect x="207" y="192" width="16" height="16" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="242" y="205" class="f item">Interface</text>
+
+  <!-- Item 5: [✔] デバッグ -->
+  <rect x="200" y="228" width="228" height="36" rx="4" fill="#ecfdf5"/>
+  <rect x="207" y="238" width="16" height="16" rx="3" fill="#059669"/>
+  <text x="215" y="250" text-anchor="middle" class="f chk">✓</text>
+  <text x="242" y="251" class="f item-b" style="fill:#047857;">デバッグ</text>
+
+  <!-- Callout Lines & Descriptions (Right Side) -->
+  <line x1="436" y1="73" x2="462" y2="73" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="470" y="71" class="f note-t" style="fill:#0369a1;">システム環境設定ダイアログ</text>
+  <text x="470" y="85" class="f note">表示言語・共通オプションを設定</text>
+
+  <line x1="436" y1="111" x2="462" y2="111" stroke="#d97706" stroke-width="1.2"/>
+  <text x="470" y="109" class="f note-t" style="fill:#b45309;">エラー履歴ダイアログ</text>
+  <text x="470" y="123" class="f note">発生ログ・エラー履歴設定を確認</text>
+
+  <path d="M436,160 H452 V200 H436 M452,180 H462" fill="none" stroke="#0d9488" stroke-width="1.2"/>
+  <text x="470" y="176" class="f note-t">GPIB ドライバーメーカー切替（排他選択）</text>
+  <text x="470" y="191" class="mono note">CONTEC (CGPIB.DLL) / Interface (gpc4304.dll)</text>
+  <text x="470" y="205" class="f note">※ 接続中は誤動作防止のため切替ブロック</text>
+
+  <line x1="436" y1="246" x2="462" y2="246" stroke="#059669" stroke-width="1.2"/>
+  <text x="470" y="244" class="f note-t" style="fill:#047857;">デバッグ（シミュレーションモード切替）</text>
+  <text x="470" y="258" class="f note">ON で実機・GPIB ボード不要の擬似動作を実行</text>
+  <text x="470" y="272" class="f note">本番実機制御時は OFF へ切替</text>
+</svg>

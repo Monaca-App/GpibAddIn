@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="450" viewBox="0 0 980 450">
+  <defs>
+    <style>
+      .ui { font-family: 'Yu Gothic UI', 'Meiryo UI', 'Segoe UI', sans-serif; }
+      .mono { font-family: 'Consolas', 'Segoe UI', monospace; }
+      .hdr-cell { fill: #D9E1F2; stroke: #8EA9DB; stroke-width: 1; }
+      .val-cell { fill: #FFFFFF; stroke: #BFBFBF; stroke-width: 1; }
+      .grid-cell { fill: #FFFFFF; stroke: #E2E8F0; stroke-width: 1; }
+      .col-hdr { fill: #F1F5F9; stroke: #CBD5E1; stroke-width: 1; }
+      .btn-env { fill: #E0F2FE; stroke: #0284C7; stroke-width: 1.5; rx: 4; }
+      .btn-start { fill: #DCFCE7; stroke: #16A34A; stroke-width: 1.5; rx: 4; }
+      .btn-step { fill: #FEF9C3; stroke: #CA8A04; stroke-width: 1.5; rx: 4; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="450" fill="#F8FAFC" rx="10" />
+  <text x="20" y="26" class="ui" font-size="14" font-weight="700" fill="#0F172A">図 2 : Excel リボン「環境起動配置」および「使い方」シート上「環境起動ブロック（2 行×3 列）」配置イメージ</text>
+
+  <!-- ==================== Excel リボン部 ==================== -->
+  <g transform="translate(20, 42)">
+    <rect x="0" y="0" width="940" height="106" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" rx="6" />
+    <!-- タブ見出し -->
+    <rect x="0" y="0" width="940" height="24" fill="#F1F5F9" rx="6" />
+    <text x="20" y="16" class="ui" font-size="11" fill="#64748B">ホーム</text>
+    <text x="72" y="16" class="ui" font-size="11" fill="#64748B">挿入</text>
+    <rect x="114" y="2" width="76" height="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" rx="3" />
+    <text x="152" y="17" class="ui" font-size="11" font-weight="700" fill="#0F766E" text-anchor="middle">アドイン</text>
+
+    <!-- 共通ツールグループ -->
+    <rect x="10" y="30" width="430" height="70" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" rx="4" />
+    <text x="225" y="96" class="ui" font-size="10" fill="#64748B" text-anchor="middle">ツール（共通グループ）</text>
+
+    <!-- 既存ボタン群 -->
+    <g transform="translate(18, 36)">
+      <rect x="0" y="0" width="74" height="44" fill="#FFFFFF" stroke="#CBD5E1" rx="4" />
+      <text x="37" y="27" class="ui" font-size="10" fill="#334155" text-anchor="middle">スタイル保存</text>
+    </g>
+    <g transform="translate(98, 36)">
+      <rect x="0" y="0" width="84" height="44" fill="#FFFFFF" stroke="#CBD5E1" rx="4" />
+      <text x="42" y="27" class="ui" font-size="10" fill="#334155" text-anchor="middle">Startボタン配置</text>
+    </g>
+    <g transform="translate(188, 36)">
+      <rect x="0" y="0" width="78" height="44" fill="#FFFFFF" stroke="#CBD5E1" rx="4" />
+      <text x="39" y="27" class="ui" font-size="10" fill="#334155" text-anchor="middle">シーケンス削除</text>
+    </g>
+    <g transform="translate(272, 36)">
+      <rect x="0" y="0" width="74" height="44" fill="#FFFFFF" stroke="#CBD5E1" rx="4" />
+      <text x="37" y="27" class="ui" font-size="10" fill="#334155" text-anchor="middle">スタイル適用</text>
+    </g>
+    <g transform="translate(352, 36)">
+      <rect x="0" y="0" width="80" height="44" fill="#FFFFFF" stroke="#CBD5E1" rx="4" />
+      <text x="40" y="27" class="ui" font-size="10" fill="#334155" text-anchor="middle">テレメトリ分析</text>
+    </g>
+
+    <!-- GPIB 制御グループ -->
+    <rect x="450" y="30" width="236" height="70" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" rx="4" />
+    <text x="568" y="96" class="ui" font-size="10" fill="#64748B" text-anchor="middle">GPIB制御</text>
+    <rect x="458" y="38" width="64" height="42" fill="#FFFFFF" stroke="#CBD5E1" rx="4" />
+    <text x="490" y="63" class="ui" font-size="10" fill="#334155" text-anchor="middle">ツール起動</text>
+    <rect x="528" y="38" width="72" height="42" fill="#FFFFFF" stroke="#CBD5E1" rx="4" />
+    <text x="564" y="63" class="ui" font-size="10" fill="#334155" text-anchor="middle">シーケンス配置</text>
+    <rect x="606" y="35" width="74" height="46" fill="#DBEAFE" stroke="#0284C7" stroke-width="2" rx="5" />
+    <text x="643" y="54" class="ui" font-size="10" font-weight="700" fill="#0369A1" text-anchor="middle">環境起動配置</text>
+    <text x="643" y="70" class="ui" font-size="8.5" font-weight="700" fill="#0284C7" text-anchor="middle">★ GPIB用</text>
+
+    <!-- Term 制御グループ -->
+    <rect x="694" y="30" width="238" height="70" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" rx="4" />
+    <text x="813" y="96" class="ui" font-size="10" fill="#64748B" text-anchor="middle">Term制御</text>
+    <rect x="702" y="38" width="64" height="42" fill="#FFFFFF" stroke="#CBD5E1" rx="4" />
+    <text x="734" y="63" class="ui" font-size="10" fill="#334155" text-anchor="middle">ツール起動</text>
+    <rect x="772" y="38" width="72" height="42" fill="#FFFFFF" stroke="#CBD5E1" rx="4" />
+    <text x="808" y="63" class="ui" font-size="10" fill="#334155" text-anchor="middle">シーケンス配置</text>
+    <rect x="850" y="35" width="76" height="46" fill="#DBEAFE" stroke="#0284C7" stroke-width="2" rx="5" />
+    <text x="888" y="54" class="ui" font-size="10" font-weight="700" fill="#0369A1" text-anchor="middle">環境起動配置</text>
+    <text x="888" y="70" class="ui" font-size="8.5" font-weight="700" fill="#0284C7" text-anchor="middle">★ Term/Emu</text>
+  </g>
+
+  <!-- ==================== Excel ワークシート部 ==================== -->
+  <g transform="translate(20, 162)">
+    <rect x="0" y="0" width="940" height="270" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3" rx="6" />
+
+    <!-- 列ヘッダ (2行×3列構成) -->
+    <rect x="0" y="0" width="40" height="24" class="col-hdr" />
+    <rect x="40" y="0" width="160" height="24" class="col-hdr" /><text x="120" y="16" class="ui" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">B (col)</text>
+    <rect x="200" y="0" width="130" height="24" class="col-hdr" /><text x="265" y="16" class="ui" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">C (col + 1)</text>
+    <rect x="330" y="0" width="610" height="24" class="col-hdr" /><text x="635" y="16" class="ui" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">D (col + 2)</text>
+
+    <!-- 行番号列 (Row 2..11) -->
+    <g font-size="10.5" fill="#64748B" text-anchor="middle" class="ui">
+      <rect x="0" y="24" width="40" height="24" class="col-hdr" /><text x="20" y="40">2</text>
+      <rect x="0" y="48" width="40" height="24" class="col-hdr" /><text x="20" y="64">3</text>
+      <rect x="0" y="72" width="40" height="24" class="col-hdr" /><text x="20" y="88">4</text>
+      <rect x="0" y="96" width="40" height="24" class="col-hdr" /><text x="20" y="112">5</text>
+      <rect x="0" y="120" width="40" height="24" class="col-hdr" /><text x="20" y="136">6</text>
+      <rect x="0" y="144" width="40" height="24" class="col-hdr" /><text x="20" y="160">7</text>
+      <rect x="0" y="168" width="40" height="24" class="col-hdr" /><text x="20" y="184">8</text>
+      <rect x="0" y="192" width="40" height="24" class="col-hdr" /><text x="20" y="208">9</text>
+      <rect x="0" y="216" width="40" height="24" class="col-hdr" /><text x="20" y="232">10</text>
+      <rect x="0" y="240" width="40" height="24" class="col-hdr" /><text x="20" y="256">11</text>
+    </g>
+
+    <!-- ブロック 1: TermEmulator (MonacaBtn_EnvE_*) -->
+    <rect x="40" y="24" width="160" height="48" class="hdr-cell" />
+    <rect x="46" y="30" width="148" height="36" class="btn-env" />
+    <text x="120" y="52" class="ui" font-size="11.5" font-weight="700" fill="#0369A1" text-anchor="middle">Emulator起動</text>
+    <rect x="200" y="24" width="130" height="24" class="hdr-cell" /><text x="265" y="40" class="ui" font-size="10.5" font-weight="700" fill="#1E293B" text-anchor="middle">オプション</text>
+    <rect x="200" y="48" width="130" height="24" class="val-cell" /><text x="265" y="64" class="ui" font-size="10" fill="#94A3B8" text-anchor="middle">(空欄可)</text>
+    <rect x="330" y="24" width="610" height="24" class="hdr-cell" /><text x="635" y="40" class="ui" font-size="10.5" font-weight="700" fill="#1E293B" text-anchor="middle">ロードファイル (+連結)  [MonacaBtn_EnvE_*]</text>
+    <rect x="330" y="48" width="610" height="24" class="val-cell" /><text x="342" y="64" class="mono" font-size="10.5" fill="#0F172A">Comm.temu.xml+Modbus.temu.xml</text>
+
+    <!-- ブロック 2: TermAddIn (MonacaBtn_EnvT_*) -->
+    <rect x="40" y="72" width="160" height="48" class="hdr-cell" />
+    <rect x="46" y="78" width="148" height="36" class="btn-env" />
+    <text x="120" y="100" class="ui" font-size="11.5" font-weight="700" fill="#0369A1" text-anchor="middle">Term起動</text>
+    <rect x="200" y="72" width="130" height="24" class="hdr-cell" /><text x="265" y="88" class="ui" font-size="10.5" font-weight="700" fill="#1E293B" text-anchor="middle">オプション</text>
+    <rect x="200" y="96" width="130" height="24" class="val-cell" /><text x="265" y="112" class="mono" font-size="10.5" fill="#0F172A" text-anchor="middle">P1</text>
+    <rect x="330" y="72" width="610" height="24" class="hdr-cell" /><text x="635" y="88" class="ui" font-size="10.5" font-weight="700" fill="#1E293B" text-anchor="middle">ロードファイル (+連結)  [MonacaBtn_EnvT_*]</text>
+    <rect x="330" y="96" width="610" height="24" class="val-cell" /><text x="342" y="112" class="mono" font-size="10.5" fill="#0F172A">Comm.csv+Custom_Init.csv</text>
+
+    <!-- ブロック 3: GpibAddIn (MonacaBtn_EnvG_*) -->
+    <rect x="40" y="120" width="160" height="48" class="hdr-cell" />
+    <rect x="46" y="126" width="148" height="36" class="btn-env" />
+    <text x="120" y="148" class="ui" font-size="11.5" font-weight="700" fill="#0369A1" text-anchor="middle">GPIB起動</text>
+    <rect x="200" y="120" width="130" height="24" class="hdr-cell" /><text x="265" y="136" class="ui" font-size="10.5" font-weight="700" fill="#1E293B" text-anchor="middle">オプション</text>
+    <rect x="200" y="144" width="130" height="24" class="val-cell" /><text x="265" y="160" class="ui" font-size="10" fill="#94A3B8" text-anchor="middle">(空欄可)</text>
+    <rect x="330" y="120" width="610" height="24" class="hdr-cell" /><text x="635" y="136" class="ui" font-size="10.5" font-weight="700" fill="#1E293B" text-anchor="middle">ロードファイル (+連結)  [MonacaBtn_EnvG_*]</text>
+    <rect x="330" y="144" width="610" height="24" class="val-cell" /><text x="342" y="160" class="mono" font-size="10.5" fill="#0F172A">general.csv+AG_3458a.csv</text>
+
+    <!-- 空行 (Row 8) -->
+    <rect x="40" y="168" width="900" height="24" class="grid-cell" />
+
+    <!-- セットアップ説明メモ欄 (Row 9-10) -->
+    <rect x="40" y="192" width="900" height="48" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+    <text x="54" y="212" class="ui" font-size="11" font-weight="700" fill="#0F172A">【使い方（セットアップ手順）】</text>
+    <text x="54" y="230" class="ui" font-size="10.5" fill="#334155">1. 上記の起動ボタンを押して必要なコマンドファイル／シミュレータを準備 → 2.「シーケンス」シートへ移動し Start ボタンを押下</text>
+
+    <!-- シートタブバー (Row 11 相当) -->
+    <rect x="0" y="240" width="940" height="30" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+    <rect x="44" y="240" width="110" height="26" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4" />
+    <text x="99" y="257" class="ui" font-size="10.5" font-weight="700" fill="#0369A1" text-anchor="middle">使い方 (選択中)</text>
+    <rect x="158" y="242" width="100" height="24" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1" />
+    <text x="208" y="258" class="ui" font-size="10.5" fill="#475569" text-anchor="middle">シーケンス</text>
+    <text x="276" y="258" class="ui" font-size="10" fill="#64748B">※ 起動ブロック専用 5 キーのスタイル保存・スタイル適用に対応（セル編集も即反映）</text>
+  </g>
+</svg>

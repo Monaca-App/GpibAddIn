@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="440" viewBox="0 0 980 440">
+  <defs>
+    <style>
+      .ui { font-family: 'Yu Gothic UI', 'Meiryo UI', 'Segoe UI', sans-serif; }
+      .mono { font-family: 'Consolas', 'Segoe UI', monospace; }
+      .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.4; rx: 8; }
+      .sub { fill: #F8FAFC; stroke: #CBD5E1; stroke-width: 1.1; rx: 6; }
+      .badge-blue { fill: #DBEAFE; stroke: #93C5FD; stroke-width: 1; rx: 4; }
+      .badge-green { fill: #DCFCE7; stroke: #86EFAC; stroke-width: 1; rx: 4; }
+      .badge-amber { fill: #FEF3C7; stroke: #FCD34D; stroke-width: 1; rx: 4; }
+      .badge-slate { fill: #F1F5F9; stroke: #CBD5E1; stroke-width: 1; rx: 4; }
+      .arrow { fill: none; stroke: #334155; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .arrow-blue { fill: none; stroke: #0284C7; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .arrow-dash { fill: none; stroke: #D97706; stroke-width: 1.7; stroke-dasharray: 5,4; stroke-linecap: round; }
+    </style>
+    <marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#334155" />
+    </marker>
+    <marker id="ah-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#0284C7" />
+    </marker>
+    <marker id="ah-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7 Z" fill="#D97706" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="980" height="440" fill="#F8FAFC" rx="10" />
+  <text x="20" y="26" class="ui" font-size="14" font-weight="700" fill="#0F172A">図 1 : ファイル指定付き起動インタフェース全体構成とセッション限定オーバーライド（終了時無効化）</text>
+
+  <!-- ==================== 左列：起動元 ==================== -->
+  <g transform="translate(20, 44)">
+    <rect x="0" y="0" width="240" height="190" class="card" />
+    <rect x="1" y="1" width="238" height="32" rx="7" fill="#EFF6FF" />
+    <text x="120" y="22" class="ui" font-size="12" font-weight="700" fill="#1E3A8A" text-anchor="middle">Excel シート（環境起動ブロック）</text>
+
+    <rect x="14" y="46" width="212" height="40" class="badge-blue" />
+    <text x="120" y="63" class="ui" font-size="11" font-weight="700" fill="#1E40AF" text-anchor="middle">起動ボタン (MonacaBtn_Env_*)</text>
+    <text x="120" y="79" class="mono" font-size="9.5" fill="#1D4ED8" text-anchor="middle">GpibAddIn / TermAddIn / TermEmulator</text>
+
+    <rect x="14" y="96" width="212" height="42" class="sub" />
+    <text x="24" y="113" class="ui" font-size="10.5" font-weight="700" fill="#334155">ロードファイル (+ 連結)</text>
+    <text x="24" y="129" class="mono" font-size="10" fill="#0F172A">general.csv+AG_3458a.csv</text>
+
+    <rect x="14" y="146" width="212" height="32" class="badge-slate" />
+    <text x="120" y="166" class="ui" font-size="10" fill="#475569" text-anchor="middle">相対パスはブック格納フォルダ起点で解決</text>
+  </g>
+
+  <g transform="translate(20, 252)">
+    <rect x="0" y="0" width="240" height="164" class="card" />
+    <rect x="1" y="1" width="238" height="32" rx="7" fill="#F0FDF4" />
+    <text x="120" y="22" class="ui" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">.bat ファイル起動（EXE 系）</text>
+
+    <rect x="14" y="44" width="212" height="32" class="sub" />
+    <text x="22" y="64" class="mono" font-size="9.5" fill="#0F172A">Gpib.exe --file="a.csv+b.csv"</text>
+
+    <rect x="14" y="82" width="212" height="32" class="sub" />
+    <text x="22" y="102" class="mono" font-size="9.5" fill="#0F172A">Term.exe /FILE="c.csv+d.csv" /P1</text>
+
+    <rect x="14" y="120" width="212" height="32" class="sub" />
+    <text x="22" y="140" class="mono" font-size="9.5" fill="#0F172A">TermEmulator.exe --file="x.temu.xml"</text>
+  </g>
+
+  <!-- ==================== 中央列：共通パーサ＆ディスパッチャ ==================== -->
+  <g transform="translate(302, 44)">
+    <rect x="0" y="0" width="268" height="372" class="card" />
+    <rect x="1" y="1" width="266" height="34" rx="7" fill="#F1F5F9" />
+    <text x="134" y="22" class="ui" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">共通基盤（Common.Utils / Excel）</text>
+
+    <!-- パーサ -->
+    <rect x="14" y="48" width="240" height="86" class="sub" />
+    <text x="24" y="67" class="mono" font-size="11" font-weight="700" fill="#0369A1">SessionFileOptionParser</text>
+    <text x="24" y="85" class="ui" font-size="10.5" fill="#334155">1. '+' デリミタ分割・引用符除去</text>
+    <text x="24" y="102" class="ui" font-size="10.5" fill="#334155">2. 環境変数展開・相対パス 3 段階探索</text>
+    <text x="24" y="119" class="ui" font-size="10.5" fill="#334155">3. 重複除去・実在検証（不足時警告）</text>
+
+    <!-- AddIn 連携 -->
+    <rect x="14" y="148" width="240" height="96" class="badge-blue" />
+    <text x="24" y="167" class="mono" font-size="11" font-weight="700" fill="#1E3A8A">EnvironmentLauncher (AddIn)</text>
+    <text x="24" y="185" class="ui" font-size="10.5" fill="#1E40AF">・GpibAddIn: 直接 / COM 連携 API</text>
+    <text x="24" y="202" class="ui" font-size="10.5" fill="#1E40AF">・TermAddIn: タスク P1〜P10 別 API</text>
+    <text x="24" y="219" class="ui" font-size="10.5" fill="#1E40AF">・TermEmulator: EXE 解決＆起動</text>
+    <text x="24" y="235" class="ui" font-size="10" font-weight="700" fill="#1D4ED8">→ 起動済み時は差し替えリロード＆前面化</text>
+
+    <!-- IPC -->
+    <rect x="14" y="258" width="240" height="98" class="badge-green" />
+    <text x="24" y="277" class="mono" font-size="11" font-weight="700" fill="#166534">SingleInstanceOptionBridge</text>
+    <text x="24" y="295" class="ui" font-size="10.5" fill="#14532D">・名前付きパイプ (Local スコープ)</text>
+    <text x="24" y="312" class="ui" font-size="10.5" fill="#14532D">・既起動 EXE へファイル一覧を転送</text>
+    <text x="24" y="329" class="ui" font-size="10.5" fill="#14532D">・受信側 UI スレッドで即差し替え</text>
+    <text x="24" y="346" class="ui" font-size="10" fill="#15803D">（タイムアウト 2000ms / 前面化フォールバック）</text>
+  </g>
+
+  <!-- ==================== 右列：対象5アプリ＆メモリ／永続分離 ==================== -->
+  <g transform="translate(614, 44)">
+    <rect x="0" y="0" width="346" height="220" class="card" />
+    <rect x="1" y="1" width="344" height="34" rx="7" fill="#FFFBEB" />
+    <text x="173" y="22" class="ui" font-size="12" font-weight="700" fill="#92400E" text-anchor="middle">対象アプリ（EXE一時適用 / AddIn再記憶）</text>
+
+    <rect x="14" y="46" width="318" height="44" class="sub" />
+    <text x="24" y="64" class="ui" font-size="11" font-weight="700" fill="#0F172A">Gpib.exe [.bat:一時] / GpibAddIn [Excel:再記憶]</text>
+    <text x="24" y="80" class="ui" font-size="10" fill="#475569">EXE: 非保存終了時無効 / AddIn: 記憶クリア＆新ファイル保存</text>
+
+    <rect x="14" y="98" width="318" height="44" class="sub" />
+    <text x="24" y="116" class="ui" font-size="11" font-weight="700" fill="#0F172A">Term.exe [.bat:一時] / TermAddIn [Excel:再記憶]</text>
+    <text x="24" y="132" class="ui" font-size="10" fill="#475569">EXE: 非保存終了時無効 / AddIn: タスク(P1〜P10)記憶再構築</text>
+
+    <rect x="14" y="150" width="318" height="44" class="sub" />
+    <text x="24" y="168" class="ui" font-size="11" font-weight="700" fill="#0F172A">TermEmulator.exe [.bat / Excel 双方:一時]</text>
+    <text x="24" y="184" class="ui" font-size="10" fill="#475569">.temu.xml 群をメモリ読込・自動採番起動（SaveChannels 抑止）</text>
+
+    <text x="173" y="211" class="ui" font-size="10.5" font-weight="700" fill="#B45309" text-anchor="middle">EXE一時適用時: タイトル／ステータスバーに [一時ファイル適用中]</text>
+  </g>
+
+  <g transform="translate(614, 294)">
+    <rect x="0" y="0" width="346" height="122" class="card" />
+    <rect x="1" y="1" width="344" height="30" rx="7" fill="#F1F5F9" />
+    <text x="173" y="20" class="ui" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">永続設定ストア（Setting.xml / Profiles）</text>
+
+    <text x="20" y="52" class="mono" font-size="10" fill="#0F172A">・EXE (.bat/Emu): 非破壊保護 → 終了時に一時設定を自動無効化</text>
+    <text x="20" y="72" class="mono" font-size="10" fill="#0369A1">・AddIn (GPIB/Term): 既存記憶を全クリア → 新ファイルで再記憶</text>
+
+    <rect x="16" y="84" width="314" height="28" class="badge-amber" />
+    <text x="173" y="102" class="ui" font-size="10" font-weight="700" fill="#92400E" text-anchor="middle">実在ファイル 0 件時は既存記憶をクリアせずエラー中断して保護</text>
+  </g>
+
+  <!-- 矢印接続 -->
+  <path d="M260,138 L300,138" class="arrow-blue" marker-end="url(#ah-blue)" />
+  <path d="M260,334 L300,334" class="arrow" marker-end="url(#ah)" />
+  <path d="M570,154 L612,154" class="arrow-blue" marker-end="url(#ah-blue)" />
+  <path d="M570,304 L592,304 L592,190 L612,190" class="arrow" marker-end="url(#ah)" />
+  <path d="M787,264 L787,292" class="arrow-dash" marker-end="url(#ah-amber)" />
+  <text x="795" y="282" class="ui" font-size="10" font-weight="700" fill="#B45309">終了時クリア（非破壊）</text>
+</svg>

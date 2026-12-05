@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="380" viewBox="0 0 660 380">
+  <defs>
+    <style>
+      .ui { font-family: 'Yu Gothic UI', 'Meiryo UI', 'Segoe UI', sans-serif; }
+      .mono { font-family: 'Consolas', 'Segoe UI', monospace; }
+      .win { fill: #FFFFFF; stroke: #94A3B8; stroke-width: 1.5; rx: 8; }
+      .input { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.2; rx: 4; }
+      .btn { fill: #F8FAFC; stroke: #94A3B8; stroke-width: 1.1; rx: 4; }
+      .btn-pri { fill: #0284C7; stroke: #0369A1; stroke-width: 1.1; rx: 4; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="660" height="380" fill="#F8FAFC" rx="10" />
+  <text x="20" y="26" class="ui" font-size="13.5" font-weight="700" fill="#0F172A">図 3 : 「環境起動ブロック配置設定」ダイアログ UI イメージ（Term制御から起動時）</text>
+
+  <!-- ダイアログ本体 -->
+  <g transform="translate(30, 42)">
+    <rect x="0" y="0" width="600" height="320" class="win" />
+    <!-- タイトルバー -->
+    <rect x="1" y="1" width="598" height="32" fill="#F1F5F9" rx="7" />
+    <text x="16" y="22" class="ui" font-size="12" font-weight="700" fill="#0F172A">環境起動ブロック配置設定（Term制御）</text>
+    <text x="580" y="22" class="ui" font-size="13" fill="#64748B" text-anchor="middle">×</text>
+
+    <!-- 対象アプリ（TermAddIn / TermEmulator 選択） -->
+    <text x="22" y="62" class="ui" font-size="11.5" font-weight="700" fill="#334155">対象アプリ</text>
+    <rect x="130" y="44" width="210" height="28" class="input" />
+    <text x="142" y="62" class="mono" font-size="11" fill="#0F172A">TermAddIn / TermEmulator</text>
+    <text x="326" y="62" class="ui" font-size="10" fill="#64748B">▼</text>
+
+    <!-- オプション（タスク番号） -->
+    <text x="364" y="62" class="ui" font-size="11.5" font-weight="700" fill="#334155">オプション</text>
+    <rect x="440" y="44" width="136" height="28" class="input" />
+    <text x="452" y="62" class="mono" font-size="10.5" fill="#0F172A">P1</text>
+    <text x="560" y="62" class="ui" font-size="10" fill="#64748B">▼</text>
+
+    <!-- ロードファイル一覧 -->
+    <text x="22" y="100" class="ui" font-size="11.5" font-weight="700" fill="#334155">ロードファイル</text>
+    <rect x="130" y="84" width="356" height="108" class="input" />
+    <rect x="132" y="86" width="352" height="24" fill="#EFF6FF" />
+    <text x="142" y="102" class="mono" font-size="10.5" fill="#0F172A">Comm.csv</text>
+    <text x="142" y="126" class="mono" font-size="10.5" fill="#0F172A">Custom_Init.csv</text>
+
+    <!-- 追加・削除・相対パス化ボタン -->
+    <rect x="498" y="84" width="78" height="28" class="btn" />
+    <text x="537" y="102" class="ui" font-size="11" fill="#1E293B" text-anchor="middle">追加...</text>
+    <rect x="498" y="120" width="78" height="28" class="btn" />
+    <text x="537" y="138" class="ui" font-size="11" fill="#1E293B" text-anchor="middle">削除</text>
+    <rect x="498" y="156" width="78" height="28" class="btn" />
+    <text x="537" y="174" class="ui" font-size="10.5" fill="#1E293B" text-anchor="middle">↑ / ↓ 順序</text>
+
+    <!-- 相対パスチェック -->
+    <rect x="130" y="202" width="14" height="14" fill="#0284C7" rx="2" />
+    <polyline points="133,209 136,213 142,205" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
+    <text x="152" y="213" class="ui" font-size="10.5" fill="#334155">ブック格納フォルダからの相対パスで記録する（推奨）</text>
+
+    <!-- 連結文字列プレビュー -->
+    <text x="22" y="246" class="ui" font-size="11" font-weight="700" fill="#334155">連結プレビュー</text>
+    <rect x="130" y="228" width="446" height="28" fill="#F1F5F9" stroke="#CBD5E1" rx="4" />
+    <text x="142" y="246" class="mono" font-size="10.5" fill="#0369A1">Comm.csv+Custom_Init.csv</text>
+
+    <!-- 下部ボタン -->
+    <line x1="16" y1="270" x2="584" y2="270" stroke="#E2E8F0" stroke-width="1" />
+    <rect x="404" y="280" width="82" height="28" class="btn-pri" />
+    <text x="445" y="298" class="ui" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">配置 (OK)</text>
+    <rect x="494" y="280" width="82" height="28" class="btn" />
+    <text x="535" y="298" class="ui" font-size="11" fill="#334155" text-anchor="middle">キャンセル</text>
+  </g>
+</svg>
