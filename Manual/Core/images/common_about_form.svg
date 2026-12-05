@@ -1,19 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 240" font-family="Yu Gothic UI, Meiryo, sans-serif">
-  <rect x="8" y="8" width="524" height="224" rx="8" fill="#F3F5F8" stroke="#64748B" stroke-width="1.5"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="540" height="340" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 340" font-family="Yu Gothic UI, Meiryo, sans-serif">
+  <rect x="8" y="8" width="524" height="324" rx="8" fill="#F3F5F8" stroke="#64748B" stroke-width="1.5"/>
   <rect x="8" y="8" width="524" height="32" rx="8" fill="#1E293B"/>
   <rect x="8" y="28" width="524" height="12" fill="#1E293B"/>
-  <text x="22" y="29" fill="#FFFFFF" font-size="13" font-weight="bold">バージョン情報 (CommonAboutForm)</text>
+  <text x="22" y="29" fill="#FFFFFF" font-size="13" font-weight="bold">バージョン情報 (CommonAboutForm — シリーズ共通標準)</text>
   <text x="514" y="29" fill="#CBD5E1" font-size="13" text-anchor="end">×</text>
 
-  <rect x="24" y="54" width="492" height="118" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
-  <rect x="42" y="72" width="64" height="64" rx="10" fill="#1E40AF"/>
-  <text x="74" y="112" fill="#FFFFFF" font-size="22" font-weight="bold" text-anchor="middle">M</text>
+  <rect x="24" y="52" width="492" height="114" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="40" y="68" width="56" height="56" rx="10" fill="#1E40AF"/>
+  <text x="68" y="104" fill="#FFFFFF" font-size="22" font-weight="bold" text-anchor="middle">M</text>
 
-  <text x="124" y="84" fill="#0F172A" font-size="15" font-weight="bold">Monaca アプリ工房 製品スイート</text>
-  <text x="124" y="106" fill="#334155" font-size="12">バージョン: 2.0.0.0 (.NET Framework 4.8 / Windows)</text>
-  <text x="124" y="128" fill="#475569" font-size="11.5">Copyright (C) Monaca App Store 2026 All rights reserved.</text>
-  <text x="124" y="150" fill="#64748B" font-size="10.5">共通基盤モジュール・導入済み拡張 DLL バージョン一覧を表示</text>
+  <text x="114" y="80" fill="#0F172A" font-size="15" font-weight="bold">Monaca アプリ工房 製品スイート</text>
+  <text x="114" y="102" fill="#2563EB" font-size="12.5" font-weight="bold">バージョン 1.0.0.0</text>
+  <text x="114" y="124" fill="#475569" font-size="11">Copyright (C) Monaca App Store 2026 All rights reserved.</text>
+  <text x="114" y="144" fill="#64748B" font-size="10.5">.NET Framework 4.8 / Microsoft Windows NT 10.0</text>
 
-  <rect x="426" y="186" width="90" height="30" rx="4" fill="#2563EB"/>
-  <text x="471" y="206" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">OK</text>
+  <!-- Installed Extensions Version List -->
+  <text x="26" y="186" fill="#1E293B" font-size="11.5" font-weight="bold">インストール済みエクステンション (SetExtensionVersions):</text>
+  <rect x="24" y="194" width="492" height="84" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="36" y="214" fill="#334155" font-size="11" font-family="Consolas, Meiryo, monospace">DbAnalysis.PostgreSQL     v1.0.0.0</text>
+  <text x="36" y="232" fill="#334155" font-size="11" font-family="Consolas, Meiryo, monospace">DbAnalysis.SQLite         v1.0.0.0</text>
+  <text x="36" y="250" fill="#334155" font-size="11" font-family="Consolas, Meiryo, monospace">DbAnalysis.SqlServer      v1.0.0.0</text>
+  <text x="36" y="268" fill="#64748B" font-size="10.5" font-family="Consolas, Meiryo, monospace">... (CommonExtensionLocator.CollectExtensionVersions で自動収集)</text>
+
+  <rect x="426" y="290" width="90" height="30" rx="4" fill="#2563EB"/>
+  <text x="471" y="310" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">OK</text>
 </svg>
