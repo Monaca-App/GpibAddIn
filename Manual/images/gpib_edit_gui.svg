@@ -150,7 +150,7 @@
   <rect x="598" y="28" width="320" height="452" class="callout-box" />
   <text x="614" y="54" class="callout-title">① 上部ツールバー（全6ボタン）</text>
   <text x="614" y="74" class="callout-txt">・終了（扉）：編集値を保持して画面を非表示化</text>
-  <text x="614" y="92" class="callout-txt">・新規／追加：編集パラメータの新規保存・末尾追記</text>
+  <text x="614" y="92" class="callout-txt">・新規／追加：結果／編集テキスト欄の内容を新規保存・末尾追記</text>
   <text x="614" y="110" class="callout-txt">・実行▶：選択中コマンドを単発送信テスト実行</text>
   <text x="614" y="128" class="callout-txt">・停止■：待機・ウェイト処理の強制停止</text>
   <text x="614" y="146" class="callout-txt">・鍵アイコン：Hide（非公開）コマンドの表示切替</text>

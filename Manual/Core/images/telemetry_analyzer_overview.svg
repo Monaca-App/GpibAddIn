@@ -210,11 +210,12 @@
   <line x1="21" y1="576" x2="939" y2="576" stroke="#CBD5E1" />
   <text x="34" y="593" class="ui" font-size="10.5" fill="#475569">読込完了 (09:05:30) — Traces: 128 / Logs: 322 / Metrics: 14  [C:\Users\user\Desktop\Monaca\telemetry]</text>
 
-  <!-- コールアウト番号バッジ ①〜⑥ -->
+  <!-- コールアウト番号バッジ ①〜⑦ -->
   <g transform="translate(556, 52)"><circle r="11" class="badge-circle" /><text class="badge-num">1</text></g>
   <g transform="translate(382, 88)"><circle r="11" class="badge-circle" /><text class="badge-num">2</text></g>
   <g transform="translate(476, 128)"><circle r="11" class="badge-circle" /><text class="badge-num">3</text></g>
   <g transform="translate(170, 200)"><circle r="11" class="badge-circle" /><text class="badge-num">4</text></g>
   <g transform="translate(918, 240)"><circle r="11" class="badge-circle" /><text class="badge-num">5</text></g>
   <g transform="translate(918, 396)"><circle r="11" class="badge-circle" /><text class="badge-num">6</text></g>
+  <g transform="translate(918, 588)"><circle r="11" class="badge-circle" /><text class="badge-num">7</text></g>
 </svg>

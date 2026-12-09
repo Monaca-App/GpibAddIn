@@ -19,49 +19,51 @@
 
   <rect width="740" height="310" rx="8" fill="#f1f5f9"/>
 
-  <!-- Top Menu Bar Mock -->
+  <!-- Top Menu Bar Mock (6 items) -->
   <rect x="16" y="16" width="708" height="34" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="32" y="37" class="f menu" style="fill:#64748b;">ファイル(F)</text>
-  <text x="114" y="37" class="f menu" style="fill:#64748b;">時刻表示(T)</text>
+  <text x="24" y="37" class="f menu" style="fill:#64748b;font-size:11.5px;">ファイル(F)</text>
+  <text x="90" y="37" class="f menu" style="fill:#64748b;font-size:11.5px;">通信ポート(C)</text>
+  <text x="176" y="37" class="f menu" style="fill:#64748b;font-size:11.5px;">フォント(F)</text>
   <!-- Active Menu Tab -->
-  <rect x="196" y="20" width="186" height="26" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
-  <text x="208" y="37" class="f hdr" style="fill:#0369a1;">環境設定... / Settings...</text>
-  <text x="398" y="37" class="f menu" style="fill:#64748b;">ヘルプ(H)</text>
+  <rect x="240" y="20" width="84" height="26" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>
+  <text x="249" y="37" class="f hdr" style="fill:#0369a1;font-size:11.5px;">環境設定...</text>
+  <text x="334" y="37" class="f menu" style="fill:#64748b;font-size:11.5px;">時刻表示</text>
+  <text x="394" y="37" class="f menu" style="fill:#64748b;font-size:11.5px;">ヘルプ(H)</text>
 
   <!-- Dropdown Menu Panel -->
-  <rect x="196" y="48" width="236" height="242" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" filter="url(#sh)"/>
+  <rect x="240" y="48" width="192" height="242" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" filter="url(#sh)"/>
   <!-- Left Icon Gutter -->
-  <path d="M202,49 H232 V289 H202 A5,5 0 0 1 197,284 V54 A5,5 0 0 1 202,49 Z" fill="#f8fafc"/>
-  <line x1="232" y1="49" x2="232" y2="289" stroke="#e2e8f0"/>
+  <path d="M246,49 H276 V289 H246 A5,5 0 0 1 241,284 V54 A5,5 0 0 1 246,49 Z" fill="#f8fafc"/>
+  <line x1="276" y1="49" x2="276" y2="289" stroke="#e2e8f0"/>
 
   <!-- Item 1: 環境設定 -->
-  <rect x="200" y="56" width="228" height="34" rx="4" fill="#f0f9ff"/>
-  <circle cx="215" cy="73" r="7" fill="#0284c7"/>
-  <text x="215" y="77" text-anchor="middle" class="f" style="font-size:9px;fill:#ffffff;">⚙</text>
-  <text x="242" y="77" class="f item-b">環境設定...</text>
+  <rect x="244" y="56" width="184" height="34" rx="4" fill="#f0f9ff"/>
+  <circle cx="259" cy="73" r="7" fill="#0284c7"/>
+  <text x="259" y="77" text-anchor="middle" class="f" style="font-size:9px;fill:#ffffff;">⚙</text>
+  <text x="286" y="77" class="f item-b">環境設定</text>
 
   <!-- Item 2: エラー履歴 -->
-  <circle cx="215" cy="111" r="7" fill="#f59e0b"/>
-  <text x="215" y="115" text-anchor="middle" class="f" style="font-size:9px;font-weight:700;fill:#ffffff;">!</text>
-  <text x="242" y="115" class="f item">エラー履歴...</text>
+  <circle cx="259" cy="111" r="7" fill="#f59e0b"/>
+  <text x="259" y="115" text-anchor="middle" class="f" style="font-size:9px;font-weight:700;fill:#ffffff;">!</text>
+  <text x="286" y="115" class="f item">エラー履歴</text>
 
   <!-- Separator -->
-  <line x1="204" y1="138" x2="424" y2="138" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+  <line x1="248" y1="138" x2="424" y2="138" stroke="#cbd5e1" stroke-dasharray="4 3"/>
 
   <!-- Item 3: [✔] CONTEC -->
-  <rect x="207" y="152" width="16" height="16" rx="3" fill="#0d9488"/>
-  <text x="215" y="164" text-anchor="middle" class="f chk">✓</text>
-  <text x="242" y="165" class="f item-b">CONTEC</text>
+  <rect x="251" y="152" width="16" height="16" rx="3" fill="#0d9488"/>
+  <text x="259" y="164" text-anchor="middle" class="f chk">✓</text>
+  <text x="286" y="165" class="f item-b">CONTEC</text>
 
   <!-- Item 4: [ ] Interface -->
-  <rect x="207" y="192" width="16" height="16" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="242" y="205" class="f item">Interface</text>
+  <rect x="251" y="192" width="16" height="16" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="286" y="205" class="f item">Interface</text>
 
   <!-- Item 5: [✔] デバッグ -->
-  <rect x="200" y="228" width="228" height="36" rx="4" fill="#ecfdf5"/>
-  <rect x="207" y="238" width="16" height="16" rx="3" fill="#059669"/>
-  <text x="215" y="250" text-anchor="middle" class="f chk">✓</text>
-  <text x="242" y="251" class="f item-b" style="fill:#047857;">デバッグ</text>
+  <rect x="244" y="228" width="184" height="36" rx="4" fill="#ecfdf5"/>
+  <rect x="251" y="238" width="16" height="16" rx="3" fill="#059669"/>
+  <text x="259" y="250" text-anchor="middle" class="f chk">✓</text>
+  <text x="286" y="251" class="f item-b" style="fill:#047857;">デバッグ</text>
 
   <!-- Callout Lines & Descriptions (Right Side) -->
   <line x1="436" y1="73" x2="462" y2="73" stroke="#0284c7" stroke-width="1.2"/>
