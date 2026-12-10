@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; Common.Core.Commands Sample: Excel ドメイン (全9コマンド網羅)
-; 生成AI: Antigravity (Gemini 3.1 Pro)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象: Excel_Loop / Excel_Next / Excel_Wait / Excel_Judge / Excel_Jump
 ;       Excel_Select / Excel_Break / Excel_Msg_Box / Excel_Exit
 ; ==============================================================================
@@ -9,11 +9,13 @@ TITLE, "Core Excel シート順序制御サンプル"
 COMMAND, "EX_LOOP_START"
 ,PARAM, LOOP_CNT, Text, "反復回数", "3"
 ,PARAM, EXIT_TARGET, Text, "脱出先セル", ""
+
 ,SEQUENCE, 10, Excel_Loop, "$LOOP_CNT$", "EXIT_TARGET"
 ,SEQUENCE, 20, Exit
 
 COMMAND, "EX_WAIT"
 ,PARAM, WAIT_MS, Text, "待機時間(ms)", "300"
+
 ,SEQUENCE, 10, Excel_Wait, "$WAIT_MS$"
 ,SEQUENCE, 20, Exit
 
@@ -22,6 +24,7 @@ COMMAND, "EX_JUDGE"
 ,PARAM, VAL1, Text, "比較値1", "10"
 ,PARAM, VAL2, Text, "比較値2", "5"
 ,PARAM, FALSE_TARGET, Text, "不成立時ジャンプ先", ""
+
 ,SEQUENCE, 10, Excel_Judge, "$COND$", "$VAL1$", "$VAL2$", "FALSE_TARGET"
 ,SEQUENCE, 20, Exit
 
@@ -35,11 +38,13 @@ COMMAND, "EX_MSGBOX", "RESULT_DATA"
 ,PARAM, BTN_TYPE, List, "ボタン種別", "OKCancel", "YesNo", "OK"
 ,PARAM, CANCEL_TARGET, Text, "キャンセル時ジャンプ先", ""
 ,PARAM, RESULT_DATA, Text, "選択結果", ""
+
 ,SEQUENCE, 10, Excel_Msg_Box, "$MSG_TEXT$", "$TITLE_TEXT$", "$BTN_TYPE$", "RESULT_DATA", "CANCEL_TARGET"
 ,SEQUENCE, 20, Exit
 
 COMMAND, "EX_JUMP"
 ,PARAM, JUMP_TARGET, Text, "ジャンプ先セル", ""
+
 ,SEQUENCE, 10, Excel_Jump, "JUMP_TARGET"
 ,SEQUENCE, 20, Exit
 
@@ -48,16 +53,19 @@ COMMAND, "EX_SELECT"
 ,PARAM, DEST_1, Text, "ジャンプ先1", ""
 ,PARAM, DEST_2, Text, "ジャンプ先2", ""
 ,PARAM, DEST_3, Text, "ジャンプ先3", ""
+
 ,SEQUENCE, 10, Excel_Select, "$SELECT_NO$", "DEST_1", "DEST_2", "DEST_3"
 ,SEQUENCE, 20, Exit
 
 COMMAND, "EX_BREAK"
 ,PARAM, BREAK_TARGET, Text, "脱出先セル", ""
+
 ,SEQUENCE, 10, Excel_Break, "BREAK_TARGET"
 ,SEQUENCE, 20, Exit
 
 COMMAND, "EX_EXIT"
 ,PARAM, END_MSG, Text, "終了メッセージ", "完了"
 ,PARAM, ERR_CODE, Text, "終了コード", "0"
+
 ,SEQUENCE, 10, Excel_Exit, "$END_MSG$", "$ERR_CODE$"
 ,SEQUENCE, 20, Exit

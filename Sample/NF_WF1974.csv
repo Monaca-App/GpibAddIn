@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; GPIB Macro Script
-; 生成AI: Antigravity (Gemini 3.1 Pro)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象機器: 株式会社エヌエフ回路設計ブロック (NF Corporation) WF1973 / WF1974 マルチファンクションジェネレータ (ファンクションジェネレータ (信号発生器))
 ; 機器名称: NF_WF1974
 ; 準拠マニュアル: WF1973 / WF1974 取扱説明書 外部制御 (SCPI-1999) (https://www.nfcorp.co.jp/)
@@ -28,6 +28,7 @@ TITLE, "NF_WF1974"
 COMMAND, "INIT"
 ,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;:OUTPut1:STATe OFF;:OUTPut2:STATe OFF", "*RST;*CLS;:OUTPut1:STATe OFF;:OUTPut2:STATe OFF"
 ,PARAM, "SEND_INIT", List, "初期化コマンド送信", "ON", "OFF"
+
 ,SEQUENCE, 10, Gpib_Open
 ,SEQUENCE, 20, Gpib_Init
 ,SEQUENCE, 25, Judge, EQU, "$SEND_INIT$", "ON", #SKIP_INIT#
@@ -47,6 +48,7 @@ COMMAND, "READ_FREQ", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+1.000000E+03"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 30, Param_Set, "READ_FREQ", "0", "LOOP_CNT"
 ; --- 測定ループ開始 ---
@@ -77,6 +79,7 @@ COMMAND, "SET_WAVE"
 ,PARAM, "FREQ", Text, "周波数(Hz)", "1000"
 ,PARAM, "AMPL", Text, "振幅(Vpp)", "1.00"
 ,PARAM, "OFFSET", Text, "DCオフセット(V)", "0.00"
+
 ,SEQUENCE, 10, Gpib_Send, ":SOURce$CH$:FUNCtion:SHAPe $SHAPE$;:SOURce$CH$:FREQuency:CW $FREQ$;:SOURce$CH$:VOLTage:LEVel:IMMediate:AMPLitude $AMPL$VPP;:SOURce$CH$:VOLTage:LEVel:IMMediate:OFFSet $OFFSET$"
 ,SEQUENCE, 20, Exit
 
@@ -86,6 +89,7 @@ COMMAND, "SET_WAVE"
 COMMAND, "SET_PHASE"
 ,PARAM, "CH", List, "チャネル番号", "1", "2"
 ,PARAM, "PHASE", Text, "位相角(deg)", "0.0"
+
 ,SEQUENCE, 10, Gpib_Send, ":SOURce$CH$:PHASe:ADJust $PHASE$DEG"
 ,SEQUENCE, 20, Exit
 
@@ -95,6 +99,7 @@ COMMAND, "SET_PHASE"
 COMMAND, "OUTP_SET"
 ,PARAM, "CH", List, "チャネル番号", "1", "2"
 ,PARAM, "OUTP_STATE", List, "出力状態", "OFF", "ON"
+
 ,SEQUENCE, 10, Gpib_Send, ":OUTPut$CH$:STATe $OUTP_STATE$"
 ,SEQUENCE, 20, Exit
 

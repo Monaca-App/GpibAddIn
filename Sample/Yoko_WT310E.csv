@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; GPIB Macro Script
-; 生成AI: Antigravity (Gemini 3.1 Pro)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象機器: 横河計測株式会社 (YOKOGAWA) WT310E / WT330E デジタルパワーメータ (デジタルパワーメータ (電力計))
 ; 機器名称: YOKO_WT310E
 ; 準拠マニュアル: WT310E / WT310EH / WT332E / WT333E 通信インタフェース ユーザーズマニュアル (IM WT310E-17JA) (https://tmi.yokogawa.com/)
@@ -28,6 +28,7 @@ TITLE, "YOKO_WT310E"
 COMMAND, "INIT"
 ,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;:COMMunicate:HEADer OFF;:NUMeric:FORMat ASCii", "*RST;*CLS;:COMMunicate:HEADer OFF;:NUMeric:FORMat ASCii"
 ,PARAM, "SEND_INIT", List, "初期化コマンド送信", "ON", "OFF"
+
 ,SEQUENCE, 10, Gpib_Open
 ,SEQUENCE, 20, Gpib_Init
 ,SEQUENCE, 25, Judge, EQU, "$SEND_INIT$", "ON", #SKIP_INIT#
@@ -47,6 +48,7 @@ COMMAND, "MEAS_POWER", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+125.430000E+00"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":NUMeric:NORMal:NUMber 1;:NUMeric:NORMal:ITEM1 P,$ELEM$"
 ,SEQUENCE, 30, Param_Set, "MEAS_POWER", "0", "LOOP_CNT"
@@ -82,6 +84,7 @@ COMMAND, "MEAS_VRMS", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+100.120000E+00"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":NUMeric:NORMal:NUMber 1;:NUMeric:NORMal:ITEM1 U,$ELEM$"
 ,SEQUENCE, 30, Param_Set, "MEAS_VRMS", "0", "LOOP_CNT"
@@ -117,6 +120,7 @@ COMMAND, "MEAS_IRMS", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+1.253000E+00"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":NUMeric:NORMal:NUMber 1;:NUMeric:NORMal:ITEM1 I,$ELEM$"
 ,SEQUENCE, 30, Param_Set, "MEAS_IRMS", "0", "LOOP_CNT"
@@ -145,6 +149,7 @@ COMMAND, "MEAS_IRMS", "RESULT_DATA"
 COMMAND, "SET_RANGE"
 ,PARAM, "VOLT_RANGE", List, "電圧レンジ(V)", "150", "15", "30", "60", "300", "600"
 ,PARAM, "CURR_RANGE", List, "電流レンジ(A)", "5", "0.5", "1", "2", "10", "20"
+
 ,SEQUENCE, 10, Gpib_Send, ":INPut:VOLTage:RANGe $VOLT_RANGE$;:INPut:CURRent:RANGe $CURR_RANGE$"
 ,SEQUENCE, 20, Exit
 

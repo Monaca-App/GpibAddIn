@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; GPIB Macro Script
-; 生成AI: Antigravity (Gemini 3.1 Pro)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象機器: Tektronix TDS2000B / TDS2000C Series Digital Storage Oscilloscope (デジタルオシロスコープ)
 ; 機器名称: TEK_TDS2000
 ; 準拠マニュアル: TDS200, TDS1000/TDS2000, TDS1000B/TDS2000B, TPS2000 Programmer Manual (https://www.tek.com/-/manual/tq0084-primer-programmer-manual)
@@ -28,6 +28,7 @@ TITLE, "TEK_TDS2000"
 COMMAND, "INIT"
 ,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;HEADer OFF", "*RST;*CLS;HEADer OFF"
 ,PARAM, "SEND_INIT", List, "初期化コマンド送信", "ON", "OFF"
+
 ,SEQUENCE, 10, Gpib_Open
 ,SEQUENCE, 20, Gpib_Init
 ,SEQUENCE, 25, Judge, EQU, "$SEND_INIT$", "ON", #SKIP_INIT#
@@ -48,6 +49,7 @@ COMMAND, "MEAS_PARAM", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+3.301200E+00"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, "MEASUrement:IMMed:SOUrce1 $SOURCE$;:MEASUrement:IMMed:TYPe $MEAS_TYPE$"
 ,SEQUENCE, 30, Param_Set, "MEAS_PARAM", "0", "LOOP_CNT"
@@ -77,6 +79,7 @@ COMMAND, "SET_CH_SCALE"
 ,PARAM, "CHANNEL", List, "チャネル", "CH1", "CH2", "CH3", "CH4"
 ,PARAM, "V_SCALE", Text, "垂直スケール(V/div)", "1.0"
 ,PARAM, "H_SCALE", Text, "水平スケール(s/div)", "1.0E-3"
+
 ,SEQUENCE, 10, Gpib_Send, "$CHANNEL$:SCAle $V_SCALE$;:HORizontal:MAIn:SCAle $H_SCALE$"
 ,SEQUENCE, 20, Exit
 
@@ -87,6 +90,7 @@ COMMAND, "SET_TRIG"
 ,PARAM, "TRIG_SRC", List, "トリガソース", "CH1", "CH2", "EXT"
 ,PARAM, "TRIG_SLOPE", List, "スロープ", "RISE", "FALL"
 ,PARAM, "TRIG_LEVEL", Text, "トリガレベル(V)", "1.0"
+
 ,SEQUENCE, 10, Gpib_Send, "TRIGger:MAIn:TYPe EDGE;:TRIGger:MAIn:EDGE:SOUrce $TRIG_SRC$;:TRIGger:MAIn:EDGE:SLOpe $TRIG_SLOPE$;:TRIGger:MAIn:LEVel $TRIG_LEVEL$"
 ,SEQUENCE, 20, Exit
 
@@ -95,6 +99,7 @@ COMMAND, "SET_TRIG"
 ; ==============================================================================
 COMMAND, "ACQ_CTRL"
 ,PARAM, "ACQ_STATE", List, "取り込み状態", "RUN", "STOP"
+
 ,SEQUENCE, 10, Gpib_Send, "ACQuire:STATE $ACQ_STATE$"
 ,SEQUENCE, 20, Exit
 

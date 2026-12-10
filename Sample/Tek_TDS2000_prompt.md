@@ -112,3 +112,9 @@
 - [ ] `COMMAND` ブロック配下に行末コメント（`;`）が含まれていないか
 - [ ] すべての測定コマンドで `COUNT` / `INTERVAL` / `TIMESTAMP_EN` / `DEBUG_VAL`（`Text`型）および `Time_Stamp, false` 復帰が実装されているか
 - [ ] `Tek_TDS2000.csv` が **Shift-JIS (CP932) / CRLF** で保存されているか
+
+## 第5節：実機レス実行・再現手順（模擬モード連携）
+
+1. GPIB.exe のメニュー **「環境設定...」→「デバッグ」** を有効化（または Gpib_DebugData 模擬モードを使用）します。
+2. Excel で Tek_TDS2000.xlsx を開き、使い方 シートの案内および [GPIB 起動] ボタンで General.csv+Tek_TDS2000.csv を読み込みます。
+3. Sheet1 の [START]（C2:C3）または各ステップの [実行]（C 列）をクリックし、実機計測器なしで模擬測定値が結果セルへ出力されることを確認します。

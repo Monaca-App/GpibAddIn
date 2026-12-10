@@ -29,6 +29,7 @@ TITLE, "HP_34401A"
 COMMAND, "INIT"
 ,PARAM, "INIT_CMD", List, "初期化コマンド", "*RST;*CLS", "*CLS"
 ,PARAM, "SEND_INIT", List, "初期化コマンド送信", "ON", "OFF"
+
 ,SEQUENCE, 10, Gpib_Open
 ,SEQUENCE, 20, Gpib_Init
 ,SEQUENCE, 25, Judge, EQU, "$SEND_INIT$", "ON", #SKIP_INIT#
@@ -49,6 +50,7 @@ COMMAND, "DCV", "RESULT_DATA"
 ,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":CONFigure:VOLTage:DC $RANGE$;:SENSe:VOLTage:DC:NPLC $NPLC$;:TRIGger:SOURce IMMediate"
 ,SEQUENCE, 30, Param_Set, "DCV", "0", "LOOP_CNT"
@@ -84,6 +86,7 @@ COMMAND, "ACV", "RESULT_DATA"
 ,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":CONFigure:VOLTage:AC $RANGE$;:SENSe:VOLTage:AC:BANDwidth $BANDWIDTH$;:TRIGger:SOURce IMMediate"
 ,SEQUENCE, 30, Param_Set, "ACV", "0", "LOOP_CNT"
@@ -119,6 +122,7 @@ COMMAND, "OHM", "RESULT_DATA"
 ,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":CONFigure:RESistance $RANGE$;:SENSe:RESistance:NPLC $NPLC$;:TRIGger:SOURce IMMediate"
 ,SEQUENCE, 30, Param_Set, "OHM", "0", "LOOP_CNT"
@@ -154,6 +158,7 @@ COMMAND, "OHMF", "RESULT_DATA"
 ,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":CONFigure:FRESistance $RANGE$;:SENSe:FRESistance:NPLC $NPLC$;:TRIGger:SOURce IMMediate"
 ,SEQUENCE, 30, Param_Set, "OHMF", "0", "LOOP_CNT"
@@ -189,6 +194,7 @@ COMMAND, "DCI", "RESULT_DATA"
 ,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":CONFigure:CURRent:DC $RANGE$;:SENSe:CURRent:DC:NPLC $NPLC$;:TRIGger:SOURce IMMediate"
 ,SEQUENCE, 30, Param_Set, "DCI", "0", "LOOP_CNT"
@@ -224,6 +230,7 @@ COMMAND, "ACI", "RESULT_DATA"
 ,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":CONFigure:CURRent:AC $RANGE$;:SENSe:CURRent:AC:BANDwidth $BANDWIDTH$;:TRIGger:SOURce IMMediate"
 ,SEQUENCE, 30, Param_Set, "ACI", "0", "LOOP_CNT"
@@ -259,6 +266,7 @@ COMMAND, "FREQ", "RESULT_DATA"
 ,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":CONFigure:FREQuency;:SENSe:FREQuency:VOLTage:RANGe $RANGE$;:SENSe:FREQuency:APERture $APERTURE$;:TRIGger:SOURce IMMediate"
 ,SEQUENCE, 30, Param_Set, "FREQ", "0", "LOOP_CNT"

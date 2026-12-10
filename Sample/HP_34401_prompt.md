@@ -158,3 +158,9 @@
 - [ ] 使用しているすべてのマクロコマンド名が、取扱説明書5章の正式名称（`Gpib_Open`, `Gpib_Init`, `Gpib_Send`, `Gpib_Receive`, `Gpib_Wait`, `Gpib_Close`, `Gpib_DebugData`, `Time_Stamp`, `Set_Data`, `Param_Set`, `Param_Add`, `Judge`, `Jump`, `Wait`, `Exit`）と完全一致しているか？
 - [ ] すべての測定コマンドで、取得回数（`COUNT`）、サンプリング周期（`INTERVAL`）、タイムスタンプ付加（`TIMESTAMP_EN`）、デバッグ疑似データ（`DEBUG_VAL`）がパラメータで指定可能になっているか？
 - [ ] `Time_Stamp, $TIMESTAMP_EN$` がすべての送受信コマンドより前（ステップ10）に配置され、終了時（`#FINISH#`）に `Time_Stamp, false` で復帰されているか？
+
+## 第5節：実機レス実行・再現手順（模擬モード連携）
+
+1. GPIB.exe のメニュー **「環境設定...」→「デバッグ」** を有効化（または Gpib_DebugData 模擬モードを使用）します。
+2. Excel で HP_34401.xlsx を開き、使い方 シートの案内および [GPIB 起動] ボタンで General.csv+HP_34401.csv を読み込みます。
+3. Sheet1 の [START]（C2:C3）または各ステップの [実行]（C 列）をクリックし、実機計測器なしで模擬測定値が結果セルへ出力されることを確認します。

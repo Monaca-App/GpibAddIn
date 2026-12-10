@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; Common.Core.Commands Sample: Array ドメイン (全7コマンド網羅)
-; 生成AI: Antigravity (Gemini 3.1 Pro)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象: Array_Init / Array_Set / Array_Get / Array_Split / Array_Join
 ;       Array_Replace / Array_Transpose
 ; ==============================================================================
@@ -10,6 +10,7 @@ COMMAND, "TABLE_BUILD", "RESULT_DATA"
 ,PARAM, DELIM, List, "区切り文字", "COMMA", "TAB"
 ,PARAM, DELIM_CHAR, Work, "実区切り文字", ","
 ,PARAM, RESULT_DATA, Range, "構築テーブル結果", ""
+
 ,SEQUENCE, 10, Equal, "$DELIM$", "TAB", #USE_TAB#
 ,SEQUENCE, 20, Set_Data, "DELIM_CHAR", ","
 ,SEQUENCE, 30, Jump, #BUILD_START#
@@ -30,6 +31,7 @@ COMMAND, "TABLE_JOIN_REPLACE", "RESULT_DATA"
 ,PARAM, OLD_STR, Text, "置換前文字列", "NG"
 ,PARAM, NEW_STR, Text, "置換後文字列", "PASS"
 ,PARAM, RESULT_DATA, Range, "結合・置換結果", ""
+
 ,SEQUENCE, 10, Array_Init, "RESULT_DATA", "2", "2", ","
 ,SEQUENCE, 20, Array_Set, "RESULT_DATA", "0", "0", ",", "ITEM1"
 ,SEQUENCE, 30, Array_Set, "RESULT_DATA", "1", "0", ",", "NG"
@@ -45,6 +47,7 @@ COMMAND, "TABLE_SLICE_GET", "RESULT_DATA"
 ,PARAM, TARGET_X, Text, "取得列X", "0"
 ,PARAM, TARGET_Y, Text, "取得行Y", "0"
 ,PARAM, RESULT_DATA, Text, "抽出セル値", ""
+
 ,SEQUENCE, 10, Array_Init, "SRC_TBL", "3", "2", ","
 ,SEQUENCE, 20, Array_Set, "SRC_TBL", "0", "0", ",", "A1"
 ,SEQUENCE, 30, Array_Set, "SRC_TBL", "1", "0", ",", "B1"
@@ -59,6 +62,7 @@ COMMAND, "TABLE_SLICE_GET", "RESULT_DATA"
 COMMAND, "TABLE_TRANSPOSE", "RESULT_DATA"
 ,PARAM, SRC_TBL, Work, "元テーブル", ""
 ,PARAM, RESULT_DATA, Range, "転置結果テーブル", ""
+
 ,SEQUENCE, 10, Array_Init, "SRC_TBL", "3", "2", ","
 ,SEQUENCE, 20, Array_Set, "SRC_TBL", "0", "0", ",", "R1C1"
 ,SEQUENCE, 30, Array_Set, "SRC_TBL", "1", "0", ",", "R1C2"

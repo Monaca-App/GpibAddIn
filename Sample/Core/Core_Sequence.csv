@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; Common.Core.Commands Sample: Sequence ドメイン (主要フロー制御コマンド網羅)
-; 生成AI: Antigravity (Gemini 3.1 Pro)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象: Version / Loop / Next / Break / Judge / Jump / Equal
 ;       OnError / SetError / ClearError / Wait / WaitMs / WaitSec / Msg_Box / Exit
 ; ==============================================================================
@@ -9,6 +9,7 @@ TITLE, "Core Sequence フロー制御サンプル"
 COMMAND, "VER_CHECK", "RESULT_DATA"
 ,PARAM, MIN_VER, Text, "最小要求バージョン", "1.0.0"
 ,PARAM, RESULT_DATA, Text, "バージョン検査結果", ""
+
 ,SEQUENCE, 10, Version, "$MIN_VER$", #VER_NG#
 ,SEQUENCE, 20, CalcExpression, "RESULT_DATA", "1"
 ,SEQUENCE, 30, Exit
@@ -21,6 +22,7 @@ COMMAND, "LOOP_SUM", "RESULT_DATA"
 ,PARAM, ACC_VAL, Work, "累積値", "0"
 ,PARAM, IDX_VAR, Work, "ループ変数", "0"
 ,PARAM, RESULT_DATA, Text, "合計結果", ""
+
 ,SEQUENCE, 10, CalcExpression, "ACC_VAL", "0"
 ,SEQUENCE, 20, Loop, "$LOOP_CNT$", "IDX_VAR", #LOOP_DONE#
 ,SEQUENCE, 30, Param_Add, "LOOP_SUM", "ACC_VAL", "10"
@@ -33,6 +35,7 @@ COMMAND, "LOOP_SUM", "RESULT_DATA"
 COMMAND, "BRANCH_DEMO", "RESULT_DATA"
 ,PARAM, INPUT_STR, List, "判定文字列", "OK", "WARN", "NG"
 ,PARAM, RESULT_DATA, Text, "分岐結果コード", ""
+
 ,SEQUENCE, 10, Equal, "$INPUT_STR$", "OK", #IS_OK#
 ,SEQUENCE, 20, Equal, "$INPUT_STR$", "WARN", #IS_WARN#
 ,SEQUENCE, 30, CalcExpression, "RESULT_DATA", "-1"
@@ -45,6 +48,7 @@ COMMAND, "BRANCH_DEMO", "RESULT_DATA"
 COMMAND, "ERROR_TRAP_DEMO", "RESULT_DATA"
 ,PARAM, TRIGGER_ERR, List, "エラー発生テスト", "ON", "OFF"
 ,PARAM, RESULT_DATA, Text, "トラップ結果", ""
+
 ,SEQUENCE, 10, ClearError
 ,SEQUENCE, 20, OnError, #ERR_HANDLER#
 ,SEQUENCE, 30, Equal, "$TRIGGER_ERR$", "OFF", #NO_ERR#
@@ -60,6 +64,7 @@ COMMAND, "WAIT_DIALOG_DEMO", "RESULT_DATA"
 ,PARAM, WAIT_S, Text, "待機秒数(sec)", "0.2"
 ,PARAM, MSG_TEXT, Text, "表示メッセージ", "Core Sequence サンプルの実行確認です。"
 ,PARAM, RESULT_DATA, Text, "ダイアログ応答", ""
+
 ,SEQUENCE, 10, Wait, "$WAIT_MS$"
 ,SEQUENCE, 20, WaitMs, "$WAIT_MS$"
 ,SEQUENCE, 30, WaitSec, "$WAIT_S$"

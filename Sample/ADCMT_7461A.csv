@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; GPIB Macro Script
-; 生成AI: Antigravity (Gemini 3.1 Pro)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象機器: 株式会社エーディーシー (ADCMT) 7461A / 7461P 6.5桁 デジタルマルチメータ (SCPIモード) (6.5桁 デジタルマルチメータ)
 ; 機器名称: ADCMT_7461A
 ; 準拠マニュアル: 7451A / 7461A / 7461P デジタルマルチメータ取扱説明書 (https://www.adcmt.com/products/dmm/7451)
@@ -28,6 +28,7 @@ TITLE, "ADCMT_7461A"
 COMMAND, "INIT"
 ,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;:TRIGger:SOURce IMMediate", "*RST;*CLS;:TRIGger:SOURce IMMediate"
 ,PARAM, "SEND_INIT", List, "初期化コマンド送信", "ON", "OFF"
+
 ,SEQUENCE, 10, Gpib_Open
 ,SEQUENCE, 20, Gpib_Init
 ,SEQUENCE, 25, Judge, EQU, "$SEND_INIT$", "ON", #SKIP_INIT#
@@ -48,6 +49,7 @@ COMMAND, "MEAS_DCV", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+5.000123E+00"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":CONFigure:VOLTage:DC $RANGE$;:SENSe:VOLTage:DC:NPLC $NPLC$"
 ,SEQUENCE, 30, Param_Set, "MEAS_DCV", "0", "LOOP_CNT"
@@ -83,6 +85,7 @@ COMMAND, "MEAS_ACV", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+1.001200E+02"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":CONFigure:VOLTage:AC $RANGE$"
 ,SEQUENCE, 30, Param_Set, "MEAS_ACV", "0", "LOOP_CNT"
@@ -119,6 +122,7 @@ COMMAND, "MEAS_DCI", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+2.500450E-02"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":CONFigure:CURRent:DC $RANGE$;:SENSe:CURRent:DC:NPLC $NPLC$"
 ,SEQUENCE, 30, Param_Set, "MEAS_DCI", "0", "LOOP_CNT"
@@ -155,6 +159,7 @@ COMMAND, "MEAS_RES2W", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+1.000320E+03"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":CONFigure:RESistance $RANGE$;:SENSe:RESistance:NPLC $NPLC$"
 ,SEQUENCE, 30, Param_Set, "MEAS_RES2W", "0", "LOOP_CNT"
@@ -191,6 +196,7 @@ COMMAND, "MEAS_RES4W", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+1.000012E+03"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":CONFigure:FRESistance $RANGE$;:SENSe:FRESistance:NPLC $NPLC$"
 ,SEQUENCE, 30, Param_Set, "MEAS_RES4W", "0", "LOOP_CNT"

@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; GPIB Macro Script
-; 生成AI: Antigravity (Gemini 3.1 Pro)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象機器: Rohde & Schwarz R&S FSV / FSVA Signal and Spectrum Analyzer (シグナル・スペクトラムアナライザ)
 ; 機器名称: RS_FSV
 ; 準拠マニュアル: R&S FSVA and R&S FSV User Manual (https://www.rohde-schwarz.com/manual/r-s-fsv-signal-and-spectrum-analyzer-manuals-sur-60824.html)
@@ -28,6 +28,7 @@ TITLE, "RS_FSV"
 COMMAND, "INIT"
 ,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;INITiate:CONTinuous OFF", "*RST;*CLS;INITiate:CONTinuous OFF"
 ,PARAM, "SEND_INIT", List, "初期化コマンド送信", "ON", "OFF"
+
 ,SEQUENCE, 10, Gpib_Open
 ,SEQUENCE, 20, Gpib_Init
 ,SEQUENCE, 25, Judge, EQU, "$SEND_INIT$", "ON", #SKIP_INIT#
@@ -47,6 +48,7 @@ COMMAND, "MEAS_PEAK_LVL", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "-12.345000E+00"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, "INITiate:CONTinuous OFF"
 ,SEQUENCE, 30, Param_Set, "MEAS_PEAK_LVL", "0", "LOOP_CNT"
@@ -82,6 +84,7 @@ COMMAND, "MEAS_PEAK_FREQ", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+2.450000E+09"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, "INITiate:CONTinuous OFF"
 ,SEQUENCE, 30, Param_Set, "MEAS_PEAK_FREQ", "0", "LOOP_CNT"
@@ -110,6 +113,7 @@ COMMAND, "MEAS_PEAK_FREQ", "RESULT_DATA"
 COMMAND, "SET_FREQ_SPAN"
 ,PARAM, "CENTER_FREQ", Text, "中心周波数(Hz)", "2.45E9"
 ,PARAM, "SPAN_FREQ", Text, "スパン(Hz)", "100E6"
+
 ,SEQUENCE, 10, Gpib_Send, "SENSe:FREQuency:CENTer $CENTER_FREQ$;:SENSe:FREQuency:SPAN $SPAN_FREQ$"
 ,SEQUENCE, 20, Exit
 
@@ -119,6 +123,7 @@ COMMAND, "SET_FREQ_SPAN"
 COMMAND, "SET_RBW_REF"
 ,PARAM, "RBW", Text, "分解能帯域幅RBW(Hz)", "100E3"
 ,PARAM, "REF_LVL", Text, "リファレンスレベル(dBm)", "0.0"
+
 ,SEQUENCE, 10, Gpib_Send, "SENSe:BANDwidth:RESolution $RBW$;:DISPlay:TRACe:Y:RLEVel $REF_LVL$"
 ,SEQUENCE, 20, Exit
 

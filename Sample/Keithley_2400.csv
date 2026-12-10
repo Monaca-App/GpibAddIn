@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; GPIB Macro Script
-; 生成AI: Antigravity (Gemini 3.1 Pro)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象機器: Keithley Instruments (Tektronix) Series 2400 SourceMeter (2400 / 2410 / 2420) (ソースメータ (SMU / 直流電圧・電流源＆測定))
 ; 機器名称: KEITHLEY_2400
 ; 準拠マニュアル: Series 2400 SourceMeter User's Manual (2400S-900-01) (https://www.tek.com/en/manual/series-2400-sourcemeter-users-manual)
@@ -28,6 +28,7 @@ TITLE, "KEITHLEY_2400"
 COMMAND, "INIT"
 ,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;:OUTPut OFF", "*RST;*CLS;:OUTPut OFF"
 ,PARAM, "SEND_INIT", List, "初期化コマンド送信", "ON", "OFF"
+
 ,SEQUENCE, 10, Gpib_Open
 ,SEQUENCE, 20, Gpib_Init
 ,SEQUENCE, 25, Judge, EQU, "$SEND_INIT$", "ON", #SKIP_INIT#
@@ -48,6 +49,7 @@ COMMAND, "MEAS_VOLT", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+5.000123E+00"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":SENSe:FUNCtion "VOLT";:SENSe:VOLT:NPLC $NPLC$;:FORMat:ELEMents VOLT"
 ,SEQUENCE, 30, Param_Set, "MEAS_VOLT", "0", "LOOP_CNT"
@@ -83,6 +85,7 @@ COMMAND, "MEAS_CURR", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+1.002345E-02"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":SENSe:FUNCtion "CURR";:SENSe:CURR:NPLC $NPLC$;:FORMat:ELEMents CURR"
 ,SEQUENCE, 30, Param_Set, "MEAS_CURR", "0", "LOOP_CNT"
@@ -119,6 +122,7 @@ COMMAND, "MEAS_RES", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+1.000450E+03"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":SENSe:FUNCtion "RES";:SENSe:RES:MODE $RES_MODE$;:SENSe:RES:NPLC $NPLC$;:FORMat:ELEMents RES"
 ,SEQUENCE, 30, Param_Set, "MEAS_RES", "0", "LOOP_CNT"
@@ -147,6 +151,7 @@ COMMAND, "MEAS_RES", "RESULT_DATA"
 COMMAND, "SRC_VOLT"
 ,PARAM, "SRC_LEVEL", Text, "出力電圧値(V)", "5.000"
 ,PARAM, "CURR_CMPL", Text, "電流コンプライアンス(A)", "0.100"
+
 ,SEQUENCE, 10, Gpib_Send, ":SOURce:FUNCtion VOLT;:SOURce:VOLT:MODE FIX;:SOURce:VOLT:LEVel $SRC_LEVEL$;:SENSe:CURR:PROTection $CURR_CMPL$"
 ,SEQUENCE, 20, Exit
 
@@ -156,6 +161,7 @@ COMMAND, "SRC_VOLT"
 COMMAND, "SRC_CURR"
 ,PARAM, "SRC_LEVEL", Text, "出力電流値(A)", "0.010"
 ,PARAM, "VOLT_CMPL", Text, "電圧コンプライアンス(V)", "10.0"
+
 ,SEQUENCE, 10, Gpib_Send, ":SOURce:FUNCtion CURR;:SOURce:CURR:MODE FIX;:SOURce:CURR:LEVel $SRC_LEVEL$;:SENSe:VOLT:PROTection $VOLT_CMPL$"
 ,SEQUENCE, 20, Exit
 
@@ -164,6 +170,7 @@ COMMAND, "SRC_CURR"
 ; ==============================================================================
 COMMAND, "OUTP_SET"
 ,PARAM, "OUTP_STATE", List, "出力状態", "OFF", "ON"
+
 ,SEQUENCE, 10, Gpib_Send, ":OUTPut $OUTP_STATE$"
 ,SEQUENCE, 20, Exit
 

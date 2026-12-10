@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; GPIB Macro Script
-; 生成AI: Antigravity (Gemini 3.1 Pro)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象機器: 日置電機株式会社 (HIOKI) RM3545 / RM3545-01 / RM3545-02 抵抗計 (精密抵抗計)
 ; 機器名称: HIOKI_RM3545
 ; 準拠マニュアル: 抵抗計 RM3545 通信コマンド取扱説明書 (https://www.hioki.com/jp/products/detail?product_key=5643)
@@ -28,6 +28,7 @@ TITLE, "HIOKI_RM3545"
 COMMAND, "INIT"
 ,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;:SYSTem:HEADer OFF;:INITiate:CONTinuous OFF", "*RST;*CLS;:SYSTem:HEADer OFF;:INITiate:CONTinuous OFF"
 ,PARAM, "SEND_INIT", List, "初期化コマンド送信", "ON", "OFF"
+
 ,SEQUENCE, 10, Gpib_Open
 ,SEQUENCE, 20, Gpib_Init
 ,SEQUENCE, 25, Judge, EQU, "$SEND_INIT$", "ON", #SKIP_INIT#
@@ -48,6 +49,7 @@ COMMAND, "MEAS_RES", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+1.000250E-01"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, ":RESistance:RANGe $RANGE$;:SAMPle:RATE $SPEED$"
 ,SEQUENCE, 30, Param_Set, "MEAS_RES", "0", "LOOP_CNT"
@@ -77,6 +79,7 @@ COMMAND, "SET_COMP"
 ,PARAM, "COMP_STATE", List, "コンパレータ機能", "ON", "OFF"
 ,PARAM, "LOW_LIM", Text, "下限値(Ohm)", "0.095"
 ,PARAM, "HIGH_LIM", Text, "上限値(Ohm)", "0.105"
+
 ,SEQUENCE, 10, Gpib_Send, ":CALCulate:LIMit:STATe $COMP_STATE$;:CALCulate:LIMit:LOWer $LOW_LIM$;:CALCulate:LIMit:UPPer $HIGH_LIM$"
 ,SEQUENCE, 20, Exit
 

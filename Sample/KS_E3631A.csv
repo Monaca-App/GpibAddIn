@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; GPIB Macro Script
-; 生成AI: Antigravity (Gemini 3.1 Pro)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象機器: Keysight Technologies (Agilent) E3631A Triple Output DC Power Supply (3出力 直流安定化電源)
 ; 機器名称: KS_E3631A
 ; 準拠マニュアル: Keysight E3631A Triple Output DC Power Supply User's Guide (E3631-90002) (https://www.keysight.com/find/E3631A)
@@ -28,6 +28,7 @@ TITLE, "KS_E3631A"
 COMMAND, "INIT"
 ,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;:OUTPut OFF", "*RST;*CLS;:OUTPut OFF"
 ,PARAM, "SEND_INIT", List, "初期化コマンド送信", "ON", "OFF"
+
 ,SEQUENCE, 10, Gpib_Open
 ,SEQUENCE, 20, Gpib_Init
 ,SEQUENCE, 25, Judge, EQU, "$SEND_INIT$", "ON", #SKIP_INIT#
@@ -47,6 +48,7 @@ COMMAND, "MEAS_VOLT", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+5.000120E+00"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, "INSTrument:SELect $CHANNEL$"
 ,SEQUENCE, 30, Param_Set, "MEAS_VOLT", "0", "LOOP_CNT"
@@ -82,6 +84,7 @@ COMMAND, "MEAS_CURR", "RESULT_DATA"
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
 ,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+1.250400E-01"
 ; Time_Stampはすべての送受信コマンドに先立って最優先で実行する
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Gpib_Send, "INSTrument:SELect $CHANNEL$"
 ,SEQUENCE, 30, Param_Set, "MEAS_CURR", "0", "LOOP_CNT"
@@ -111,6 +114,7 @@ COMMAND, "SET_OUTPUT"
 ,PARAM, "CHANNEL", List, "出力チャネル", "P6V", "P25V", "N25V"
 ,PARAM, "VOLT", Text, "出力電圧値(V)", "5.00"
 ,PARAM, "CURR", Text, "電流リミット(A)", "1.00"
+
 ,SEQUENCE, 10, Gpib_Send, "APPLy $CHANNEL$, $VOLT$, $CURR$"
 ,SEQUENCE, 20, Exit
 
@@ -119,6 +123,7 @@ COMMAND, "SET_OUTPUT"
 ; ==============================================================================
 COMMAND, "OUTP_SET"
 ,PARAM, "OUTP_STATE", List, "出力状態", "OFF", "ON"
+
 ,SEQUENCE, 10, Gpib_Send, "OUTPut $OUTP_STATE$"
 ,SEQUENCE, 20, Exit
 
