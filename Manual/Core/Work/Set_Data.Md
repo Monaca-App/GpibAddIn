@@ -6,7 +6,7 @@
 全文取り込みのほか、実機ホスト経路（`Func`）では `"%"` 書式指定による `Sscanf` データ抽出とバッファ前方消費、最大 2 段階の `Sprintf` 書式整形、`Range` 型パラメータや `SetData_RowAdd` エイリアスによる改行区切り行追記、および通信エラーフラグ状態の取得に対応しています。
 
 > 💡 **補足**  
-> 本コマンドは共通基盤コマンドです。第 2 引数省略時は受信バッファ全文を末尾の改行コード（`\r\n`）をトリムせずそのまま格納します。実機ホスト経路（`Func`：`Host` / `Param` 登録時）では、第 2 引数へのエラーフラグ指定子（`"COM_ERR_FLG"`, `"ERR_FLG"`, `"ER"`, `"ERR"`, `"ERROR"`）または `*_ER` エイリアス（第 2 引数省略または 4 引数 `SscanfEr` 呼出）による `CommunicationErrorFlag` 取得、`"%"` 書式による `Sscanf` / `Sprintf` 抽出・整形、および `SetData_RowAdd` / `Range` 型への行追記が動作します。一方、スタンドアロン `ExecuteAsync` 経路（`Host` / `Param` 未登録時）では、`Target` および `SourceBuffer` の `$KEY$` マクロトークンを展開し、受信変数（`__RecData` / `RecData`）または指定変数・リテラル値を `TargetResolver.TryResolve` 解決バッファおよびコンテキスト変数へ格納します。
+> 本コマンドは共通基盤コマンドです。第 2 引数省略時は受信バッファ全文を末尾の改行コード（`\r\n`）をトリムせずそのまま格納します。実機ホスト経路（`Func`：`Host` / `Param` 登録時）では、第 2 引数へのエラーフラグ指定子（`"COM_ERR_FLG"`, `"ERR_FLG"`, `"ER"`, `"ERR"`, `"ERROR"`）または `*_ER` エイリアス（第 2 引数省略または 4 引数 `SscanfEr` 呼出）による `CommunicationErrorFlag` 取得、`"%"` 書式による `Sscanf` / `Sprintf` 抽出・整形、および `SetData_RowAdd` / `Range` 型への行追記が動作します。なお、GPIB / Term 側の **時刻表示が有効** な状態で受信データ先頭へ `[ yyyy/MM/dd HH:mm:ss.fff ] ` 形式のタイムスタンプが付与されている場合、抽出書式に `[` が含まれず初回 `Sscanf` が空になったときは、先頭タイムスタンプ接頭辞を自動除去して再抽出します（`TryStripLeadingTimestampPrefix`）。一方、スタンドアロン `ExecuteAsync` 経路（`Host` / `Param` 未登録時）では、`Target` および `SourceBuffer` の `$KEY$` マクロトークンを展開し、受信変数（`__RecData` / `RecData`）または指定変数・リテラル値を `TargetResolver.TryResolve` 解決バッファおよびコンテキスト変数へ格納します。
 
 ---
 

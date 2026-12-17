@@ -1,0 +1,19 @@
+﻿<TermEmulatorProfile Version="1.0">
+  <Channel ChannelId="0" Enabled="true" Name="SCPI DMM-6500" Mode="TcpServerDevice" ProtocolKey="" ShareGlobalMemory="true">
+    <EndpointA PortName="COM10" BaudRate="9600" DataBits="8" Parity="None" StopBits="One" Handshake="None" LineCodingMode="Bypass" ListenAddress="127.0.0.1" Port="5025" PipeName="TermEmulatorPipe0" />
+    <EndpointB TargetHost="127.0.0.1" TargetPort="5021" TargetPortName="COM11" TargetBaudRate="9600" />
+    <Framing DelimiterMode="CrLf" IdleTimeoutMs="20" FixedFrameLength="8" CustomDelimiterHex="0D 0A" EncodingName="UTF-8" DefaultTerminator="\r\n" DefaultChecksum="None" EchoBack="false" EchoBackMode="None" />
+    <ProtocolOptions />
+    <Rules>
+      <Rule RuleId="8142f4c7" Enabled="true" Name="*IDN?" Priority="10" PatternType="ExactAscii" MatchPattern="*IDN?" CaseSensitive="false" ReplyPayload="Monaca,DMM-6500,SN0001,1.0" ReplyIsHex="false" ResponseDelayMs="0" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
+      <Rule RuleId="e12210a2" Enabled="true" Name="MEAS:VOLT:DC?" Priority="20" PatternType="PrefixAscii" MatchPattern="MEAS:VOLT" CaseSensitive="false" ReplyPayload="+$RANDF:5.000,5.020$E+00" ReplyIsHex="false" ResponseDelayMs="0" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
+      <Rule RuleId="cc91c158" Enabled="true" Name="MEAS:CURR:DC?" Priority="30" PatternType="PrefixAscii" MatchPattern="MEAS:CURR" CaseSensitive="false" ReplyPayload="+$RANDF:0.120,0.135$E+00" ReplyIsHex="false" ResponseDelayMs="0" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
+      <Rule RuleId="31cd7502" Enabled="true" Name="SYST:ERR?" Priority="40" PatternType="PrefixAscii" MatchPattern="SYST:ERR?" CaseSensitive="false" ReplyPayload="0,&quot;No error&quot;" ReplyIsHex="false" ResponseDelayMs="0" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
+      <Rule RuleId="9c3053d5" Enabled="true" Name="*RST" Priority="50" PatternType="ExactAscii" MatchPattern="*RST" CaseSensitive="false" ReplyPayload="OK" ReplyIsHex="false" ResponseDelayMs="0" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
+      <Rule RuleId="6f97ebd5" Enabled="true" Name="*STB?" Priority="60" PatternType="ExactAscii" MatchPattern="*STB?" CaseSensitive="false" ReplyPayload="0" ReplyIsHex="false" ResponseDelayMs="0" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
+      <Rule RuleId="01f99b14" Enabled="true" Name="*OPC?" Priority="70" PatternType="ExactAscii" MatchPattern="*OPC?" CaseSensitive="false" ReplyPayload="1" ReplyIsHex="false" ResponseDelayMs="0" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
+    </Rules>
+    <FaultInjection Enabled="false" Direction="TxOnly" BaseLatencyMs="0" JitterMs="0" ChunkSplitEnabled="false" ChunkSizeBytes="3" InterChunkGapMs="15" DropTrigger="Disabled" DropEveryN="10" DropPercent="5" CorruptTrigger="Disabled" CorruptKind="InvertLastTwoBytes" CorruptEveryN="10" CorruptPercent="5" DisconnectEveryNPackets="0" DisconnectHoldMs="500" />
+    <PeriodicEmit PeriodicEnabled="false" IntervalMs="1000" PeriodicPayload="" PeriodicIsHex="false" AppendChecksum="None" AppendTerminator="true" ScenarioEnabled="false" ScenarioLoop="true" />
+  </Channel>
+</TermEmulatorProfile>

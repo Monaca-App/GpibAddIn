@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 710" width="1120" height="710">
+  <defs>
+    <style>
+      .sec { font-family: "Meiryo UI", "Yu Gothic UI", sans-serif; font-size: 13px; font-weight: bold; fill: #1E293B; }
+      .txt { font-family: "Meiryo UI", "Yu Gothic UI", sans-serif; font-size: 11.5px; fill: #1E293B; }
+      .txt-sm { font-family: "Meiryo UI", "Yu Gothic UI", sans-serif; font-size: 10.5px; fill: #475569; }
+      .txt-w { font-family: "Meiryo UI", "Yu Gothic UI", sans-serif; font-size: 11.5px; font-weight: bold; fill: #FFFFFF; }
+      .mono { font-family: "Consolas", "Courier New", monospace; font-size: 11px; fill: #0F172A; }
+      .badge { font-family: "Meiryo UI", "Yu Gothic UI", sans-serif; font-size: 10.5px; font-weight: bold; }
+    </style>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1120" height="710" fill="#F8FAFC"/>
+
+  <!-- ヘッダー -->
+  <rect x="20" y="16" width="1080" height="52" rx="8" fill="#0F766E" filter="url(#shadow)"/>
+  <text x="38" y="40" class="txt-w" style="font-size:15px;">GpibPropertiesForm（機器設定・2段階パラメータ構成）改善案</text>
+  <text x="38" y="58" class="txt-w" style="font-size:11px; fill:#CCFBF1; font-weight:normal;">上部ドライバ／機器プロファイルバー ＋ 基本設定（標準デフォルト）＋ 詳細設定（折りたたみ）</text>
+
+  <!-- ダイアログ本体 -->
+  <rect x="20" y="82" width="1080" height="608" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+
+  <!-- 上部バー：インスタンス・プロファイル・ドライバ選択（上部固定） -->
+  <rect x="34" y="96" width="1052" height="52" rx="6" fill="#F0FDFA" stroke="#5EEAD4"/>
+  <text x="48" y="117" class="sec" fill="#0F766E">上部プロファイル＆ドライババー（排他選択）</text>
+  <text x="48" y="136" class="txt-sm">対象スロット:</text>
+  <rect x="122" y="121" width="70" height="22" rx="4" fill="#FFFFFF" stroke="#0D9488"/>
+  <text x="132" y="136" class="txt">P1 ▼</text>
+  <text x="206" y="136" class="txt-sm">機器プロファイル:</text>
+  <rect x="304" y="121" width="206" height="22" rx="4" fill="#FFFFFF" stroke="#0D9488"/>
+  <text x="314" y="136" class="txt">ADCMT_7461A_DMM.xml ▼</text>
+  <text x="524" y="136" class="txt-sm">通信バックエンド:</text>
+  <rect x="622" y="121" width="110" height="22" rx="11" fill="#0D9488"/>
+  <text x="636" y="136" class="badge" fill="#FFFFFF">● VISA (推奨)</text>
+  <rect x="738" y="121" width="112" height="22" rx="11" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="752" y="136" class="badge" fill="#475569">○ NI-488.2</text>
+  <rect x="856" y="121" width="132" height="22" rx="11" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="868" y="136" class="badge" fill="#B45309">○ オフライン模擬</text>
+
+  <!-- Stage 1：初心者向け基本設定（常時表示） -->
+  <rect x="34" y="160" width="1052" height="210" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5"/>
+  <rect x="34" y="160" width="1052" height="32" rx="8" fill="#EFF6FF"/>
+  <rect x="34" y="182" width="1052" height="10" fill="#EFF6FF"/>
+  <text x="48" y="181" class="sec" fill="#1D4ED8">基本設定（代表的な標準値を自動適用）</text>
+  <rect x="886" y="166" width="186" height="22" rx="11" fill="#DBEAFE"/>
+  <text x="898" y="181" class="badge" fill="#1E40AF">既定値のみで即接続可能</text>
+
+  <!-- Stage 1 左列：バススキャンとアドレス -->
+  <text x="52" y="216" class="txt" style="font-weight:bold;">1. 測定器の選択（バス自動スキャン）</text>
+  <rect x="52" y="224" width="356" height="30" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="62" y="243" class="txt">GPIB0::1 — ADCMT,7461A (DCマルチメータ) ▼</text>
+  <rect x="416" y="224" width="116" height="30" rx="4" fill="#2563EB"/>
+  <text x="428" y="243" class="txt-w">🔍 再スキャン</text>
+
+  <text x="52" y="276" class="txt" style="font-weight:bold;">2. 機器カテゴリ・プリセット（CSVテンプレート自動連動）</text>
+  <rect x="52" y="284" width="230" height="30" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="62" y="303" class="txt">デジタルマルチメータ (ADCMT 7461A) ▼</text>
+  <text x="296" y="276" class="txt" style="font-weight:bold;">3. タイムアウト (既定: 3000 ms)</text>
+  <rect x="296" y="284" width="144" height="30" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="306" y="303" class="txt">標準 (3000 ms) ▼</text>
+
+  <text x="52" y="336" class="txt-sm">※ ボード番号=0、プライマリアドレス=1、EOI=ON、デリミタ=LF は自動設定済み（通常は変更不要）</text>
+
+  <!-- Stage 1 右列：ワンクリック疎通テストカード -->
+  <rect x="560" y="206" width="508" height="148" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="576" y="228" class="sec">ワンクリック疎通テスト（保存前に確認可能）</text>
+  <rect x="576" y="240" width="160" height="34" rx="5" fill="#0D9488"/>
+  <text x="592" y="261" class="txt-w">⚡ *IDN? 接続テスト</text>
+  <rect x="748" y="240" width="150" height="34" rx="5" fill="#FFFFFF" stroke="#64748B"/>
+  <text x="762" y="261" class="txt">🔄 *RST 初期化テスト</text>
+  <rect x="576" y="284" width="476" height="56" rx="5" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="588" y="304" class="badge" fill="#047857">✓ 疎通成功 (25 ms)</text>
+  <text x="588" y="324" class="mono" fill="#065F46">応答: ADCMT,7461A,12345678,A01  /  推奨CSV: ADCMT_7461A.csv</text>
+
+  <!-- Stage 2：有識者向け詳細設定（折りたたみパネル展開イメージ） -->
+  <rect x="34" y="382" width="1052" height="248" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+  <rect x="34" y="382" width="1052" height="34" rx="8" fill="#F1F5F9"/>
+  <rect x="34" y="406" width="1052" height="10" fill="#F1F5F9"/>
+  <text x="48" y="404" class="sec" fill="#334155">▼ 詳細設定（通常は閉じた状態で運用）</text>
+  <rect x="898" y="388" width="174" height="22" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="914" y="403" class="txt-sm">↺ 標準デフォルトへ戻す</text>
+
+  <!-- Stage 2：3カラム詳細パラメータ -->
+  <!-- 左：IEEE-488.2 バス・終端 -->
+  <rect x="48" y="428" width="332" height="186" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="60" y="448" class="sec" style="font-size:12px;">IEEE-488.2 アドレス・終端制御</text>
+  <text x="60" y="472" class="txt-sm">ボード番号 (Board):</text>
+  <rect x="210" y="458" width="154" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="218" y="473" class="mono">0 (GPIB0)</text>
+  <text x="60" y="500" class="txt-sm">プライマリ / セカンダリ:</text>
+  <rect x="210" y="486" width="72" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="218" y="501" class="mono">PAD: 1</text>
+  <rect x="290" y="486" width="74" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="298" y="501" class="mono">SAD: なし</text>
+  <text x="60" y="528" class="txt-sm">EOI 送信 / EOS 終端:</text>
+  <rect x="210" y="514" width="154" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="218" y="529" class="mono">EOI=ON / EOS=0x0A</text>
+  <text x="60" y="556" class="txt-sm">接続時バス制御:</text>
+  <text x="60" y="576" class="txt-sm">☑ REN (リモート有効)  ☐ 接続時 IFC 送信</text>
+  <text x="60" y="596" class="txt-sm">☐ 接続時 SDC (Selected Device Clear)</text>
+
+  <!-- 中：転送・SRQ・リトライ -->
+  <rect x="394" y="428" width="332" height="186" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="406" y="448" class="sec" style="font-size:12px;">転送・SRQ ポーリング・リトライ</text>
+  <text x="406" y="472" class="txt-sm">受信バッファ長 (Bytes):</text>
+  <rect x="562" y="458" width="150" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="570" y="473" class="mono">65536 (波形対応)</text>
+  <text x="406" y="500" class="txt-sm">送信後ウェイト (ms):</text>
+  <rect x="562" y="486" width="150" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="570" y="501" class="mono">0 (既定)</text>
+  <text x="406" y="528" class="txt-sm">SRQ ポーリング間隔:</text>
+  <rect x="562" y="514" width="150" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="570" y="529" class="mono">100 ms (OFF可)</text>
+  <text x="406" y="556" class="txt-sm">タイムアウト時リトライ:</text>
+  <rect x="562" y="542" width="150" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="570" y="557" class="mono">0 回 (任意設定可)</text>
+  <text x="406" y="596" class="txt-sm">☑ IEEE 488.2 バイナリブロック (#N...) 解析</text>
+
+  <!-- 右：CSV上書き優先順位・オフライン模擬応答 -->
+  <rect x="740" y="428" width="332" height="186" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="752" y="448" class="sec" style="font-size:12px;">CSV優先順位（D-3）＆模擬応答（D-5）</text>
+  <text x="752" y="472" class="txt-sm">Excel / CSV パラメータ上書き方針:</text>
+  <rect x="752" y="480" width="306" height="24" rx="3" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="760" y="496" class="txt-sm">Excel引数優先（空欄時は本画面の値を使用）▼</text>
+  <text x="752" y="524" class="txt-sm">オフライン模擬（実機なし動作）応答設定:</text>
+  <rect x="752" y="532" width="306" height="44" rx="4" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="762" y="550" class="mono" style="font-size:10.5px;">*IDN? -> ADCMT,7461A,SIM001,A01</text>
+  <text x="762" y="567" class="mono" style="font-size:10.5px;">MEAS:VOLT:DC? -> +5.000±0.005 (擬似ゆらぎ)</text>
+  <text x="752" y="598" class="txt-sm">保存先: ...\Desktop\Monaca\GPIB\ADCMT_7461A.xml</text>
+
+  <!-- 下部ステータスバー＆保存ボタン -->
+  <rect x="20" y="644" width="1080" height="46" rx="0" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="36" y="672" class="txt-sm">ステータス: 変更あり（未保存） | 現在の設定は基本設定の既定値と一致（詳細変更: 0 件）</text>
+  <rect x="868" y="652" width="100" height="30" rx="5" fill="#FFFFFF" stroke="#64748B"/>
+  <text x="891" y="671" class="txt">キャンセル</text>
+  <rect x="978" y="652" width="106" height="30" rx="5" fill="#0F766E"/>
+  <text x="996" y="671" class="txt-w">保存して適用</text>
+</svg>

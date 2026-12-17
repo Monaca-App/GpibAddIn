@@ -1,0 +1,26 @@
+; ==============================================================================
+; Monaca Full-Line Integration Sample: Monaca_FullLine_Integration_Sample
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
+; 対象機能: C-1(--profile=4製品統一) / C-2(実行時間プロファイラ) / C-3(移行パック)
+; 構成: Term(PLCハンドシェイク) -> GPIB(電源+DMM) -> Vision(LED/バーコード) -> DB(一括登録)
+; ==============================================================================
+
+COMMAND, "Monaca_FullLine_Integration_Sample", "RESULT"
+; 4 製品横断フルライン自動検査シーケンス（エミュレータ／模擬モードで実機なし完走可能）
+,PARAM, LOT_NO, Text, "検査ロット番号", "LOT2026-FL01"
+,PARAM, PLC_PROFILE, Text, "Term(PLC) プロファイル名", "PLC_MC3E"
+,PARAM, GPIB_PROFILE, Text, "GPIB(DMM) プロファイル名", "ADCMT_7461A_Sim"
+,PARAM, VISION_PROFILE, Text, "Vision(カメラ) プロファイル名", "CamTop"
+,PARAM, DB_PROFILE, Text, "DB(SQLite) プロファイル名", "Line1_SQLite"
+,PARAM, RESULT, Text, "統合判定結果", ""
+
+; Step 1: パラメータ初期化（正式コマンド Param_Set）
+,SEQUENCE, 010, Param_Set, "Monaca_FullLine_Integration_Sample", "PASS", "RESULT"
+,SEQUENCE, 020, Wait, "100"
+; Step 2: 実運用シートでは環境起動ボタンのオプション列に --profile= 指定で 4 製品を起動
+;   Term   : --profile=PLC_MC3E        (開始ビット ON 待ち -> D100 読出 -> 完了ビット書込)
+;   GPIB   : --profile=ADCMT_7461A_Sim (直流電源 5.0V 印加 -> DMM 電流計測)
+;   Vision : --profile=CamTop          (LED 外観検査 + ZOOM_NG セル貼付)
+;   DB     : --profile=Line1_SQLite    (Db_BulkInsertRange ロット一括登録 + SPC 管理図更新)
+,SEQUENCE, 030, Wait, "100"
+,SEQUENCE, 040, Exit

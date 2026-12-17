@@ -1,0 +1,50 @@
+; ==============================================================================
+; GPIB Macro Script: GpibAddIn + VisaEmulator 検証用 DMM サンプル
+; 対象: Monaca VisaEmulator (既定仮想計測器 GPIB0::22::INSTR / AG_3458A_01)
+; 接続: NamedPipe (\\.\pipe\MonacaVisaEmulator) + MonacaVisaEmu64.dll
+; ==============================================================================
+TITLE, "VisaEmulator_DMM"
+,DEVICEBOARD, 0
+,DEVICEADDRESS1ST, 22
+,DEVICEADDRESS2ND, -1
+,DELIMITER, 1
+,EOI, true
+,SERIALSTATUS, 1, "未使用"
+,SERIALSTATUS, 2, "未使用"
+,SERIALSTATUS, 3, "エラーキューあり(EAV)"
+,SERIALSTATUS, 4, "クエスチョナブルサマリ(QUES)"
+,SERIALSTATUS, 5, "メッセージあり(MAV)"
+,SERIALSTATUS, 6, "標準イベントサマリ(ESB)"
+,SERIALSTATUS, 7, "サービスリクエスト(RQS/MSS)"
+,SERIALSTATUS, 8, "オペレーションサマリ(OPER)"
+
+COMMAND, "INIT"
+,SEQUENCE, 10, Gpib_Open
+,SEQUENCE, 20, Gpib_Init
+,SEQUENCE, 30, Gpib_Send, "*CLS"
+,SEQUENCE, 40, Exit
+
+COMMAND, "IDN_QUERY", "RESULT_IDN"
+,PARAM, "RESULT_IDN", Range, "識別応答(*IDN?)", ""
+,SEQUENCE, 10, Gpib_Send, "*IDN?"
+,SEQUENCE, 20, Gpib_Receive
+,SEQUENCE, 30, Set_Data, "RESULT_IDN", "R:%s", "%s"
+,SEQUENCE, 40, Exit
+
+COMMAND, "MEAS_DCV", "RESULT_DATA"
+,PARAM, "RESULT_DATA", Range, "直流電圧測定値(V)", ""
+,SEQUENCE, 10, Gpib_Send, "MEAS:VOLT:DC?"
+,SEQUENCE, 20, Gpib_Receive
+,SEQUENCE, 30, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+,SEQUENCE, 40, Exit
+
+COMMAND, "MEAS_DCI", "RESULT_DATA"
+,PARAM, "RESULT_DATA", Range, "直流電流測定値(A)", ""
+,SEQUENCE, 10, Gpib_Send, "MEAS:CURR:DC?"
+,SEQUENCE, 20, Gpib_Receive
+,SEQUENCE, 30, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+,SEQUENCE, 40, Exit
+
+COMMAND, "CLOSE"
+,SEQUENCE, 10, Gpib_Close
+,SEQUENCE, 20, Exit

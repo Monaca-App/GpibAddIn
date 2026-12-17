@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<GpibDevice xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="ADCMT_7461A">
+  <BoardNum>0</BoardNum>
+  <EquipmentId>-1</EquipmentId>
+  <Address_1st>1</Address_1st>
+  <Address_2nd>-1</Address_2nd>
+  <Delimiter>CRLF</Delimiter>
+  <EOI>true</EOI>
+  <TimeoutMs>5000</TimeoutMs>
+  <DeviceCategory>DMM</DeviceCategory>
+  <EosChar>10</EosChar>
+  <ConnectRen>true</ConnectRen>
+  <ConnectIfc>false</ConnectIfc>
+  <ConnectSdc>false</ConnectSdc>
+  <ReceiveBufferSize>65536</ReceiveBufferSize>
+  <PostSendWaitMs>0</PostSendWaitMs>
+  <SrqPollingIntervalMs>100</SrqPollingIntervalMs>
+  <TimeoutRetryCount>0</TimeoutRetryCount>
+  <ParseBinaryBlock>false</ParseBinaryBlock>
+  <PreferExcelArgs>true</PreferExcelArgs>
+</GpibDevice>

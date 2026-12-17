@@ -143,6 +143,8 @@ Excel 上部に表示される専用リボンタブ（「アドイン」タブ�
 | **ツール (`tool`)** | **テレメトリ分析 (`Telemetry_Analyzer`)** | テレメトリログ（`telemetry_*.jsonl`）のコマンド別集計・棒グラフ・ウォーターフォール・構造化ログを GUI で可視化分析します。 |
 | **GPIB制御 (`GPIB`)** | **ツール起動 (`ToolOpen`)** | 通信制御用アプリケーションのメイン操作画面を表示します。接続状態の確認や通信ログのモニタリングが可能です。 |
 | **GPIB制御 (`GPIB`)** | **シーケンス配置 (`Make_Sequence`)** | 初回配置列をシートの基準カラムとして同一列に整列生成します（既存シーケンス行では確認後に直下行へ自動挿入または直接書込）。 |
+| **GPIB制御 (`GPIB`)** | **サンプルシート (`Sample_Sheet`)** | 機器カテゴリ（DMM / 直流電源 / オシロスコープ）と PAD を選ぶだけで、規約準拠の GPIB 測定シーケンスシートを自動生成します。 |
+| **GPIB制御 (`GPIB`)** | **同期スイープ (`Sync_Sweep_Wizard`)** | 直流電源の電圧掃引と DMM 測定を同期した I-V 特性シーケンス・結果表・散布図グラフを 1 クリックで自動生成します。 |
 | **GPIB制御 (`GPIB`)** | **環境起動配置 (`Place_EnvLauncher`)** | 「使い方」シート等のセットアップページ上の任意セルへ、ファイル指定付き GPIB 起動ブロック（2 行×3 列）を配置します。 |
 
 ---
@@ -155,10 +157,11 @@ Excel リボンメニューの **「ツール起動 (`ToolOpen`)」** ボタン�
 
 ![環境設定ドロップダウンメニュー構成](./Manual/images/gpib_settings_menu.svg)
 
-### 1. CONTEC / Interface（ドライバーメーカー切替）
-* **機能**: 使用する GPIB ドライバー（CONTEC 社製 `CGPIB.DLL` / Interface 社製 `gpc4304.dll`）をメニューから直接切り替えます。
-* **仕様**: 排他選択（どちらか一方のみチェック）となっており、選択したメーカーのドライバーへ即座に切り替わり自動保存されます。
-* **安全性**: 実機モード（デバッグが OFF）の際に対象ドライバー DLL が存在しない場合は警告ダイアログが表示され、デバッグモード（シミュレーション）で安全に切り替えるか選択できます。また、通信ポートが開いている（接続中）状態では誤動作防止のため切り替えはブロックされます。
+### 1. 通信バックエンド切替（標準 VISA / VISA (TermAddIn 経由) / CONTEC / Interface / オフライン模擬）
+* **機能**: プロパティ画面「プロファイル・バックエンド」タブおよびメニューバーから、使用する通信バックエンド（**標準 VISA（推奨・既定）** / **VISA (TermAddIn 経由・VISA 不要)** / CONTEC 社製 `CGPIB.DLL` / Interface 社製 `gpc4304.dll` / オフライン模擬）を直接切り替えられます。
+* **標準 VISA ＆ `VisaEmulator` 自動連携**: NI-VISA / Keysight IO Libraries の `visa64.dll` / `visa32.dll` に加え、公式仮想計測器エミュレータ **[VisaEmulator](https://github.com/Monaca-App/VisaEmulator)** が起動中の場合は自動で互換シム DLL（`MonacaVisaEmu64.dll` / `32.dll`）へ接続します。
+* **VISA (TermAddIn 経由・VISA 不要)**: IVI VISA 16 API 準拠インタフェース（`TermVisaSessionProvider`）を経由し、NI-VISA 未導入環境でも指定した `VISA リソース`（例：`TCPIP0::192.168.1.10::5025::SOCKET`、`TCPIP0::...::inst0::INSTR`、`ASRL1::INSTR`）へ直接通信できます。
+* **安全性**: 実機モードの際に対象ドライバー DLL が存在しない場合は警告ダイアログが表示され、オフライン模擬で安全に切り替えるか選択できます。また、通信ポートが開いている（接続中）状態では誤動作防止のため切り替えはブロックされます。
 
 ### 2. デバッグ（デバッグ動作・シミュレーションモード切替）
 メニューの **[環境設定...] ➔ [デバッグ]** のチェックを切り替えることで、 **GPIB ボードや実機計測器が接続されていない PC 環境でもデバッグ動作・シミュレーションが可能** になります。
@@ -188,7 +191,7 @@ Excel リボンメニューの **「ツール起動 (`ToolOpen`)」** ボタン�
 | **OS** | Windows 10 / Windows 11 (64bit / 32bit) |
 | **対応 Excel** | Microsoft Excel 2016 / 2019 / 2021 / Microsoft 365 (デスクトップ版 32bit / 64bit) |
 | **ランタイム** | .NET Framework 4.8<br>Visual Studio 2010 Tools for Office Runtime (VSTO ランタイム) |
-| **対応ハードウェア** | CONTEC 社製 GPIB 通信ボード・USB-GPIB 変換器<br>Interface 社製 GPIB 通信ボード |
+| **対応ハードウェア / VISA** | 標準 IVI VISA 対応 GPIB / USB-GPIB インターフェース（NI-VISA / Keysight IO Libraries 等）<br>CONTEC 社製 GPIB 通信ボード・USB-GPIB 変換器<br>Interface 社製 GPIB 通信ボード（デバッグ模擬・`VisaEmulator` 利用時は不要） |
 | **ディスプレイ** | 推奨解像度: **Full HD (1920 × 1080) 以上** （最小動作解像度: 1280 × 720）<br>対応スケーリング: **100%、125%、150%、175%、200%** （Per-Monitor DPI V2 対応） |
 
 ### ⚙️ Excel 32bit / 64bit 環境における動作対応と制限事項
@@ -200,7 +203,9 @@ Excel リボンメニューの **「ツール起動 (`ToolOpen`)」** ボタン�
 
 | 運用モード / ドライバー | Excel 32bit 版 | Excel 64bit 版 | 詳細・主要制約 |
 | :--- | :---: | :---: | :--- |
-| **シミュレーション（Debugモード）** | **◯ 完全動作** | **◯ 完全動作** | 物理ドライバー DLL をロードしないため、ビット数制限なく完全動作します。 |
+| **標準 VISA（推奨・既定）** | **◯ 完全動作** | **◯ 完全動作** | 32bit では `visa32.dll`、64bit では `visa64.dll` を自動ロードします。`VisaEmulator` 稼働時は実機・NI-VISA 不要で自動連携します。 |
+| **VISA (TermAddIn 経由)** | **◯ 完全動作** | **◯ 完全動作** | NI-VISA 不要。`TCPIP0::...::SOCKET` / `inst0::INSTR` / `hislip0::INSTR` / `ASRL::INSTR` へ直接通信します。 |
+| **シミュレーション（オフライン模擬）** | **◯ 完全動作** | **◯ 完全動作** | 物理ドライバー DLL をロードしないため、ビット数制限なく完全動作します。 |
 | **CONTEC 製（`CGPIB.DLL`）** | **◯ 完全動作** | **△ 条件付き動作**<br>（要 64bit ドライバ） | 64bit Excel では CONTEC 公式の **64bit 対応ドライバ（API-GPIB x64）** の導入が必須です。32bit 専用ドライバ環境ではロードエラーとなります。 |
 | **Interface 製（`gpc4304.dll`）** | **◯ 完全動作** | **✕ 非対応（動作不可）** | Interface 社製ライブラリ（`gpc4304.dll`）は 32bit 専用であり、64bit Excel プロセスからは直接ロードできません。 |
 
@@ -312,7 +317,7 @@ Excel リボンメニューの **「ツール起動 (`ToolOpen`)」** ボタン�
 1. **メイン画面の起動**: Excel リボンメニューの **「ツール起動 (ToolOpen)」** をクリックしてメイン画面を開きます。
 2. **プロパティ画面の表示**: メイン画面のメニューバー **`[通信ポート(C)] ➔ [プロパティ...(P)]`** （またはツールバーの **`[プロパティ設定]`** ボタン）をクリックしてプロパティ設定画面を開きます。
 3. **機器リストタブの表示**: プロパティ設定画面の上部にある **`「機器リスト」` タブ** をクリックします。
-4. **スクリプトの登録と有効化**: **`「コマンド追加」`** ボタンから、使用する機器の GPIB マクロスクリプト（CSV / XML 定義ファイル）を読み込んで下段の **`「予備デバイス」`** へ登録し、対象機器を選択して **`[ ↑ ]`** ボタンで上段の **`「選択中デバイス」`** へ移動して有効化します。
+4. **スクリプトの登録と有効化**: **`「コマンド追加」`** ボタンから、使用する機器の GPIB マクロスクリプト（CSV / XML 定義ファイル、複数ファイル選択対応）を読み込むと、**1 段階で `「選択中デバイス」` へ直接追加・有効化**されます。
 5. **機器通信パラメータの登録**: **`「GPIB設定」` タブ** に切り替え、 **`「機器選択」`** で対象機器を選んで通信パラメータ（ **`ボード番号`** ・ **`1次アドレス`** ・ **`2次アドレス`** ・ **`デリミタ`** ・ **`タイムアウト (ms)`** ・ **`EOI 有効`** ）を設定し、 **`「パラメータ反映」`** をクリックして確定したうえで **`[OK]`** で画面を閉じます。
 
 > [!TIP]
@@ -410,6 +415,12 @@ GpibAddIn で実行される制御コマンドや機器定義は、独自の階�
 このような高度で柔軟な測定ラインの構築も、プロパティ画面での簡単な操作だけでスムーズに実現できます。
 
 ### 4. 同梱サンプルマクロスクリプト（CSV）・Excel サンプルブック（XLSX）＆ AI 自動生成プロンプト集
+インストール先（`C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\GpibAddIn\`）では、接続構成に応じて以下の **3 系統フォルダ** に分類して収録しています。
+
+* **`GpibAddIn + Gpib DLL`**: 実機 GPIB ボード（CONTEC / Interface ベンダ DLL）および標準 NI-VISA 実機向けの主要計測器別サンプル一式（CSV / XLSX / XML / AI プロンプト）
+* **`GpibAddIn + VisaEmulator`**: 実機なしで `Monaca VisaEmulator`（NamedPipe＋互換 DLL）と疎通検証するための専用 DMM サンプル一式（`GpibAddIn_VisaEmulator_DMM.csv` / `.xml` / `.xlsx` / `README.md`）
+* **`GpibAddIn + TermAddIn + TermEmulator`**: `VISA (TermAddIn 経由)`（`TCPIP0::127.0.0.1::5025::SOCKET`）で `Monaca TermEmulator` と疎通検証するための専用 LXI Raw サンプル一式（`GpibAddIn_TermVisa_LxiRaw_DMM.csv` / `.xml` / `.xlsx` / `TermEmulator_ScpiDmm_5025.temu.xml` / `README.md`）
+
 機器のマニュアル（取扱説明書）をもとに、ChatGPT や Claude、Gemini などの AI にマクロスクリプト（CSV：全 **87 コマンド** ＝ GPIB 固有 27 コマンド ＋ 共通基盤 Core 60 コマンドを利用可能）を自動生成させるための専用指示書プロンプト、即実行可能なサンプル CSV、および各機種対応の Excel サンプルブック（`.xlsx`）が同梱されています。  
 独自の機器プロンプトやスクリプトを新規作成する方法については、 **[`Sample/指示書.txt`](./Sample/指示書.txt)** を参考にしてください。
 
@@ -428,6 +439,11 @@ GpibAddIn で実行される制御コマンドや機器定義は、独自の階�
 * **Rohde & Schwarz FSV**: **[`Sample/RS_FSV.csv`](./Sample/RS_FSV.csv)** ／ **[`Sample/RS_FSV.xlsx`](./Sample/RS_FSV.xlsx)** ／ **[`Sample/RS_FSV_prompt.md`](./Sample/RS_FSV_prompt.md)** （シグナル＆スペクトラムアナライザ）
 * **Tektronix TDS2000B/C**: **[`Sample/Tek_TDS2000.csv`](./Sample/Tek_TDS2000.csv)** ／ **[`Sample/Tek_TDS2000.xlsx`](./Sample/Tek_TDS2000.xlsx)** ／ **[`Sample/Tek_TDS2000_prompt.md`](./Sample/Tek_TDS2000_prompt.md)** （デジタルストレージオシロスコープ）
 * **YOKOGAWA WT310E**: **[`Sample/Yoko_WT310E.csv`](./Sample/Yoko_WT310E.csv)** ／ **[`Sample/Yoko_WT310E.xlsx`](./Sample/Yoko_WT310E.xlsx)** ／ **[`Sample/Yoko_WT310E_prompt.md`](./Sample/Yoko_WT310E_prompt.md)** （デジタルパワーメータ）
+* **次期改善機能体験サンプル（`G-1`〜`G-4`・全 4 セット ＋ オフライン模擬プロファイル XML）**:
+  * **プロファイル起動 DMM 測定 (`G-1`)**: **[`Sample/GPIB_ProfileLaunch_DMM_Sample.csv`](./Sample/GPIB_ProfileLaunch_DMM_Sample.csv)** ／ **[`Sample/GPIB_ProfileLaunch_DMM_Sample.xlsx`](./Sample/GPIB_ProfileLaunch_DMM_Sample.xlsx)** ／ **[`Sample/GPIB_ProfileLaunch_DMM_Sample_prompt.md`](./Sample/GPIB_ProfileLaunch_DMM_Sample_prompt.md)** ／ **[`Sample/ADCMT_7461A_Sim.xml`](./Sample/ADCMT_7461A_Sim.xml)**
+  * **オシロ波形取得 ＆ グラフ描画 (`G-2`)**: **[`Sample/GPIB_Oscillo_WaveformChart_Sample.csv`](./Sample/GPIB_Oscillo_WaveformChart_Sample.csv)** ／ **[`Sample/GPIB_Oscillo_WaveformChart_Sample.xlsx`](./Sample/GPIB_Oscillo_WaveformChart_Sample.xlsx)** ／ **[`Sample/GPIB_Oscillo_WaveformChart_Sample_prompt.md`](./Sample/GPIB_Oscillo_WaveformChart_Sample_prompt.md)**
+  * **電源＋DMM I-V 同期スイープ (`G-3`)**: **[`Sample/GPIB_PowerDmm_IVSweep_Sample.csv`](./Sample/GPIB_PowerDmm_IVSweep_Sample.csv)** ／ **[`Sample/GPIB_PowerDmm_IVSweep_Sample.xlsx`](./Sample/GPIB_PowerDmm_IVSweep_Sample.xlsx)** ／ **[`Sample/GPIB_PowerDmm_IVSweep_Sample_prompt.md`](./Sample/GPIB_PowerDmm_IVSweep_Sample_prompt.md)**
+  * **SRQ / STB タイミング計測 (`G-4`)**: **[`Sample/GPIB_SrqTiming_Profile_Sample.csv`](./Sample/GPIB_SrqTiming_Profile_Sample.csv)** ／ **[`Sample/GPIB_SrqTiming_Profile_Sample.xlsx`](./Sample/GPIB_SrqTiming_Profile_Sample.xlsx)** ／ **[`Sample/GPIB_SrqTiming_Profile_Sample_prompt.md`](./Sample/GPIB_SrqTiming_Profile_Sample_prompt.md)**
 * **共通基盤コマンドサンプル (`Sample/Core/`・CSV 6 ファイル)**:
   * **[`Sample/Core/Core_Array.csv`](./Sample/Core/Core_Array.csv)** ／ **[`Sample/Core/Core_Excel.csv`](./Sample/Core/Core_Excel.csv)** ／ **[`Sample/Core/Core_File.csv`](./Sample/Core/Core_File.csv)** ／ **[`Sample/Core/Core_Param.csv`](./Sample/Core/Core_Param.csv)** ／ **[`Sample/Core/Core_Sequence.csv`](./Sample/Core/Core_Sequence.csv)** ／ **[`Sample/Core/Core_Work.csv`](./Sample/Core/Core_Work.csv)**
   * ※ `Core_*.xlsx` は TermAddIn 専用のため、GpibAddIn には CSV サンプルのみ同梱されます。
@@ -534,6 +550,28 @@ GpibAddIn で実行される制御コマンドや機器定義は、独自の階�
 2. **ライセンスの有効化（アクティベーション）**:
    * ライセンスファイルを配置後、Excel を起動（または対象のワークブックを開き直す）すると、ライセンスが自動的に認識・認証されます。
    * 有効期限内であれば制限なくすべてのシーケンス機能をご利用いただけます。
+
+---
+
+## ❓ よくある質問（Q&A）
+
+### Q1. 繋いだ計測器の GPIB アドレス（PAD）が分かりません。
+**A.** メイン画面の **「GPIB バス自動スキャン」** を実行してください。アドレス `0`〜`30` を自動探索し、応答があった機器の `*IDN?`（メーカー名・型番）を一覧表示してくれるため、そのまま選択して接続できます。
+
+### Q2. GPIB インターフェースや計測器が手元になくても、測定シートの作成・テストができますか？
+**A.** はい。本体内蔵の **軽量オフライン模擬モード**（例：`--profile=ADCMT_7461A_Sim`）または公式ハイブリッド IVI VISA 仮想計測器エミュレータ **[VisaEmulator](https://github.com/Monaca-App/VisaEmulator)** を使えば、実機なしで `*IDN?` や測定値取得・バス制御（`REN` / `LLO` / `DCL` / `IFC` / `SRQ`）・I-V スイープ・波形取得の動作確認ができます。
+
+### Q3. SCPI コマンドが正しく通るか、Excel に書く前に試せますか？
+**A.** はい。メイン画面の **クイック SCPI 送信バー** にコマンド（例：`*IDN?`, `MEAS:VOLT:DC?`）を入れて実行すると、応答文字列と数値抽出プレビューを即座に確認でき、そのまま **「Excel シーケンス行コピー」** でシートへ貼り付けられます。
+
+### Q4. オシロスコープから取得したバイナリ波形（`#N...`）を Excel のグラフにできますか？
+**A.** はい。**波形・スイープデータ高速配列展開 ＆ グラフ自動描画（`GpibWaveformParser` / `GpibWaveformChartHelper`）** により、IEEE-488.2 バイナリブロック（固定長 `#<n><len>...`・不定長 `#0...`・Int8〜Float64・Big/Little Endian）および ASCII 波形を自動判別して Excel 2 次元配列へ高速展開し、折れ線／散布図グラフを自動描画できます。
+
+### Q5. 直流電源の電圧を 1V〜5V まで変えながら DMM で電流を測る I-V 特性シートを作りたいです。
+**A.** Excel リボンの **「同期スイープ（`Sync_Sweep_Wizard`）」** を使ってください。電源の PAD・開始／終了／ステップ電圧・電流制限と、DMM の PAD・測定モードを入力するだけで、2 行 1 組の掃引シーケンス・数式リンク付き I-V 結果表・散布図グラフを 1 クリックで自動生成します。
+
+### Q6. 測定コマンドの後の待ち時間（`Wait`）を何 ms にすればいいか分かりません。
+**A.** メイン画面上部の **「⏱ タイミング分析（`GpibSrqTimingAnalyzerForm`）」** を開いてください。`*OPC?`・`SRQ`・`SPL`・クエリ応答の実測時間履歴をタイムライン可視化し、平均・P95・最大値から **無駄がなく安全な推奨 `Wait(ms)` と推奨 Timeout(ms)** を自動提案します。
 
 ---
 

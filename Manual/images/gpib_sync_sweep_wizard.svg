@@ -1,0 +1,198 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <defs>
+    <style>
+      .title { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 15px; font-weight: bold; fill: #FFFFFF; }
+      .sub { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 11px; fill: #DBEAFE; }
+      .sec { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 12px; font-weight: bold; fill: #1E293B; }
+      .txt { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 11px; fill: #1E293B; }
+      .txt-sm { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 10px; fill: #475569; }
+      .txt-w { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 11px; font-weight: bold; fill: #FFFFFF; }
+      .badge { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 10.5px; font-weight: bold; }
+      .mono { font-family: "Consolas", "Courier New", monospace; font-size: 10px; fill: #0F172A; }
+    </style>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="960" height="640" fill="#F8FAFC"/>
+
+  <!-- 上部ヘッダーバナー -->
+  <rect x="20" y="14" width="920" height="52" rx="8" fill="#1E3A8A" filter="url(#shadow)"/>
+  <text x="38" y="38" class="title">複数計測器 同期スイープ測定ウィザード（GpibSyncSweepWizardForm）</text>
+  <text x="38" y="56" class="sub">Excel リボン [GPIB制御] → [同期スイープ] から起動し、直流電源の電圧掃引＋DMM 測定の I-V 特性シートを 1 クリック生成</text>
+
+  <!-- 左側：ウィザードダイアログ本体 (580px 幅相当) -->
+  <rect x="20" y="78" width="584" height="544" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+
+  <!-- ダイアログタイトルバー -->
+  <rect x="20" y="78" width="584" height="30" rx="10" fill="#E2E8F0"/>
+  <rect x="20" y="96" width="584" height="12" fill="#E2E8F0"/>
+  <circle cx="38" cy="93" r="4.5" fill="#EF4444"/>
+  <circle cx="53" cy="93" r="4.5" fill="#F59E0B"/>
+  <circle cx="68" cy="93" r="4.5" fill="#10B981"/>
+  <text x="86" y="97" class="sec" style="font-size:11.5px;">複数計測器 同期スイープ測定ウィザード（I-V 特性）</text>
+
+  <!-- ダイアログ内ヘッダバナー -->
+  <rect x="21" y="108" width="582" height="52" fill="#1E3A8A"/>
+  <text x="36" y="130" class="txt-w" style="font-size:13px;">複数計測器 同期スイープ測定ウィザード</text>
+  <text x="36" y="149" class="sub" style="font-size:10px;">直流電源の電圧掃引と DMM 測定を同期し、シーケンス＋結果表＋散布図を 1 クリック生成します。</text>
+
+  <!-- Group 1: 直流電源（スイープ側） -->
+  <rect x="34" y="172" width="556" height="132" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="44" y="164" width="166" height="16" fill="#FFFFFF"/>
+  <text x="48" y="176" class="sec" style="font-size:11px;">1. 直流電源（スイープ側）</text>
+
+  <!-- 行1 -->
+  <text x="46" y="205" class="txt-sm">GPIB ボード:</text>
+  <rect x="128" y="190" width="60" height="22" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="148" y="205" class="mono">0</text>
+  <text x="175" y="205" class="txt-sm">↕</text>
+
+  <text x="212" y="205" class="txt-sm">電源 PAD:</text>
+  <rect x="296" y="190" width="64" height="22" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="318" y="205" class="mono">5</text>
+  <text x="347" y="205" class="txt-sm">↕</text>
+
+  <text x="386" y="205" class="txt-sm">電流制限 (A):</text>
+  <rect x="478" y="190" width="76" height="22" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="492" y="205" class="mono">0.50</text>
+  <text x="541" y="205" class="txt-sm">↕</text>
+
+  <!-- 行2 -->
+  <text x="46" y="241" class="txt-sm">開始電圧 (V):</text>
+  <rect x="128" y="226" width="68" height="22" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="140" y="241" class="mono">1.00</text>
+  <text x="183" y="241" class="txt-sm">↕</text>
+
+  <text x="212" y="241" class="txt-sm">終了電圧 (V):</text>
+  <rect x="296" y="226" width="68" height="22" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="308" y="241" class="mono">5.00</text>
+  <text x="351" y="241" class="txt-sm">↕</text>
+
+  <text x="386" y="241" class="txt-sm">ステップ (V):</text>
+  <rect x="478" y="226" width="76" height="22" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="492" y="241" class="mono">0.50</text>
+  <text x="541" y="241" class="txt-sm">↕</text>
+
+  <!-- 行3 -->
+  <text x="46" y="277" class="txt-sm">安定待ち (ms):</text>
+  <rect x="128" y="262" width="68" height="22" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="142" y="277" class="mono">200</text>
+  <text x="183" y="277" class="txt-sm">↕</text>
+  <text x="212" y="277" class="txt-sm" style="fill:#64748B;">※昇順・降順両対応（最大 101 点まで自動展開）</text>
+
+  <!-- Group 2: DMM（測定側） -->
+  <rect x="34" y="316" width="556" height="68" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="44" y="308" width="224" height="16" fill="#FFFFFF"/>
+  <text x="48" y="320" class="sec" style="font-size:11px;">2. デジタルマルチメータ（DMM 測定側）</text>
+
+  <text x="46" y="355" class="txt-sm">DMM PAD:</text>
+  <rect x="114" y="340" width="56" height="22" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="132" y="355" class="mono">1</text>
+  <text x="157" y="355" class="txt-sm">↕</text>
+
+  <text x="184" y="355" class="txt-sm">測定項目:</text>
+  <rect x="242" y="340" width="154" height="22" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="250" y="355" class="txt-sm">直流電流 (DCI / A)     ▼</text>
+
+  <text x="410" y="355" class="txt-sm">Timeout(ms):</text>
+  <rect x="492" y="340" width="76" height="22" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="504" y="355" class="mono">5000</text>
+  <text x="555" y="355" class="txt-sm">↕</text>
+
+  <!-- Group 3: 生成プレビュー ＆ オプション -->
+  <rect x="34" y="396" width="556" height="172" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="44" y="388" width="184" height="16" fill="#FFFFFF"/>
+  <text x="48" y="400" class="sec" style="font-size:11px;">3. 生成プレビュー ＆ オプション</text>
+
+  <text x="46" y="422" class="txt-sm" style="fill:#0F172A;">☑ Start / Step 一括制御ブロックを配置</text>
+  <text x="284" y="422" class="txt-sm" style="fill:#0F172A;">☑ I-V 特性結果表 ＋ 散布図グラフを自動生成</text>
+
+  <text x="46" y="445" class="badge" fill="#1D4ED8">スイープ点数: 9 点 | 生成シーケンス: 全 23 ステップ | 電源 PAD=5 ⇔ DMM PAD=1 (直流電流 (DCI))</text>
+
+  <!-- プレビュー ListBox -->
+  <rect x="46" y="454" width="532" height="102" rx="4" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="54" y="471" class="mono">Step  1: PS(PAD=5) VOLT 1.00 V → Wait 200 ms → DMM(PAD=1) :READ?</text>
+  <text x="54" y="487" class="mono">Step  2: PS(PAD=5) VOLT 1.50 V → Wait 200 ms → DMM(PAD=1) :READ?</text>
+  <text x="54" y="503" class="mono">Step  3: PS(PAD=5) VOLT 2.00 V → Wait 200 ms → DMM(PAD=1) :READ?</text>
+  <text x="54" y="519" class="mono">Step  4: PS(PAD=5) VOLT 2.50 V → Wait 200 ms → DMM(PAD=1) :READ?</text>
+  <text x="54" y="535" class="mono">Step  5: PS(PAD=5) VOLT 3.00 V → Wait 200 ms → DMM(PAD=1) :READ?</text>
+  <text x="54" y="550" class="mono" style="fill:#64748B;">... (Step 9: VOLT 5.00 V まで計 9 点展開 ＋ 末尾に安全停止 OUTP OFF / Gpib_Close)</text>
+
+  <!-- 下部ボタンバー -->
+  <rect x="372" y="578" width="98" height="32" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="394" y="598" class="txt">キャンセル</text>
+  <rect x="478" y="578" width="112" height="32" rx="4" fill="#1976D2"/>
+  <text x="498" y="598" class="txt-w">シートを生成</text>
+
+  <!-- 右側：解説 ＆ 生成シート構成プレビュー -->
+  <!-- カード 1: 安全設計とバリデーション -->
+  <rect x="620" y="78" width="320" height="148" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4" filter="url(#shadow)"/>
+  <rect x="620" y="78" width="320" height="28" rx="8" fill="#DBEAFE"/>
+  <rect x="620" y="94" width="320" height="12" fill="#DBEAFE"/>
+  <text x="634" y="97" class="sec" style="fill:#1E40AF;">入力チェック ＆ 安全停止設計</text>
+  <text x="634" y="124" class="txt">・電源 PAD と DMM PAD の重複指定を自動防止</text>
+  <text x="634" y="144" class="txt">・DMM 測定項目は 3 種から選択可能:</text>
+  <text x="646" y="162" class="txt-sm">① 直流電流 (DCI / A)  :CONFigure:CURRent:DC AUTO</text>
+  <text x="646" y="178" class="txt-sm">② 直流電圧 (DCV / V)  :CONFigure:VOLTage:DC AUTO</text>
+  <text x="646" y="194" class="txt-sm">③ 2線式抵抗 (RES / Ω) :CONFigure:RESistance AUTO</text>
+  <text x="634" y="214" class="badge" fill="#15803D">✓ 掃引終了時に OUTP OFF ＋ Gpib_Close を自動挿入</text>
+
+  <!-- カード 2: アクティブシート自動生成レイアウト -->
+  <rect x="620" y="240" width="320" height="382" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+  <rect x="620" y="240" width="320" height="28" rx="8" fill="#E2E8F0"/>
+  <rect x="620" y="256" width="320" height="12" fill="#E2E8F0"/>
+  <text x="634" y="259" class="sec">生成される Excel シート構成イメージ</text>
+
+  <!-- シートミニモック -->
+  <rect x="634" y="280" width="292" height="20" rx="3" fill="#1E3A8A"/>
+  <text x="642" y="294" class="txt-w" style="font-size:9.5px;">Monaca GPIB 複数計測器 同期スイープ測定シート（I-V 特性評価）</text>
+
+  <!-- 左側 A列 シーケンス領域 -->
+  <rect x="634" y="306" width="152" height="164" rx="4" fill="#F8FAFC" stroke="#94A3B8"/>
+  <text x="642" y="322" class="badge" fill="#1E3A8A">左側（A 列起点）</text>
+  <rect x="642" y="328" width="136" height="20" rx="3" fill="#DCFCE7" stroke="#22C55E"/>
+  <text x="648" y="342" class="txt-sm" style="fill:#166534;">[Start] [Step] 開始=A8</text>
+  <text x="642" y="364" class="mono" style="font-size:9.2px;">1. Gpib_Open (Board=0)</text>
+  <text x="642" y="380" class="mono" style="font-size:9.2px;">2. PS 初期化＋OUTP ON</text>
+  <text x="642" y="396" class="mono" style="font-size:9.2px;">3. DMM 測定モード設定</text>
+  <text x="642" y="412" class="mono" style="font-size:9.2px; fill:#1D4ED8;">4. VOLT 1.00V → Wait</text>
+  <text x="642" y="428" class="mono" style="font-size:9.2px; fill:#1D4ED8;">5. DMM :READ? → Result</text>
+  <text x="642" y="444" class="mono" style="font-size:9.2px; fill:#64748B;">   ... (各電圧を反復展開)</text>
+  <text x="642" y="460" class="mono" style="font-size:9.2px; fill:#B91C1C;">終. OUTP OFF / Close</text>
+
+  <!-- 右側 J5:L... 結果表 -->
+  <rect x="794" y="306" width="132" height="164" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="802" y="322" class="badge" fill="#1E3A8A">右側（J5:L...）</text>
+  <rect x="800" y="328" width="120" height="18" fill="#DBEAFE"/>
+  <text x="804" y="341" class="txt-sm" style="font-size:9px; font-weight:bold;">Step | 電圧(V) | 測定値(A)</text>
+  <text x="806" y="358" class="mono" style="font-size:9px;"> 1  |  1.00  | =IF(...)</text>
+  <text x="806" y="374" class="mono" style="font-size:9px;"> 2  |  1.50  | =IF(...)</text>
+  <text x="806" y="390" class="mono" style="font-size:9px;"> 3  |  2.00  | =IF(...)</text>
+  <text x="806" y="406" class="mono" style="font-size:9px;"> ... |  ...   |   ...</text>
+  <text x="802" y="432" class="txt-sm" style="font-size:9px; fill:#15803D;">Result セルへ自動数式リンク</text>
+  <text x="802" y="447" class="mono" style="font-size:8.5px; fill:#475569;">=IF(ISNUMBER(D..),</text>
+  <text x="802" y="460" class="mono" style="font-size:8.5px; fill:#475569;">    D.., NA())</text>
+
+  <!-- 散布図ミニグラフ -->
+  <rect x="634" y="480" width="292" height="128" rx="4" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="646" y="497" class="badge" fill="#1E3A8A">自動生成 I-V 特性散布図グラフ（右側に自動配置）</text>
+  <line x1="666" y1="586" x2="906" y2="586" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="666" y1="510" x2="666" y2="586" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="666" y1="560" x2="906" y2="560" stroke="#E2E8F0" stroke-dasharray="3,2"/>
+  <line x1="666" y1="534" x2="906" y2="534" stroke="#E2E8F0" stroke-dasharray="3,2"/>
+  <polyline points="682,580 710,574 738,566 766,556 794,545 822,535 850,524 878,516" fill="none" stroke="#2563EB" stroke-width="2"/>
+  <circle cx="682" cy="580" r="3" fill="#1D4ED8"/>
+  <circle cx="710" cy="574" r="3" fill="#1D4ED8"/>
+  <circle cx="738" cy="566" r="3" fill="#1D4ED8"/>
+  <circle cx="766" cy="556" r="3" fill="#1D4ED8"/>
+  <circle cx="794" cy="545" r="3" fill="#1D4ED8"/>
+  <circle cx="822" cy="535" r="3" fill="#1D4ED8"/>
+  <circle cx="850" cy="524" r="3" fill="#1D4ED8"/>
+  <circle cx="878" cy="516" r="3" fill="#1D4ED8"/>
+  <text x="752" y="601" class="txt-sm" style="font-size:9px;">設定電圧 (V) →</text>
+  <text x="640" y="550" class="txt-sm" style="font-size:9px;">A</text>
+</svg>

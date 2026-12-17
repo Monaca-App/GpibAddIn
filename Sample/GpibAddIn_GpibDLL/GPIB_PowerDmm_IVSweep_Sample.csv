@@ -1,0 +1,63 @@
+; ==============================================================================
+; GPIB Macro Script: 直流電源＋DMM I-V 同期スイープ測定サンプル
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
+; 対象機器: 直流電源 (PAD=5) ＋ DMM (PAD=1) 複数計測器同期スイープ
+; 準拠マニュアル: Manual/Apr/GpibAddIn/マクロスクリプト取扱説明書.Md
+; ==============================================================================
+TITLE, "IV_SWEEP_PSU_DMM"
+,DEVICEBOARD, 0
+,DEVICEADDRESS1ST, 5
+,DEVICEADDRESS2ND, -1
+,DELIMITER, 1
+,EOI, true
+,SERIALSTATUS, 1, "未使用"
+,SERIALSTATUS, 2, "未使用"
+,SERIALSTATUS, 3, "エラーキューあり(EAV)"
+,SERIALSTATUS, 4, "クエスチョナブルサマリ(QUES)"
+,SERIALSTATUS, 5, "メッセージあり(MAV)"
+,SERIALSTATUS, 6, "標準イベントサマリ(ESB)"
+,SERIALSTATUS, 7, "サービスリクエスト(RQS/MSS)"
+,SERIALSTATUS, 8, "オペレーションサマリ(OPER)"
+
+; ==============================================================================
+; 同期スイープ初期化 (SWEEP_INIT)
+; ==============================================================================
+COMMAND, "SWEEP_INIT"
+,PARAM, "CURR_LIMIT", List, "電源電流制限(A)", "0.50", "0.10", "0.20", "1.00"
+
+,SEQUENCE, 10, Gpib_Open
+,SEQUENCE, 20, Gpib_Init
+,SEQUENCE, 30, Gpib_Send, "*RST;*CLS;CURR $CURR_LIMIT$;VOLT 0.00;OUTP ON"
+,SEQUENCE, 40, Exit
+
+; ==============================================================================
+; 同期スイープ 1 ポイント測定 (SWEEP_POINT)
+; ==============================================================================
+COMMAND, "SWEEP_POINT", "RESULT_DATA"
+,PARAM, "SET_VOLT", List, "印加電圧(V)", "1.0", "1.5", "2.0", "2.5", "3.0", "3.5", "4.0", "4.5", "5.0"
+,PARAM, "SETTLE_MS", List, "安定待ち時間(ms)", "200", "50", "100", "300", "500"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定電流結果(A)", ""
+,PARAM, "DEBUG_CURR", Text, "デバッグ模擬電流(A)", "+1.000000E-02"
+
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Gpib_Send, "VOLT $SET_VOLT$"
+,SEQUENCE, 30, Wait, $SETTLE_MS$
+,SEQUENCE, 40, Gpib_Send, ":READ?"
+,SEQUENCE, 50, Gpib_DebugData, "$DEBUG_CURR$"
+,SEQUENCE, 60, Gpib_Receive
+,SEQUENCE, 70, Gpib_Wait, "0", 5000
+,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 100, Jump, #DONE#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+,SEQUENCE, #DONE#, Time_Stamp, false
+,SEQUENCE, 120, Exit
+
+; ==============================================================================
+; 同期スイープ安全停止・切断 (SWEEP_STOP)
+; ==============================================================================
+COMMAND, "SWEEP_STOP"
+,SEQUENCE, 10, Gpib_Send, "OUTP OFF"
+,SEQUENCE, 20, Gpib_Close
+,SEQUENCE, 30, Exit

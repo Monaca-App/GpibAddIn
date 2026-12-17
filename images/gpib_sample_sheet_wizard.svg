@@ -1,0 +1,175 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <style>
+      .title { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 15px; font-weight: bold; fill: #FFFFFF; }
+      .sub { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 11px; fill: #DBEAFE; }
+      .sec { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 12px; font-weight: bold; fill: #1E293B; }
+      .txt { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 11px; fill: #1E293B; }
+      .txt-sm { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 10px; fill: #475569; }
+      .txt-w { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 11px; font-weight: bold; fill: #FFFFFF; }
+      .badge { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 10.5px; font-weight: bold; }
+      .mono { font-family: "Consolas", "Courier New", monospace; font-size: 10px; fill: #0F172A; }
+    </style>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="960" height="600" fill="#F8FAFC"/>
+
+  <!-- 上部ヘッダーバナー -->
+  <rect x="20" y="14" width="920" height="52" rx="8" fill="#1E3A8A" filter="url(#shadow)"/>
+  <text x="38" y="38" class="title">GPIB 計測サンプルシート自動生成ウィザード（SampleSheetWizardForm）</text>
+  <text x="38" y="56" class="sub">Excel リボン [GPIB制御] → [サンプルシート] から起動 — 機器カテゴリと PAD を選ぶだけで規約準拠シートを自動生成</text>
+
+  <!-- 左側：ウィザードダイアログ本体 (564px 幅) -->
+  <rect x="20" y="78" width="564" height="504" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+
+  <!-- タイトルバー -->
+  <rect x="20" y="78" width="564" height="30" rx="10" fill="#E2E8F0"/>
+  <rect x="20" y="96" width="564" height="12" fill="#E2E8F0"/>
+  <circle cx="38" cy="93" r="4.5" fill="#EF4444"/>
+  <circle cx="53" cy="93" r="4.5" fill="#F59E0B"/>
+  <circle cx="68" cy="93" r="4.5" fill="#10B981"/>
+  <text x="86" y="97" class="sec" style="font-size:11.5px;">GPIB 計測サンプルシート自動生成ウィザード</text>
+
+  <!-- バナー -->
+  <rect x="21" y="108" width="562" height="46" fill="#EFF6FF"/>
+  <text x="36" y="128" class="badge" style="font-size:10.8px; fill:#1E3A8A;">機器カテゴリとプライマリアドレスを選ぶだけで、接続 → *IDN? → 測定 → 切断の</text>
+  <text x="36" y="144" class="badge" style="font-size:10.8px; fill:#1E3A8A;">規約準拠 GPIB シーケンスシートをアクティブシートへ自動生成します。</text>
+
+  <!-- Group 1: 計測器・アドレス設定 -->
+  <rect x="34" y="166" width="536" height="166" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="44" y="158" width="150" height="16" fill="#FFFFFF"/>
+  <text x="48" y="170" class="sec" style="font-size:11px;">1. 計測器・アドレス設定</text>
+
+  <!-- 行0: 機器カテゴリ -->
+  <text x="48" y="199" class="txt-sm">機器カテゴリ:</text>
+  <rect x="154" y="184" width="400" height="24" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="164" y="200" class="txt">デジタルマルチメータ (DMM)                                                   ▼</text>
+
+  <!-- 行1: Board 番号 / プライマリ PAD -->
+  <text x="48" y="233" class="txt-sm">Board 番号:</text>
+  <rect x="154" y="218" width="142" height="24" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="166" y="234" class="mono">0</text>
+  <text x="282" y="234" class="txt-sm">↕</text>
+
+  <text x="312" y="233" class="txt-sm">プライマリ PAD:</text>
+  <rect x="416" y="218" width="138" height="24" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="428" y="234" class="mono">1</text>
+  <text x="540" y="234" class="txt-sm">↕</text>
+
+  <!-- 行2: 機器名称ラベル / タイムアウト -->
+  <text x="48" y="267" class="txt-sm">機器名称ラベル:</text>
+  <rect x="154" y="252" width="142" height="24" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="164" y="268" class="mono">ADCMT_7461A</text>
+
+  <text x="312" y="267" class="txt-sm">タイムアウト (ms):</text>
+  <rect x="416" y="252" width="138" height="24" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="428" y="268" class="mono">3000</text>
+  <text x="540" y="268" class="txt-sm">↕</text>
+
+  <!-- 行3: Start ボタン配置 / 対応 CSV -->
+  <text x="48" y="308" class="txt-sm" style="fill:#0F172A;">☑ 先頭に Start / Step 制御ブロックを配置する</text>
+  <text x="386" y="308" class="badge" fill="#1565C0">対応 CSV: ADCMT_7461A.csv</text>
+
+  <!-- Group 2: 自動生成される計測シーケンス（プレビュー） -->
+  <rect x="34" y="344" width="536" height="184" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <rect x="44" y="336" width="268" height="16" fill="#FFFFFF"/>
+  <text x="48" y="348" class="sec" style="font-size:11px;">2. 自動生成される計測シーケンス（プレビュー）</text>
+
+  <!-- ListView -->
+  <rect x="46" y="362" width="512" height="152" rx="3" fill="#FFFFFF" stroke="#94A3B8"/>
+  <rect x="47" y="363" width="510" height="22" fill="#E2E8F0"/>
+  <text x="54" y="378" class="badge" fill="#1E293B">No.</text>
+  <text x="86" y="378" class="badge" fill="#1E293B">Command</text>
+  <text x="196" y="378" class="badge" fill="#1E293B">送信コマンド / パラメータ</text>
+  <text x="404" y="378" class="badge" fill="#1E293B">用途</text>
+
+  <!-- Row 1 -->
+  <line x1="47" y1="385" x2="557" y2="385" stroke="#CBD5E1"/>
+  <text x="58" y="402" class="mono">1</text>
+  <text x="86" y="402" class="mono">Gpib_Open</text>
+  <text x="196" y="402" class="mono">0</text>
+  <text x="404" y="402" class="txt-sm">GPIB バス接続・初期化</text>
+
+  <!-- Row 2 -->
+  <line x1="47" y1="410" x2="557" y2="410" stroke="#E2E8F0"/>
+  <rect x="47" y="411" width="510" height="24" fill="#F8FAFC"/>
+  <text x="58" y="427" class="mono">2</text>
+  <text x="86" y="427" class="mono">Gpib_SendReceive</text>
+  <text x="196" y="427" class="mono">*IDN?, IDN_RES, 3000</text>
+  <text x="404" y="427" class="txt-sm">機器識別子 (*IDN?) を取得</text>
+
+  <!-- Row 3 -->
+  <line x1="47" y1="435" x2="557" y2="435" stroke="#E2E8F0"/>
+  <text x="58" y="452" class="mono">3</text>
+  <text x="86" y="452" class="mono">Gpib_Send</text>
+  <text x="196" y="452" class="mono">:CONFigure:VOLTage:DC AUTO</text>
+  <text x="404" y="452" class="txt-sm">直流電圧 (DCV) AUTO 設定</text>
+
+  <!-- Row 4 -->
+  <line x1="47" y1="460" x2="557" y2="460" stroke="#E2E8F0"/>
+  <rect x="47" y="461" width="510" height="24" fill="#EFF6FF"/>
+  <text x="58" y="477" class="mono">4</text>
+  <text x="86" y="477" class="mono" style="fill:#1D4ED8; font-weight:bold;">Gpib_SendReceive</text>
+  <text x="196" y="477" class="mono" style="fill:#1D4ED8;">MEAS:VOLT:DC?, MEAS_DCV, 3000</text>
+  <text x="404" y="477" class="txt-sm" style="fill:#1E3A8A;">直流電圧 (DCV) を測定</text>
+
+  <!-- Row 5 -->
+  <line x1="47" y1="485" x2="557" y2="485" stroke="#E2E8F0"/>
+  <text x="58" y="502" class="mono">5</text>
+  <text x="86" y="502" class="mono">Gpib_Close</text>
+  <text x="196" y="502" class="mono">0</text>
+  <text x="404" y="502" class="txt-sm">GPIB バス切断・解放</text>
+
+  <!-- 下部ボタン -->
+  <rect x="330" y="538" width="154" height="32" rx="4" fill="#1976D2"/>
+  <text x="342" y="558" class="txt-w">✨ アクティブシートへ生成</text>
+  <rect x="492" y="538" width="78" height="32" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="506" y="558" class="txt">キャンセル</text>
+
+  <!-- 右側：選択可能 3 カテゴリ仕様 ＆ 生成シート解説 -->
+  <rect x="602" y="78" width="338" height="278" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.4" filter="url(#shadow)"/>
+  <rect x="602" y="78" width="338" height="28" rx="8" fill="#DBEAFE"/>
+  <rect x="602" y="94" width="338" height="12" fill="#DBEAFE"/>
+  <text x="616" y="97" class="sec" style="fill:#1E40AF;">選択可能な 3 機器カテゴリ（自動連動プリセット）</text>
+
+  <!-- カテゴリ 1: DMM -->
+  <rect x="616" y="118" width="310" height="70" rx="6" fill="#EFF6FF" stroke="#60A5FA"/>
+  <text x="628" y="136" class="badge" fill="#1D4ED8">1. デジタルマルチメータ (DMM) — 全 5 ステップ</text>
+  <text x="628" y="154" class="txt-sm">既定 PAD=1 | ラベル: ADCMT_7461A | ADCMT_7461A.csv</text>
+  <text x="628" y="172" class="txt-sm">Open → *IDN? → DCV AUTO → MEAS:VOLT:DC? → Close</text>
+
+  <!-- カテゴリ 2: 直流電源 -->
+  <rect x="616" y="198" width="310" height="70" rx="6" fill="#F0FDF4" stroke="#4ADE80"/>
+  <text x="628" y="216" class="badge" fill="#15803D">2. 直流電源 (DC Power Supply) — 全 7 ステップ</text>
+  <text x="628" y="234" class="txt-sm">既定 PAD=5 | ラベル: KS_E3631A | KS_E3631A.csv</text>
+  <text x="628" y="252" class="txt-sm">Open → *IDN? → APPL → OUTP ON → 測定 → OUTP OFF → Close</text>
+
+  <!-- カテゴリ 3: オシロスコープ -->
+  <rect x="616" y="278" width="310" height="68" rx="6" fill="#FAF5FF" stroke="#C084FC"/>
+  <text x="628" y="296" class="badge" fill="#6B21A8">3. オシロスコープ (Oscilloscope) — 全 6 ステップ</text>
+  <text x="628" y="314" class="txt-sm">既定 PAD=1 | ラベル: TEK_TDS2000 | Tek_TDS2000.csv</text>
+  <text x="628" y="332" class="txt-sm">Open → *IDN? → HEADer OFF → CH1 PK2PK 取得 → Close</text>
+
+  <!-- 下部カード: 自動生成シートの即時実行フロー -->
+  <rect x="602" y="370" width="338" height="212" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" filter="url(#shadow)"/>
+  <rect x="602" y="370" width="338" height="28" rx="8" fill="#E2E8F0"/>
+  <rect x="602" y="386" width="338" height="12" fill="#E2E8F0"/>
+  <text x="616" y="389" class="sec">アクティブシートへ一括配置される構成</text>
+
+  <text x="616" y="420" class="badge" fill="#1E3A8A">① 1〜2 行目：タイトル ＆ 機器設定サマリヘッダ</text>
+  <text x="628" y="438" class="txt-sm">機器名称・GPIB アドレス・対応 CSV・タイムアウトを自動記載</text>
+
+  <text x="616" y="464" class="badge" fill="#15803D">② 5〜6 行目：Start / Step 一括制御ブロック</text>
+  <text x="628" y="482" class="txt-sm">開始位置セルへ先頭ステップ番地（A8）を自動設定</text>
+
+  <text x="616" y="508" class="badge" fill="#1E3A8A">③ 8 行目以降：規約準拠 2 行 1 組シーケンス行</text>
+  <text x="628" y="526" class="txt-sm">実行ボタン・Wait(ms)・Command・Result・パラメータ・説明列</text>
+
+  <rect x="616" y="540" width="310" height="30" rx="5" fill="#DCFCE7" stroke="#22C55E"/>
+  <text x="626" y="559" class="badge" fill="#166534">✓ 生成直後にブックキャッシュを自動無効化 → 即 [Start] 実行可</text>
+</svg>

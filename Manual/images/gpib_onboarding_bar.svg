@@ -1,0 +1,164 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+  <defs>
+    <style>
+      .title { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 15px; font-weight: bold; fill: #FFFFFF; }
+      .sub { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 11px; fill: #DBEAFE; }
+      .sec { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: bold; fill: #1E293B; }
+      .txt { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 11px; fill: #1E293B; }
+      .txt-sm { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 10px; fill: #475569; }
+      .txt-w { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 11px; font-weight: bold; fill: #FFFFFF; }
+      .badge { font-family: "Meiryo UI", "Yu Gothic UI", "Segoe UI", sans-serif; font-size: 10.5px; font-weight: bold; }
+      .mono { font-family: "Consolas", "Courier New", monospace; font-size: 10.5px; fill: #0F172A; }
+    </style>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowAmber" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto">
+      <polygon points="0 0, 8 3.5, 0 7" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="960" height="560" fill="#F8FAFC"/>
+
+  <!-- ヘッダーバナー -->
+  <rect x="20" y="14" width="920" height="52" rx="8" fill="#1E3A8A" filter="url(#shadow)"/>
+  <text x="38" y="38" class="title">GpibAddIn 初回 3 ステップガイドバー（「はじめてのガイド:」）操作と表示切替</text>
+  <text x="38" y="56" class="sub">起動直後にワンクリックで「バス自動スキャン → *IDN? 確認 → クイック測定＆Excel貼付」を完了・再表示導線も完全同期</text>
+
+  <!-- メインウィンドウ抜粋枠 -->
+  <rect x="20" y="78" width="920" height="316" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+
+  <!-- タイトルバー -->
+  <rect x="20" y="78" width="920" height="30" rx="10" fill="#E2E8F0"/>
+  <rect x="20" y="96" width="920" height="12" fill="#E2E8F0"/>
+  <circle cx="38" cy="93" r="4.5" fill="#EF4444"/>
+  <circle cx="53" cy="93" r="4.5" fill="#F59E0B"/>
+  <circle cx="68" cy="93" r="4.5" fill="#10B981"/>
+  <text x="86" y="97" class="sec" style="font-size:11.5px;">Monaca GPIB [オフライン模擬・未接続]</text>
+
+  <!-- メニューバー -->
+  <rect x="21" y="108" width="918" height="24" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="34" y="124" class="txt">ファイル(F)</text>
+  <text x="108" y="124" class="txt">通信ポート(C)</text>
+  <text x="196" y="124" class="txt">フォント(F)</text>
+  <text x="268" y="124" class="txt">環境設定...</text>
+  <text x="342" y="124" class="txt">時刻表示</text>
+  <rect x="404" y="110" width="66" height="20" rx="3" fill="#DBEAFE" stroke="#3B82F6"/>
+  <text x="412" y="124" class="txt" style="font-weight:bold; fill:#1D4ED8;">ヘルプ(H)</text>
+
+  <!-- 上部クイック操作バー -->
+  <rect x="21" y="132" width="918" height="38" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <rect x="32" y="138" width="84" height="26" rx="4" fill="#1976D2"/>
+  <text x="52" y="155" class="txt-w">▶ 接続</text>
+  <rect x="122" y="138" width="132" height="26" rx="4" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="131" y="155" class="badge" fill="#1E3A8A">🔍 バス自動スキャン</text>
+  <rect x="260" y="138" width="204" height="26" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="268" y="155" class="txt-sm">GPIB0::1 — ADCMT 7461A        ▼</text>
+  <rect x="556" y="138" width="134" height="26" rx="4" fill="#F3E8FF" stroke="#A855F7"/>
+  <text x="565" y="155" class="badge" fill="#6B21A8">🧪 オフライン模擬: ON</text>
+  <rect x="696" y="138" width="106" height="26" rx="4" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="704" y="155" class="badge" fill="#1E3A8A">⏱ タイミング分析</text>
+  <rect x="808" y="138" width="122" height="26" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="815" y="155" class="txt-sm">💾 ログ保存 / クリア ▼</text>
+
+  <!-- 初回 3 ステップガイドバー（強調表示） -->
+  <rect x="22" y="172" width="916" height="42" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="34" y="197" class="sec" style="font-size:11.5px; fill:#1E40AF;">はじめてのガイド:</text>
+
+  <!-- Step 1 (完了状態例) -->
+  <rect x="148" y="180" width="152" height="26" rx="4" fill="#DCFCE7" stroke="#22C55E" stroke-width="1.2"/>
+  <text x="158" y="197" class="badge" fill="#166534">✔ ① バス自動スキャン</text>
+  <text x="307" y="197" class="sec" style="fill:#94A3B8;">→</text>
+
+  <!-- Step 2 (未完了状態) -->
+  <rect x="326" y="180" width="114" height="26" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1"/>
+  <text x="336" y="197" class="badge" fill="#1E3A8A">② *IDN? 確認</text>
+  <text x="447" y="197" class="sec" style="fill:#94A3B8;">→</text>
+
+  <!-- Step 3 (未完了状態) -->
+  <rect x="466" y="180" width="184" height="26" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1"/>
+  <text x="476" y="197" class="badge" fill="#1E3A8A">③ クイック測定＆Excel貼付</text>
+
+  <!-- × 非表示ボタン -->
+  <rect x="854" y="180" width="74" height="26" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-dasharray="3,2"/>
+  <text x="865" y="197" class="txt-sm" style="font-weight:bold; fill:#64748B;">× 非表示</text>
+
+  <!-- 中略（クイック SCPI パネル・タブの簡易帯） -->
+  <rect x="21" y="216" width="918" height="26" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="34" y="233" class="txt-sm">… クイック SCPI 送信パネル（*IDN? / *RST / MEAS:VOLT:DC? / Query / Write / 📋 Excelシーケンス行をコピー）・機器タブ …</text>
+
+  <!-- 通信ログフィルタバー（ガイド非表示時の再表示導線） -->
+  <rect x="21" y="244" width="918" height="34" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="34" y="265" class="txt-sm" style="font-weight:bold;">通信ログフィルタ:</text>
+  <rect x="134" y="250" width="76" height="22" rx="3" fill="#E3F2FD" stroke="#1565C0"/>
+  <text x="143" y="265" class="badge" fill="#1565C0">[TX] 送信</text>
+  <rect x="216" y="250" width="76" height="22" rx="3" fill="#E8F5E9" stroke="#2E7D32"/>
+  <text x="225" y="265" class="badge" fill="#2E7D32">[RX] 受信</text>
+  <rect x="298" y="250" width="78" height="22" rx="3" fill="#FEF9C3" stroke="#A16207"/>
+  <text x="307" y="265" class="badge" fill="#A16207">[BUS/SRQ]</text>
+  <rect x="382" y="250" width="84" height="22" rx="3" fill="#FEE2E2" stroke="#C62828"/>
+  <text x="390" y="265" class="badge" fill="#C62828">[ERR] エラー</text>
+
+  <!-- 右端: ガイド表示リンク（非表示時のみ表示）＋ 件数 -->
+  <rect x="786" y="249" width="84" height="24" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="798" y="265" class="txt" style="fill:#1D4ED8; text-decoration:underline; font-weight:bold;">ガイド表示</text>
+  <text x="884" y="265" class="mono" style="fill:#64748B;">12 件</text>
+
+  <!-- ログ領域抜粋 -->
+  <rect x="21" y="278" width="918" height="114" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="34" y="299" class="mono" style="fill:#A16207;">10:15:01.102 [BUS/SRQ] バス自動スキャン完了: 3 台検出 (GPIB0::1 — ADCMT 7461A)</text>
+  <text x="34" y="319" class="mono" style="fill:#1565C0;">10:15:02.040 [TX] *IDN?</text>
+  <text x="34" y="339" class="mono" style="fill:#2E7D32;">10:15:02.058 [RX] ADCMT,7461A,12345678,A01</text>
+  <text x="34" y="359" class="mono" style="fill:#1565C0;">10:15:04.210 [TX] MEAS:VOLT:DC?</text>
+  <text x="34" y="379" class="mono" style="fill:#2E7D32;">10:15:04.234 [RX] +5.00124000E+00</text>
+
+  <!-- ヘルプ(H) ドロップダウン展開オーバーレイ -->
+  <rect x="404" y="132" width="194" height="84" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="430" y="151" class="txt">操作説明書(M)...</text>
+  <rect x="408" y="158" width="186" height="22" rx="3" fill="#DBEAFE"/>
+  <text x="415" y="173" class="txt" style="font-weight:bold; fill:#1D4ED8;">✔ 初回ガイドを表示(G)</text>
+  <line x1="412" y1="186" x2="590" y2="186" stroke="#CBD5E1"/>
+  <text x="430" y="205" class="txt">バージョン情報(A)...</text>
+
+  <!-- コールアウト注釈（右上：ヘルプメニュー切替、右下：ガイド表示リンク） -->
+  <rect x="614" y="288" width="312" height="94" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="626" y="307" class="sec" style="font-size:11px; fill:#B45309;">表示 / 非表示の 3 箇所完全同期と永続化</text>
+  <text x="626" y="325" class="txt-sm" style="fill:#78350F;">・非表示: 右端 [× 非表示] または ヘルプ(H) → チェックOFF</text>
+  <text x="626" y="342" class="txt-sm" style="fill:#78350F;">・再表示: ログバー右端 [ガイド表示] または ヘルプ(H) → チェックON</text>
+  <text x="626" y="359" class="txt-sm" style="fill:#78350F;">・3 ステップ全完了で自動折りたたみ（完了後も手動再表示可）</text>
+  <text x="626" y="375" class="txt-sm" style="fill:#78350F;">・Setting.xml（UX / GuideDismissed）へ自動保存</text>
+  <line x1="828" y1="288" x2="828" y2="275" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+  <!-- 下部 3 ステップ解説カード -->
+  <rect x="20" y="408" width="296" height="136" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="20" y="408" width="296" height="28" rx="8" fill="#DCFCE7"/>
+  <rect x="20" y="424" width="296" height="12" fill="#DCFCE7"/>
+  <text x="34" y="427" class="sec" style="fill:#166534;">ステップ 1：① バス自動スキャン</text>
+  <text x="34" y="454" class="txt">・GPIB アドレス 0〜30 を非同期自動探索し、</text>
+  <text x="44" y="472" class="txt">*IDN? 型番を検出機器一覧へ自動列挙</text>
+  <text x="34" y="492" class="txt">・オフライン模擬 ON 時も模擬機器を検出可能</text>
+  <text x="34" y="514" class="badge" fill="#15803D">完了条件: 1 台以上検出 → 緑色 ✔ 表示へ変化</text>
+
+  <rect x="332" y="408" width="296" height="136" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="332" y="408" width="296" height="28" rx="8" fill="#DBEAFE"/>
+  <rect x="332" y="424" width="296" height="12" fill="#DBEAFE"/>
+  <text x="346" y="427" class="sec" style="fill:#1E40AF;">ステップ 2：② *IDN? 確認</text>
+  <text x="346" y="454" class="txt">・ポート未接続時は自動で接続（オープン）</text>
+  <text x="346" y="472" class="txt">・クイック SCPI パネルから *IDN? クエリ送信</text>
+  <text x="346" y="492" class="txt">・メーカー名／型番の疎通応答を即時確認</text>
+  <text x="346" y="514" class="badge" fill="#1D4ED8">完了条件: *IDN? 成功 → 緑色 ✔ 表示へ変化</text>
+
+  <rect x="644" y="408" width="296" height="136" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="644" y="408" width="296" height="28" rx="8" fill="#DBEAFE"/>
+  <rect x="644" y="424" width="296" height="12" fill="#DBEAFE"/>
+  <text x="658" y="427" class="sec" style="fill:#1E40AF;">ステップ 3：③ クイック測定＆Excel貼付</text>
+  <text x="658" y="454" class="txt">・未接続時は自動接続し MEAS:VOLT:DC? 実行</text>
+  <text x="658" y="472" class="txt">・生応答＋数値抽出（単位 V 付）をプレビュー</text>
+  <text x="658" y="492" class="txt">・[📋 Excelシーケンス行をコピー] でも完了</text>
+  <text x="658" y="514" class="badge" fill="#1D4ED8">完了条件: MEAS: 成功 or 行コピー → 全完了</text>
+</svg>

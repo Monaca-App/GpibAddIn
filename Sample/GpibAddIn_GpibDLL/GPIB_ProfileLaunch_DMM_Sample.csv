@@ -1,0 +1,71 @@
+; ==============================================================================
+; GPIB Macro Script: プロファイル起動 (--profile=ADCMT_7461A_Sim) DMM 測定サンプル
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
+; 対象機器: ADCMT 7461A 6.5桁 デジタルマルチメータ (オフライン模擬対応)
+; 準拠マニュアル: Manual/Apr/GpibAddIn/マクロスクリプト取扱説明書.Md
+; ==============================================================================
+TITLE, "ADCMT_7461A"
+,DEVICEBOARD, 0
+,DEVICEADDRESS1ST, 1
+,DEVICEADDRESS2ND, -1
+,DELIMITER, 1
+,EOI, true
+,SERIALSTATUS, 1, "未使用"
+,SERIALSTATUS, 2, "未使用"
+,SERIALSTATUS, 3, "エラーキューあり(EAV)"
+,SERIALSTATUS, 4, "クエスチョナブルサマリ(QUES)"
+,SERIALSTATUS, 5, "メッセージあり(MAV)"
+,SERIALSTATUS, 6, "標準イベントサマリ(ESB)"
+,SERIALSTATUS, 7, "サービスリクエスト(RQS/MSS)"
+,SERIALSTATUS, 8, "オペレーションサマリ(OPER)"
+
+; ==============================================================================
+; 通信オープン・初期化 (INIT)
+; ==============================================================================
+COMMAND, "INIT"
+,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;:TRIGger:SOURce IMMediate", "*RST;*CLS;:TRIGger:SOURce IMMediate"
+,PARAM, "SEND_INIT", List, "初期化コマンド送信", "ON", "OFF"
+
+,SEQUENCE, 10, Gpib_Open
+,SEQUENCE, 20, Gpib_Init
+,SEQUENCE, 25, Judge, EQU, "$SEND_INIT$", "ON", #SKIP_INIT#
+,SEQUENCE, 30, Gpib_Send, "$INIT_CMD$"
+,SEQUENCE, #SKIP_INIT#, Exit
+
+; ==============================================================================
+; 直流電圧 (DCV) 測定コマンド (MEAS_DCV)
+; ==============================================================================
+COMMAND, "MEAS_DCV", "RESULT_DATA"
+,PARAM, "RANGE", List, "直流電圧レンジ(V)", "AUTO", "0.1", "1", "10", "100", "1000"
+,PARAM, "NPLC", List, "積分時間(PLC)", "1", "0.1", "10"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,PARAM, "DEBUG_VAL", Text, "デバッグ疑似データ", "+5.000123E+00"
+
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Gpib_Send, ":CONFigure:VOLTage:DC $RANGE$;:SENSe:VOLTage:DC:NPLC $NPLC$"
+,SEQUENCE, 30, Param_Set, "MEAS_DCV", "0", "LOOP_CNT"
+,SEQUENCE, #LOOP_START#, Gpib_Send, ":READ?"
+,SEQUENCE, 50, Gpib_DebugData, "$DEBUG_VAL$"
+,SEQUENCE, 60, Gpib_Receive
+,SEQUENCE, 70, Gpib_Wait, "0", 5000
+,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 100, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "MEAS_DCV", "LOOP_CNT", "1"
+,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 130, Wait, $INTERVAL$
+,SEQUENCE, 140, Jump, #LOOP_START#
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 160, Exit
+
+; ==============================================================================
+; 通信クローズ (CLOSE)
+; ==============================================================================
+COMMAND, "CLOSE"
+,SEQUENCE, 10, Gpib_Close
+,SEQUENCE, 20, Exit

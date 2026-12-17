@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="570" viewBox="0 0 980 570">
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="670" viewBox="0 0 1020 670">
   <defs>
     <filter id="winShadow" x="-3%" y="-3%" width="106%" height="108%">
       <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0F172A" flood-opacity="0.16" />
@@ -12,178 +12,218 @@
       .ui { font-family: 'Yu Gothic UI', 'Meiryo UI', 'Segoe UI', sans-serif; }
       .mono { font-family: 'Consolas', 'BIZ UDGothic', 'MS Gothic', monospace; }
       .grp-box { fill: #F8FAFC; stroke: #CBD5E1; stroke-width: 1.2; rx: 4; }
-      .grp-lbl { font-family: 'Yu Gothic UI', 'Meiryo UI', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1E293B; }
+      .grp-lbl { font-family: 'Yu Gothic UI', 'Meiryo UI', sans-serif; font-size: 10.5px; font-weight: 700; fill: #1E3A8A; }
       .input-box { fill: #FFFFFF; stroke: #94A3B8; stroke-width: 1; rx: 3; }
-      .ro-box { fill: #E2E8F0; stroke: #94A3B8; stroke-width: 1.1; rx: 2; }
       .btn-box { fill: #FFFFFF; stroke: #94A3B8; stroke-width: 1; rx: 4; }
       .btn-disabled { fill: #E2E8F0; stroke: #CBD5E1; stroke-width: 1; rx: 4; }
       .btn-pri { fill: #2563EB; stroke: #1D4ED8; stroke-width: 1; rx: 4; }
       .badge-circle { fill: #E8590C; stroke: #FFFFFF; stroke-width: 2; }
-      .badge-num { font-family: 'Segoe UI', 'Yu Gothic UI', sans-serif; font-size: 12.5px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; dominant-baseline: central; }
+      .badge-num { font-family: 'Segoe UI', 'Yu Gothic UI', sans-serif; font-size: 12px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; dominant-baseline: central; }
       .callout-box { fill: #FFFBEB; stroke: #F59E0B; stroke-width: 1.3; rx: 6; }
     </style>
   </defs>
 
   <!-- 背景 -->
-  <rect x="0" y="0" width="980" height="570" fill="#F8FAFC" rx="10" />
+  <rect x="0" y="0" width="1020" height="670" fill="#F8FAFC" rx="10" />
 
   <!-- ========================================================= -->
-  <!-- 左ウィンドウ: 第1タブ「GPIB設定」（UcGpibCommSettings）   -->
+  <!-- 左ウィンドウ: 第1タブ「GPIB設定」（上部バーなし・3タブ中心）-->
   <!-- ========================================================= -->
-  <g transform="translate(22, 22)" filter="url(#winShadow)">
-    <rect x="0" y="0" width="448" height="442" rx="6" fill="#F3F4F6" stroke="#94A3B8" stroke-width="1.4" />
-    <path d="M 0 6 Q 0 0 6 0 L 442 0 Q 448 0 448 6 L 448 30 L 0 30 Z" fill="url(#titleGrad)" />
-    <text x="14" y="20" class="ui" font-size="12.5" font-weight="700" fill="#FFFFFF">GPIB Properties</text>
-    <line x1="424" y1="10" x2="434" y2="20" stroke="#FFFFFF" stroke-width="1.6" />
-    <line x1="434" y1="10" x2="424" y2="20" stroke="#FFFFFF" stroke-width="1.6" />
+  <g transform="translate(20, 20)" filter="url(#winShadow)">
+    <rect x="0" y="0" width="530" height="546" rx="6" fill="#F3F4F6" stroke="#94A3B8" stroke-width="1.4" />
+    <!-- タイトルバー (固定サイズ 640x500 / ControlBox=false 閉じるボタンなし) -->
+    <path d="M 0 6 Q 0 0 6 0 L 524 0 Q 530 0 530 6 L 530 28 L 0 28 Z" fill="url(#titleGrad)" />
+    <text x="14" y="19" class="ui" font-size="12" font-weight="700" fill="#FFFFFF">GPIB Properties（固定サイズ・閉じるボタン非表示）</text>
 
-    <!-- タブヘッダ: [GPIB設定] アクティブ / [機器リスト] 非アクティブ -->
-    <path d="M 12 62 L 12 40 Q 12 36 16 36 L 106 36 Q 110 36 110 40 L 110 62 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" />
-    <text x="61" y="53" class="ui" font-size="11.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">GPIB設定</text>
-    <path d="M 112 62 L 112 42 Q 112 38 116 38 L 204 38 Q 208 38 208 42 L 208 62 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1" />
-    <text x="160" y="53" class="ui" font-size="11.5" fill="#475569" text-anchor="middle">機器リスト</text>
+    <!-- 3タブヘッダ (上部常駐パネルなし) -->
+    <path d="M 10 58 L 10 40 Q 10 36 14 36 L 98 36 Q 102 36 102 40 L 102 58 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1" />
+    <text x="56" y="51" class="ui" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">GPIB設定</text>
+    <path d="M 104 58 L 104 42 Q 104 38 108 38 L 188 38 Q 192 38 192 42 L 192 58 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1" />
+    <text x="148" y="51" class="ui" font-size="10.5" fill="#475569" text-anchor="middle">機器リスト</text>
+    <path d="M 194 58 L 194 42 Q 194 38 198 38 L 352 38 Q 356 38 356 42 L 356 58 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1" />
+    <text x="275" y="51" class="ui" font-size="10.2" fill="#475569" text-anchor="middle">プロファイル・バックエンド</text>
 
-    <!-- タブページ本体 -->
-    <rect x="12" y="61" width="424" height="330" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" />
-    <line x1="13" y1="61" x2="109" y2="61" stroke="#FFFFFF" stroke-width="2" />
+    <!-- タブ本体 -->
+    <rect x="10" y="57" width="510" height="420" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1" />
+    <line x1="11" y1="57" x2="101" y2="57" stroke="#FFFFFF" stroke-width="2" />
 
-    <!-- GroupBox: GPIB 通信パラメータ設定 -->
-    <rect x="24" y="76" width="400" height="266" class="grp-box" />
-    <rect x="34" y="68" width="164" height="16" fill="#FFFFFF" />
-    <text x="38" y="80" class="grp-lbl">GPIB 通信パラメータ設定</text>
+    <!-- Stage 1: 基本設定 (常時表示) -->
+    <rect x="20" y="72" width="490" height="172" class="grp-box" />
+    <rect x="28" y="65" width="210" height="14" fill="#FFFFFF" />
+    <text x="32" y="76" class="grp-lbl">基本設定</text>
 
-    <!-- Row 0: 機器選択 (ComboBox) -->
-    <text x="40" y="106" class="ui" font-size="11.5" fill="#1E293B">機器選択</text>
-    <rect x="136" y="90" width="270" height="23" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" rx="3" />
-    <text x="146" y="106" class="mono" font-size="11.5" font-weight="700" fill="#1E3A8A">HP_34401A_01</text>
-    <polygon points="390,99 398,99 394,105" fill="#1E40AF" />
+    <!-- Stage 1 左側入力 -->
+    <text x="30" y="99" class="ui" font-size="9.5" fill="#334155">設定対象機器:</text>
+    <rect x="116" y="86" width="194" height="20" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2" rx="3" />
+    <text x="123" y="99.5" class="mono" font-size="9.5" font-weight="700" fill="#1E3A8A">HP_34401A_01</text>
 
-    <!-- Row 1: ボード番号 (TextBox) -->
-    <text x="40" y="135" class="ui" font-size="11.5" fill="#1E293B">ボード番号</text>
-    <rect x="136" y="120" width="100" height="22" class="input-box" />
-    <text x="146" y="135" class="mono" font-size="11.5" fill="#0F172A">0</text>
+    <text x="30" y="127" class="ui" font-size="9.5" fill="#334155">バス自動スキャン:</text>
+    <rect x="116" y="114" width="64" height="20" rx="3" fill="#EFF6FF" stroke="#93C5FD" />
+    <text x="148" y="127.5" class="ui" font-size="9" font-weight="700" fill="#1E3A8A" text-anchor="middle">🔍 スキャン</text>
+    <rect x="184" y="114" width="126" height="20" class="input-box" />
+    <text x="190" y="127.5" class="mono" font-size="8.8" fill="#0F172A">GPIB0::22 — 34401A</text>
 
-    <!-- Row 2: 1次アドレス (TextBox) -->
-    <text x="40" y="164" class="ui" font-size="11.5" fill="#1E293B">1次アドレス</text>
-    <rect x="136" y="149" width="100" height="22" class="input-box" />
-    <text x="146" y="164" class="mono" font-size="11.5" font-weight="700" fill="#0F172A">22</text>
-    <text x="248" y="164" class="ui" font-size="10.5" fill="#64748B">(PAD: 0～30)</text>
+    <text x="30" y="155" class="ui" font-size="9.5" fill="#334155">機器プリセット:</text>
+    <rect x="116" y="142" width="194" height="20" class="input-box" />
+    <text x="123" y="155.5" class="ui" font-size="9.2" fill="#0F172A">DMM (デジタルマルチメータ)</text>
 
-    <!-- Row 3: 2次アドレス (TextBox) -->
-    <text x="40" y="193" class="ui" font-size="11.5" fill="#1E293B">2次アドレス</text>
-    <rect x="136" y="178" width="100" height="22" class="input-box" />
-    <text x="146" y="193" class="mono" font-size="11.5" fill="#0F172A">-1</text>
-    <text x="248" y="193" class="ui" font-size="10.5" fill="#64748B">(-1: 不使用 / 96～127)</text>
+    <text x="30" y="183" class="ui" font-size="9.5" fill="#334155">対応 CSV 定義:</text>
+    <rect x="116" y="170" width="122" height="20" class="input-box" />
+    <text x="122" y="183.5" class="mono" font-size="9" fill="#0F172A">HP_34401A.csv</text>
+    <rect x="242" y="170" width="68" height="20" rx="3" fill="#ECFDF5" stroke="#6EE7B7" />
+    <text x="276" y="183.5" class="ui" font-size="8.8" font-weight="700" fill="#065F46" text-anchor="middle">📂 CSV連動</text>
 
-    <!-- Row 4: デリミタ (TextBox ※コンボではない) -->
-    <text x="40" y="222" class="ui" font-size="11.5" fill="#1E293B">デリミタ</text>
-    <rect x="136" y="207" width="100" height="22" class="input-box" />
-    <text x="146" y="222" class="mono" font-size="11.5" fill="#0F172A">CRLF</text>
-    <text x="248" y="222" class="ui" font-size="10.5" fill="#64748B">(CRLF / CR / LF / None)</text>
+    <text x="30" y="211" class="ui" font-size="9.5" fill="#334155">タイムアウト (ms):</text>
+    <rect x="116" y="198" width="124" height="20" class="input-box" />
+    <text x="122" y="211.5" class="ui" font-size="9.2" fill="#0F172A">標準 (3000 ms)</text>
+    <rect x="244" y="198" width="66" height="20" class="input-box" />
+    <text x="252" y="211.5" class="mono" font-size="9.5" font-weight="700" fill="#0F172A">3000</text>
 
-    <!-- Row 5: 機器 ID (読み取り専用 3D 凹みラベル: ドライバ機器識別番号) -->
-    <text x="40" y="251" class="ui" font-size="11.5" fill="#1E293B">機器 ID</text>
-    <rect x="136" y="236" width="100" height="22" class="ro-box" />
-    <text x="146" y="251" class="mono" font-size="11.5" fill="#334155">0</text>
-    <text x="248" y="251" class="ui" font-size="10.5" fill="#64748B">(ドライバ識別番号 / 既定 -1)</text>
+    <!-- Stage 1 右側: ワンクリック疎通テスト -->
+    <rect x="320" y="86" width="180" height="146" rx="4" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="330" y="102" class="ui" font-size="9.5" font-weight="700" fill="#1E3A8A">保存前ワンクリック疎通テスト</text>
+    <rect x="330" y="110" width="82" height="22" rx="3" fill="#1976D2" />
+    <text x="371" y="124.5" class="ui" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">▶ *IDN? 確認</text>
+    <rect x="416" y="110" width="74" height="22" rx="3" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="453" y="124.5" class="ui" font-size="8.8" fill="#334155" text-anchor="middle">↺ *RST 送信</text>
+    <rect x="330" y="138" width="160" height="84" rx="3" fill="#F8FAFC" stroke="#E2E8F0" />
+    <text x="336" y="155" class="mono" font-size="8.5" fill="#15803D" font-weight="700">OK (38 ms)</text>
+    <text x="336" y="172" class="mono" font-size="8.2" fill="#334155">HEWLETT-PACKARD,</text>
+    <text x="336" y="187" class="mono" font-size="8.2" fill="#334155">34401A,0,11-5-2</text>
+    <text x="336" y="207" class="ui" font-size="8" fill="#64748B">保存前に疎通を確認できます</text>
 
-    <!-- Row 6: タイムアウト (ms) (TextBox) -->
-    <text x="40" y="280" class="ui" font-size="11.5" fill="#1E293B">タイムアウト (ms)</text>
-    <rect x="136" y="265" width="100" height="22" class="input-box" />
-    <text x="146" y="280" class="mono" font-size="11.5" fill="#0F172A">10000</text>
+    <!-- Stage 2: 折りたたみヘッダ + 展開プレビュー -->
+    <rect x="20" y="256" width="490" height="26" rx="3" fill="#F1F5F9" stroke="#CBD5E1" />
+    <text x="28" y="273" class="ui" font-size="9.5" font-weight="700" fill="#1E293B">▼ 詳細設定（既定折りたたみ・既定値から 0 件変更）</text>
+    <rect x="380" y="259" width="124" height="20" rx="3" fill="#FFFFFF" stroke="#FBBF24" />
+    <text x="442" y="272.5" class="ui" font-size="8.5" font-weight="700" fill="#B45309" text-anchor="middle">↺ 標準デフォルトへ戻す</text>
 
-    <!-- Row 7: EOI 有効 チェックボックス (タイムアウトの下の独立行) -->
-    <rect x="136" y="299" width="15" height="15" rx="2" fill="#2563EB" />
-    <path d="M 139 307 L 142 310 L 148 302" fill="none" stroke="#FFFFFF" stroke-width="1.8" />
-    <text x="158" y="311" class="ui" font-size="11.5" font-weight="700" fill="#1E293B">EOI 有効</text>
+    <rect x="20" y="282" width="490" height="150" fill="#FFFFFF" stroke="#CBD5E1" />
+    <g class="ui" font-size="9" fill="#334155">
+      <text x="30" y="304">Board 番号:</text>
+      <rect x="116" y="292" width="90" height="18" class="input-box" />
+      <text x="122" y="304.5" class="mono" font-size="9" fill="#0F172A">0</text>
+      <text x="256" y="304">機器 ID (内部):</text>
+      <rect x="358" y="292" width="138" height="18" fill="#E2E8F0" stroke="#94A3B8" rx="2" />
+      <text x="364" y="304.5" class="mono" font-size="9" fill="#334155">-1</text>
 
-    <!-- ② パラメータ反映（登録情報更新ボタン） -->
-    <rect x="292" y="350" width="132" height="29" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" rx="4" />
-    <text x="358" y="369" class="ui" font-size="11.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">パラメータ反映</text>
+      <text x="30" y="330">PAD (1次 0〜30):</text>
+      <rect x="116" y="318" width="90" height="18" class="input-box" />
+      <text x="122" y="330.5" class="mono" font-size="9" font-weight="700" fill="#0F172A">22</text>
+      <text x="256" y="330">SAD (2次 0=なし):</text>
+      <rect x="358" y="318" width="138" height="18" class="input-box" />
+      <text x="364" y="330.5" class="mono" font-size="9" font-weight="700" fill="#0F172A">0</text>
 
-    <!-- 下部右寄せ OK / キャンセル (キャンセルは無効グレーアウト) -->
-    <rect x="242" y="401" width="92" height="30" class="btn-pri" />
-    <text x="288" y="420" class="ui" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">OK</text>
-    <rect x="344" y="401" width="92" height="30" class="btn-disabled" />
-    <text x="390" y="420" class="ui" font-size="12" font-weight="600" fill="#94A3B8" text-anchor="middle">キャンセル</text>
+      <text x="30" y="356">EOI 制御:</text>
+      <text x="116" y="356" font-weight="700" fill="#1D4ED8">☑ EOI 有効 (既定 ON)</text>
+      <text x="256" y="356">EOS 終端文字:</text>
+      <rect x="358" y="344" width="138" height="18" class="input-box" />
+      <text x="364" y="356.5" class="mono" font-size="8.8" font-weight="700" fill="#0F172A">LF (0x0A・既定)</text>
+
+      <text x="30" y="382">接続時バス制御:</text>
+      <text x="116" y="382" fill="#1E293B">☑ REN(ON)   ☐ IFC(OFF)   ☐ SDC(OFF)</text>
+
+      <text x="30" y="408">バッファ/SRQ/D-3:</text>
+      <text x="116" y="408" fill="#475569">受信 65536 B / SRQ 100 ms / リトライ 0 / 引数優先: Excel・CSV優先</text>
+    </g>
+
+    <!-- ② この機器へ反映 ボタン -->
+    <rect x="370" y="441" width="140" height="27" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" rx="4" />
+    <text x="440" y="458.5" class="ui" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">この機器へ反映</text>
+
+    <!-- 下部 OK / キャンセル -->
+    <rect x="328" y="485" width="90" height="27" class="btn-pri" />
+    <text x="373" y="502" class="ui" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">OK</text>
+    <rect x="428" y="485" width="90" height="27" class="btn-disabled" />
+    <text x="473" y="502" class="ui" font-size="11" fill="#94A3B8" text-anchor="middle">キャンセル</text>
+
+    <!-- 最下部ステータスバー -->
+    <rect x="1" y="520" width="528" height="25" rx="3" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="12" y="536.5" class="ui" font-size="9.5" font-weight="700" fill="#2E7D32">変更なし</text>
+    <line x1="94" y1="523" x2="94" y2="542" stroke="#CBD5E1" />
+    <text x="104" y="536.5" class="ui" font-size="9.5" fill="#1E3A8A">詳細設定変更: 0 件</text>
+    <line x1="224" y1="523" x2="224" y2="542" stroke="#CBD5E1" />
+    <text x="518" y="536.5" class="ui" font-size="9.5" fill="#334155" text-anchor="end">スロット: P1 | バックエンド: VISA</text>
   </g>
 
   <!-- ========================================================= -->
-  <!-- 右ウィンドウ: 第2タブ「機器リスト」（UcGpibDeviceList）   -->
+  <!-- 右ウィンドウ: 第2タブ「機器リスト」＋第3タブ収録案内       -->
   <!-- ========================================================= -->
-  <g transform="translate(510, 22)" filter="url(#winShadow)">
-    <rect x="0" y="0" width="448" height="442" rx="6" fill="#F3F4F6" stroke="#94A3B8" stroke-width="1.4" />
-    <path d="M 0 6 Q 0 0 6 0 L 442 0 Q 448 0 448 6 L 448 30 L 0 30 Z" fill="url(#titleGrad)" />
-    <text x="14" y="20" class="ui" font-size="12.5" font-weight="700" fill="#FFFFFF">GPIB Properties</text>
-    <line x1="424" y1="10" x2="434" y2="20" stroke="#FFFFFF" stroke-width="1.6" />
-    <line x1="434" y1="10" x2="424" y2="20" stroke="#FFFFFF" stroke-width="1.6" />
+  <g transform="translate(570, 20)" filter="url(#winShadow)">
+    <rect x="0" y="0" width="430" height="546" rx="6" fill="#F3F4F6" stroke="#94A3B8" stroke-width="1.4" />
+    <path d="M 0 6 Q 0 0 6 0 L 424 0 Q 430 0 430 6 L 430 28 L 0 28 Z" fill="url(#titleGrad)" />
+    <text x="14" y="19" class="ui" font-size="12" font-weight="700" fill="#FFFFFF">GPIB Properties</text>
 
-    <!-- タブヘッダ: [GPIB設定] 非アクティブ / [機器リスト] アクティブ -->
-    <path d="M 12 62 L 12 42 Q 12 38 16 38 L 106 38 Q 110 38 110 42 L 110 62 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1" />
-    <text x="61" y="53" class="ui" font-size="11.5" fill="#475569" text-anchor="middle">GPIB設定</text>
-    <path d="M 112 62 L 112 40 Q 112 36 116 36 L 204 36 Q 208 36 208 40 L 208 62 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" />
-    <text x="160" y="53" class="ui" font-size="11.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">機器リスト</text>
+    <!-- 3タブヘッダ -->
+    <path d="M 10 58 L 10 42 Q 10 38 14 38 L 94 38 Q 98 38 98 42 L 98 58 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1" />
+    <text x="54" y="51" class="ui" font-size="10.2" fill="#475569" text-anchor="middle">GPIB設定</text>
+    <path d="M 100 58 L 100 40 Q 100 36 104 36 L 184 36 Q 188 36 188 40 L 188 58 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1" />
+    <text x="144" y="51" class="ui" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">機器リスト</text>
+    <path d="M 190 58 L 190 42 Q 190 38 194 38 L 348 38 Q 352 38 352 42 L 352 58 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1" />
+    <text x="271" y="51" class="ui" font-size="10" fill="#475569" text-anchor="middle">プロファイル・バックエンド</text>
 
-    <!-- タブページ本体 -->
-    <rect x="12" y="61" width="424" height="330" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" />
-    <line x1="113" y1="61" x2="207" y2="61" stroke="#FFFFFF" stroke-width="2" />
+    <!-- タブ本体 -->
+    <rect x="10" y="57" width="410" height="420" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1" />
+    <line x1="101" y1="57" x2="187" y2="57" stroke="#FFFFFF" stroke-width="2" />
 
-    <!-- GroupBox: コマンドセット -->
-    <rect x="24" y="76" width="400" height="266" class="grp-box" />
-    <rect x="34" y="68" width="96" height="16" fill="#FFFFFF" />
-    <text x="38" y="80" class="grp-lbl">コマンドセット</text>
+    <!-- ③ 機器リスト本体 -->
+    <rect x="20" y="72" width="390" height="252" class="grp-box" />
+    <rect x="28" y="64" width="90" height="15" fill="#FFFFFF" />
+    <text x="32" y="76" class="grp-lbl">コマンドセット</text>
 
-    <!-- 上段: 選択中デバイス (有効化機器リスト) -->
-    <text x="38" y="99" class="ui" font-size="11" font-weight="600" fill="#334155">選択中デバイス（現在制御対象として有効な機器）</text>
-    <rect x="38" y="105" width="372" height="68" class="input-box" />
-    <rect x="39" y="106" width="370" height="21" fill="#DBEAFE" />
-    <text x="46" y="121" class="mono" font-size="11.5" font-weight="700" fill="#1E3A8A">HP_34401A_01  (アドレス 22)</text>
-    <text x="46" y="141" class="mono" font-size="11.5" fill="#0F172A">HP_34401A_02  (同型2台目: 自動連番付与)</text>
-    <text x="46" y="161" class="mono" font-size="11.5" fill="#0F172A">E3631A_01     (直流安定化電源)</text>
-
-    <!-- 中央移動ボタン [↑] [↓] -->
-    <rect x="168" y="180" width="48" height="24" class="btn-box" />
-    <text x="192" y="196" class="ui" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">↑</text>
-    <rect x="232" y="180" width="48" height="24" class="btn-box" />
-    <text x="256" y="196" class="ui" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">↓</text>
-
-    <!-- 下段: 予備デバイス (控え機器リスト) -->
-    <text x="38" y="220" class="ui" font-size="11" font-weight="600" fill="#334155">予備デバイス（登録済み控え機器）</text>
-    <rect x="38" y="226" width="372" height="104" class="input-box" />
-    <text x="46" y="244" class="mono" font-size="11.5" fill="#475569">DSOX_2024A_01</text>
-    <text x="46" y="264" class="mono" font-size="11.5" fill="#475569">E4980A_LCR_01</text>
+    <text x="34" y="96" class="ui" font-size="10" font-weight="700" fill="#334155">選択中デバイス（1 段階登録：現在制御対象として有効な機器）</text>
+    <rect x="34" y="104" width="362" height="178" class="input-box" />
+    <rect x="35" y="105" width="360" height="20" fill="#DBEAFE" />
+    <text x="42" y="119" class="mono" font-size="10" font-weight="700" fill="#1E3A8A">HP_34401A_01  (PAD 22 / 3000 ms)</text>
+    <text x="42" y="141" class="mono" font-size="10" fill="#0F172A">HP_34401A_02  (同型2台目: 自動連番)</text>
+    <text x="42" y="163" class="mono" font-size="10" fill="#0F172A">E3631A_01     (直流安定化電源)</text>
+    <text x="42" y="185" class="mono" font-size="10" fill="#0F172A">DSOX_2024A_01 (オシロスコープ)</text>
 
     <!-- ④ コマンド追加 / コマンド削除 -->
-    <rect x="74" y="350" width="132" height="29" class="btn-box" />
-    <text x="140" y="369" class="ui" font-size="11.5" font-weight="600" fill="#1E293B" text-anchor="middle">コマンド追加</text>
-    <rect x="242" y="350" width="132" height="29" class="btn-box" />
-    <text x="308" y="369" class="ui" font-size="11.5" font-weight="600" fill="#B91C1C" text-anchor="middle">コマンド削除</text>
+    <rect x="66" y="292" width="130" height="25" class="btn-box" />
+    <text x="131" y="309" class="ui" font-size="10.2" font-weight="700" fill="#1E293B" text-anchor="middle">コマンド追加</text>
+    <rect x="230" y="292" width="130" height="25" class="btn-box" />
+    <text x="295" y="309" class="ui" font-size="10.2" font-weight="700" fill="#B91C1C" text-anchor="middle">コマンド削除</text>
 
-    <!-- 下部右寄せ OK / キャンセル (キャンセルは無効グレーアウト) -->
-    <rect x="242" y="401" width="92" height="30" class="btn-pri" />
-    <text x="288" y="420" class="ui" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">OK</text>
-    <rect x="344" y="401" width="92" height="30" class="btn-disabled" />
-    <text x="390" y="420" class="ui" font-size="12" font-weight="600" fill="#94A3B8" text-anchor="middle">キャンセル</text>
+    <!-- 第3タブ「プロファイル・バックエンド」収容内容プレビュー -->
+    <rect x="20" y="336" width="390" height="130" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2" />
+    <text x="30" y="355" class="ui" font-size="10" font-weight="700" fill="#1E3A8A">第 3 タブ「プロファイル・バックエンド」収録項目</text>
+    <text x="30" y="376" class="ui" font-size="9.5" fill="#1E293B">・対象スロット (P1〜P10) ＋ プロファイル XML (📂 読込 / 💾 XML保存)</text>
+    <text x="30" y="396" class="ui" font-size="9.5" fill="#1E293B">・通信バックエンド排他選択（メイン画面「設定(S)」と連動）:</text>
+    <text x="42" y="415" class="ui" font-size="9.3" font-weight="700" fill="#1D4ED8">◉ VISA (推奨・既定) — visa64.dll / visa32.dll</text>
+    <text x="42" y="433" class="ui" font-size="9.3" fill="#334155">○ ベンダDLL (CONTEC / Interface)</text>
+    <text x="42" y="451" class="ui" font-size="9.3" font-weight="700" fill="#6B21A8">○ オフライン模擬（実機なし検証）</text>
+
+    <!-- 下部 OK / キャンセル -->
+    <rect x="228" y="485" width="90" height="27" class="btn-pri" />
+    <text x="273" y="502" class="ui" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">OK</text>
+    <rect x="328" y="485" width="90" height="27" class="btn-disabled" />
+    <text x="373" y="502" class="ui" font-size="11" fill="#94A3B8" text-anchor="middle">キャンセル</text>
+
+    <!-- 最下部ステータスバー -->
+    <rect x="1" y="520" width="428" height="25" rx="3" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="12" y="536.5" class="ui" font-size="9.5" font-weight="700" fill="#2E7D32">変更なし</text>
+    <text x="418" y="536.5" class="ui" font-size="9.5" fill="#334155" text-anchor="end">スロット: P1 | バックエンド: VISA</text>
   </g>
 
   <!-- 下部解説ボックス -->
-  <rect x="22" y="476" width="936" height="80" class="callout-box" />
-  <text x="40" y="498" class="ui" font-size="11.5" font-weight="700" fill="#92400E">① 「GPIB設定」タブ ➔ ② 「パラメータ反映」で機器別アドレス更新 ／ ③ 「機器リスト」タブ ➔ ④ 「コマンド追加」で機器 CSV 登録</text>
-  <text x="40" y="518" class="ui" font-size="11" fill="#451A03">・同じ CSV を複数回「コマンド追加」すると _01, _02... と自動連番が付与され、同型計測器の複数台同時制御が簡単に行えます。</text>
-  <text x="40" y="538" class="ui" font-size="11" fill="#451A03">・アドレスやデリミタを編集した後は、まず ②「パラメータ反映」を押して個別 XML へ即時保存し、最後に「OK」で設定を確定します。</text>
+  <rect x="20" y="578" width="980" height="76" class="callout-box" />
+  <text x="36" y="598" class="ui" font-size="11" font-weight="700" fill="#92400E">① 「GPIB設定」タブ（基本設定 ＋ 詳細設定）➔ ② 「この機器へ反映」 ／ ③ 「機器リスト」タブ ➔ ④ 「コマンド追加」 ／ 「プロファイル・バックエンド」タブ</text>
+  <text x="36" y="618" class="ui" font-size="10.3" fill="#451A03">・上部常駐パネルを撤去した完全タブ中心（3 タブ）・固定サイズ（640×500）・右上閉じるボタン非表示のシンプル構成です。</text>
+  <text x="36" y="636" class="ui" font-size="10.3" fill="#451A03">・スロット (P1〜P10)・プロファイル XML・通信バックエンド（VISA / ベンダDLL (CONTEC / Interface) / オフライン模擬）は第 3 タブへ整理されています。</text>
 
   <!-- 番号バッジ -->
   <g>
-    <circle cx="42" cy="66" r="11" class="badge-circle" />
-    <text x="42" y="66" class="badge-num">1</text>
+    <circle cx="36" cy="64" r="10.5" class="badge-circle" />
+    <text x="36" y="64" class="badge-num">1</text>
 
-    <circle cx="306" cy="386" r="11" class="badge-circle" />
-    <text x="306" y="386" class="badge-num">2</text>
+    <circle cx="390" cy="474" r="10.5" class="badge-circle" />
+    <text x="390" y="474" class="badge-num">2</text>
 
-    <circle cx="628" cy="66" r="11" class="badge-circle" />
-    <text x="628" y="66" class="badge-num">3</text>
+    <circle cx="678" cy="64" r="10.5" class="badge-circle" />
+    <text x="678" y="64" class="badge-num">3</text>
 
-    <circle cx="576" cy="386" r="11" class="badge-circle" />
-    <text x="576" y="386" class="badge-num">4</text>
+    <circle cx="636" cy="324" r="10.5" class="badge-circle" />
+    <text x="636" y="324" class="badge-num">4</text>
   </g>
 </svg>

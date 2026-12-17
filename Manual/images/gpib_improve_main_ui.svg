@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 690" width="1120" height="690">
+  <defs>
+    <style>
+      .title { font-family: "Meiryo UI", "Yu Gothic UI", sans-serif; font-size: 16px; font-weight: bold; fill: #0F172A; }
+      .sub { font-family: "Meiryo UI", "Yu Gothic UI", sans-serif; font-size: 12px; fill: #475569; }
+      .sec { font-family: "Meiryo UI", "Yu Gothic UI", sans-serif; font-size: 13px; font-weight: bold; fill: #1E293B; }
+      .txt { font-family: "Meiryo UI", "Yu Gothic UI", sans-serif; font-size: 11.5px; fill: #1E293B; }
+      .txt-sm { font-family: "Meiryo UI", "Yu Gothic UI", sans-serif; font-size: 10.5px; fill: #475569; }
+      .txt-w { font-family: "Meiryo UI", "Yu Gothic UI", sans-serif; font-size: 11.5px; font-weight: bold; fill: #FFFFFF; }
+      .mono { font-family: "Consolas", "Courier New", monospace; font-size: 11.5px; fill: #0F172A; }
+      .badge { font-family: "Meiryo UI", "Yu Gothic UI", sans-serif; font-size: 10.5px; font-weight: bold; }
+    </style>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1120" height="690" fill="#F8FAFC"/>
+
+  <!-- ヘッダー -->
+  <rect x="20" y="16" width="1080" height="52" rx="8" fill="#1E3A8A" filter="url(#shadow)"/>
+  <text x="38" y="40" class="txt-w" style="font-size:15px;">GpibAddIn メイン画面（GpibMainForm）改善案 — バス自動スキャン・1クリック *IDN?・色分け通信ログ</text>
+  <text x="38" y="58" class="txt-w" style="font-size:11px; fill:#DBEAFE; font-weight:normal;">アドレス手入力や接続・切断ボタン重複（D-1）を解消し、実機なしでも試せるオフライン模擬切替（D-5）を統合</text>
+
+  <!-- メインウィンドウ枠 -->
+  <rect x="20" y="82" width="1080" height="588" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#shadow)"/>
+
+  <!-- ウィンドウタイトルバー -->
+  <rect x="20" y="82" width="1080" height="32" rx="10" fill="#E2E8F0"/>
+  <rect x="20" y="102" width="1080" height="12" fill="#E2E8F0"/>
+  <circle cx="38" cy="98" r="5" fill="#EF4444"/>
+  <circle cx="54" cy="98" r="5" fill="#F59E0B"/>
+  <circle cx="70" cy="98" r="5" fill="#10B981"/>
+  <text x="88" y="102" class="sec" style="font-size:12px;">Monaca GPIB — P1 [ADCMT 7461A / GPIB0::1::INSTR]</text>
+  <rect x="935" y="88" width="150" height="20" rx="10" fill="#DCFCE7" stroke="#22C55E"/>
+  <text x="952" y="102" class="badge" fill="#15803D">● 接続中 (実機 / VISA)</text>
+
+  <!-- 上部ツールバー（重複解消 D-1 / D-4 / D-5 / G-4） -->
+  <rect x="34" y="124" width="1052" height="46" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <!-- 接続トグル（1本化 D-1） -->
+  <rect x="42" y="132" width="110" height="30" rx="5" fill="#DC2626"/>
+  <text x="52" y="151" class="txt-w">■ 切断 (接続中)</text>
+  <!-- 機器スキャン -->
+  <rect x="158" y="132" width="132" height="30" rx="5" fill="#2563EB"/>
+  <text x="168" y="151" class="txt-w">🔍 バス自動スキャン</text>
+  <!-- 機器選択ドロップダウン -->
+  <rect x="296" y="132" width="190" height="30" rx="5" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="304" y="151" class="txt">GPIB0::1 — ADCMT 7461A ▼</text>
+  <!-- *IDN? ワンクリック確認 -->
+  <rect x="492" y="132" width="98" height="30" rx="5" fill="#0D9488"/>
+  <text x="502" y="151" class="txt-w">⚡ *IDN? 確認</text>
+  <!-- オフライン模擬切替（D-5） -->
+  <rect x="596" y="132" width="132" height="30" rx="5" fill="#FEF3C7" stroke="#F59E0B"/>
+  <text x="604" y="151" class="badge" fill="#B45309">🧪 オフライン模擬: OFF</text>
+  <!-- タイミング分析（G-4） -->
+  <rect x="734" y="132" width="114" height="30" rx="5" fill="#FFFFFF" stroke="#93C5FD"/>
+  <text x="744" y="151" class="badge" fill="#1E3A8A">⏱ タイミング分析</text>
+  <!-- 設定・ログ保存（D-4集約） -->
+  <rect x="854" y="132" width="86" height="30" rx="5" fill="#FFFFFF" stroke="#64748B"/>
+  <text x="864" y="151" class="txt">⚙ 機器設定</text>
+  <rect x="946" y="132" width="134" height="30" rx="5" fill="#FFFFFF" stroke="#64748B"/>
+  <text x="954" y="151" class="txt">💾 ログ保存 / クリア ▼</text>
+
+  <!-- 初心者オンボーディングバー（初回・未接続時ガイド） -->
+  <rect x="34" y="180" width="1052" height="44" rx="6" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="48" y="198" class="sec" fill="#1D4ED8">初心者3ステップガイド:</text>
+  <rect x="200" y="188" width="232" height="26" rx="13" fill="#DCFCE7" stroke="#86EFAC"/>
+  <text x="214" y="205" class="badge" fill="#166534">✓ 1. バス自動スキャンで測定器を選択</text>
+  <rect x="442" y="188" width="236" height="26" rx="13" fill="#DCFCE7" stroke="#86EFAC"/>
+  <text x="456" y="205" class="badge" fill="#166534">✓ 2. [*IDN? 確認] で応答を確認</text>
+  <rect x="688" y="188" width="276" height="26" rx="13" fill="#DBEAFE" stroke="#60A5FA"/>
+  <text x="702" y="205" class="badge" fill="#1E40AF">▶ 3. クイック測定し Excel ステップへ貼付</text>
+  <text x="976" y="205" class="txt-sm" fill="#2563EB">非表示にする ✕</text>
+
+  <!-- 左ペイン：クイック SCPI テスト＆Excel転記（D-2統合） -->
+  <rect x="34" y="236" width="410" height="378" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="48" y="258" class="sec">クイック SCPI 送信 ＆ 応答プレビュー（D-2統合）</text>
+  <text x="48" y="274" class="txt-sm">テンプレートから選ぶだけで手動送信・数値抽出・Excel行生成が可能</text>
+
+  <!-- プリセットコマンドボタン群 -->
+  <text x="48" y="298" class="txt" style="font-weight:bold;">よく使うコマンド（測定器プリセット: ADCMT 7461A）</text>
+  <rect x="48" y="306" width="118" height="28" rx="4" fill="#E0F2FE" stroke="#38BDF8"/>
+  <text x="58" y="324" class="mono" style="font-size:11px;">*IDN? (機器確認)</text>
+  <rect x="174" y="306" width="126" height="28" rx="4" fill="#E0F2FE" stroke="#38BDF8"/>
+  <text x="184" y="324" class="mono" style="font-size:11px;">*RST (初期化)</text>
+  <rect x="308" y="306" width="122" height="28" rx="4" fill="#E0F2FE" stroke="#38BDF8"/>
+  <text x="318" y="324" class="mono" style="font-size:11px;">SYST:ERR? (異常)</text>
+
+  <rect x="48" y="342" width="184" height="28" rx="4" fill="#ECFDF5" stroke="#34D399"/>
+  <text x="58" y="360" class="mono" style="font-size:11px;">MEAS:VOLT:DC? (DC電圧)</text>
+  <rect x="240" y="342" width="190" height="28" rx="4" fill="#ECFDF5" stroke="#34D399"/>
+  <text x="250" y="360" class="mono" style="font-size:11px;">MEAS:CURR:DC? (DC電流)</text>
+
+  <!-- 手動送信入力欄 -->
+  <text x="48" y="392" class="txt" style="font-weight:bold;">送信コマンド（Query = 送信＋受信 / Write = 送信のみ）</text>
+  <rect x="48" y="400" width="268" height="30" rx="4" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="56" y="419" class="mono">MEAS:VOLT:DC?</text>
+  <rect x="322" y="400" width="52" height="30" rx="4" fill="#2563EB"/>
+  <text x="331" y="419" class="txt-w">Query</text>
+  <rect x="380" y="400" width="50" height="30" rx="4" fill="#475569"/>
+  <text x="389" y="419" class="txt-w">Write</text>
+
+  <!-- 応答パースプレビュー -->
+  <rect x="48" y="442" width="382" height="108" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="60" y="462" class="txt" style="font-weight:bold;">最新応答 ＆ 数値抽出プレビュー</text>
+  <text x="60" y="482" class="txt-sm">生テキスト:</text>
+  <text x="132" y="482" class="mono" fill="#0F766E">+5.00124E+00\r\n</text>
+  <text x="60" y="502" class="txt-sm">数値変換:</text>
+  <text x="132" y="502" class="mono" style="font-weight:bold; fill:#1D4ED8;">5.00124  (単位: V / 所要 24 ms)</text>
+  <text x="60" y="522" class="txt-sm">SRQ / STB:</text>
+  <text x="132" y="522" class="mono" fill="#475569">STB=0x00 (MAV=0, ESB=0, エラーなし)</text>
+  <rect x="60" y="530" width="358" height="1" fill="#E2E8F0"/>
+  <text x="60" y="544" class="txt-sm" fill="#15803D">✓ 正常応答 — Excel シーケンスへそのまま組み込めます</text>
+
+  <!-- Excel ステップ貼付ボタン -->
+  <rect x="48" y="562" width="234" height="36" rx="5" fill="#15803D"/>
+  <text x="62" y="584" class="txt-w">📋 Excel シーケンス行をコピー</text>
+  <rect x="290" y="562" width="140" height="36" rx="5" fill="#FFFFFF" stroke="#64748B"/>
+  <text x="304" y="584" class="txt">📝 CSV テンプレート</text>
+
+  <!-- 右ペイン：色分け通信モニター＆日本語エラーヒント -->
+  <rect x="456" y="236" width="630" height="378" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="470" y="258" class="sec">リアルタイム GPIB 通信ログ（送受信・SRQ・異常を色分け表示）</text>
+
+  <!-- フィルタチップ -->
+  <rect x="470" y="268" width="56" height="22" rx="11" fill="#1E293B"/>
+  <text x="484" y="283" class="badge" fill="#FFFFFF">すべて</text>
+  <rect x="532" y="268" width="62" height="22" rx="11" fill="#DBEAFE" stroke="#60A5FA"/>
+  <text x="544" y="283" class="badge" fill="#1E40AF">TX 送信</text>
+  <rect x="600" y="268" width="62" height="22" rx="11" fill="#DCFCE7" stroke="#4ADE80"/>
+  <text x="612" y="283" class="badge" fill="#166534">RX 受信</text>
+  <rect x="668" y="268" width="66" height="22" rx="11" fill="#FEF3C7" stroke="#FBBF24"/>
+  <text x="679" y="283" class="badge" fill="#B45309">SRQ/制御</text>
+  <rect x="740" y="268" width="62" height="22" rx="11" fill="#FEE2E2" stroke="#F87171"/>
+  <text x="752" y="283" class="badge" fill="#B91C1C">ERR 異常</text>
+  <rect x="960" y="268" width="112" height="22" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="970" y="283" class="txt-sm">☑ 自動スクロール</text>
+
+  <!-- ログ本文エリア -->
+  <rect x="470" y="298" width="602" height="218" rx="6" fill="#0F172A"/>
+  <text x="482" y="320" class="mono" style="fill:#94A3B8;">10:15:01.102</text>
+  <text x="576" y="320" class="mono" style="fill:#FBBF24; font-weight:bold;">[BUS]</text>
+  <text x="626" y="320" class="mono" style="fill:#FDE68A;">OPEN GPIB0::1::INSTR (EOI=ON, Timeout=3000ms)</text>
+
+  <text x="482" y="342" class="mono" style="fill:#94A3B8;">10:15:01.135</text>
+  <text x="576" y="342" class="mono" style="fill:#60A5FA; font-weight:bold;">[TX ]</text>
+  <text x="626" y="342" class="mono" style="fill:#E0F2FE;">*IDN?</text>
+
+  <text x="482" y="364" class="mono" style="fill:#94A3B8;">10:15:01.160</text>
+  <text x="576" y="364" class="mono" style="fill:#4ADE80; font-weight:bold;">[RX ]</text>
+  <text x="626" y="364" class="mono" style="fill:#DCFCE7;">ADCMT,7461A,12345678,A01  (25 ms)</text>
+
+  <text x="482" y="386" class="mono" style="fill:#94A3B8;">10:15:05.410</text>
+  <text x="576" y="386" class="mono" style="fill:#60A5FA; font-weight:bold;">[TX ]</text>
+  <text x="626" y="386" class="mono" style="fill:#E0F2FE;">MEAS:VOLT:DC?</text>
+
+  <text x="482" y="408" class="mono" style="fill:#94A3B8;">10:15:05.434</text>
+  <text x="576" y="408" class="mono" style="fill:#4ADE80; font-weight:bold;">[RX ]</text>
+  <text x="626" y="408" class="mono" style="fill:#DCFCE7;">+5.00124E+00  (24 ms)</text>
+
+  <text x="482" y="430" class="mono" style="fill:#94A3B8;">10:15:12.008</text>
+  <text x="576" y="430" class="mono" style="fill:#F87171; font-weight:bold;">[ERR]</text>
+  <text x="626" y="430" class="mono" style="fill:#FECACA;">EABO (Timeout 3000ms) — 測定器からの応答なし</text>
+
+  <text x="482" y="454" class="mono" style="fill:#94A3B8;">10:15:12.009</text>
+  <text x="576" y="454" class="mono" style="fill:#FBBF24; font-weight:bold;">[SRQ]</text>
+  <text x="626" y="454" class="mono" style="fill:#FDE68A;">自動復旧ヒントを表示（下部の診断パネル参照）</text>
+
+  <!-- 初心者向け 日本語エラー診断ヒントパネル -->
+  <rect x="470" y="526" width="602" height="76" rx="6" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="484" y="546" class="sec" fill="#B91C1C">⚠ エラー診断ヒント（例: EABO / タイムアウト発生時）</text>
+  <text x="484" y="564" class="txt" fill="#7F1D1D">・測定器の電源／GPIBケーブル接続、またはプライマリアドレス（PAD=1）が一致しているか確認してください。</text>
+  <text x="484" y="582" class="txt" fill="#7F1D1D">・積分時間が長い測定の場合は、機器設定の [タイムアウト] を 10000 ms に延ばすか [バス自動スキャン] を再実行してください。</text>
+
+  <!-- 下部ステータスバー -->
+  <rect x="20" y="636" width="1080" height="34" rx="0" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="36" y="657" class="txt-sm">インスタンス: P1 | ドライバ: NI-VISA (自動検出) | アドレス: GPIB0::1 (SADなし) | EOI: ON | タイムアウト: 3000 ms | 送信: 2 / 受信: 2 / 異常: 1</text>
+</svg>

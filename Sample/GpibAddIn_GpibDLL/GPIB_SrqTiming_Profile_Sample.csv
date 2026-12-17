@@ -1,0 +1,65 @@
+; ==============================================================================
+; GPIB Macro Script: SRQ / STB タイミング計測 ＆ 最適ウェイト自動提案サンプル
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
+; 対象機器: *OPC? / SRQ / SPL 同期応答時間プロファイル対象計測器 (PAD=1)
+; 準拠マニュアル: Manual/Apr/GpibAddIn/マクロスクリプト取扱説明書.Md
+; ==============================================================================
+TITLE, "GPIB_SRQ_PROFILER"
+,DEVICEBOARD, 0
+,DEVICEADDRESS1ST, 1
+,DEVICEADDRESS2ND, -1
+,DELIMITER, 1
+,EOI, true
+,SERIALSTATUS, 1, "未使用"
+,SERIALSTATUS, 2, "未使用"
+,SERIALSTATUS, 3, "エラーキューあり(EAV)"
+,SERIALSTATUS, 4, "クエスチョナブルサマリ(QUES)"
+,SERIALSTATUS, 5, "メッセージあり(MAV)"
+,SERIALSTATUS, 6, "標準イベントサマリ(ESB)"
+,SERIALSTATUS, 7, "サービスリクエスト(RQS/MSS)"
+,SERIALSTATUS, 8, "オペレーションサマリ(OPER)"
+
+; ==============================================================================
+; SRQ / OPC 同期初期化 (INIT_SRQ)
+; ==============================================================================
+COMMAND, "INIT_SRQ"
+,SEQUENCE, 10, Gpib_Open
+,SEQUENCE, 20, Gpib_Init
+,SEQUENCE, 30, Gpib_Send, "*CLS;*ESE 1;*SRE 32"
+,SEQUENCE, 40, Exit
+
+; ==============================================================================
+; *OPC? / SPL 応答時間プロファイル採取 (PROFILE_OPC)
+; ==============================================================================
+COMMAND, "PROFILE_OPC", "RESULT_DATA"
+,PARAM, "COUNT", List, "計測回数", "10", "5", "20", "50"
+,PARAM, "WAIT_MS", List, "試行ウェイト(ms)", "50", "20", "100", "200", "500"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "true", "false"
+,PARAM, "RESULT_DATA", Range, "応答ログ結果", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,PARAM, "DEBUG_OPC", Text, "デバッグ模擬応答", "+1"
+
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Param_Set, "PROFILE_OPC", "0", "LOOP_CNT"
+,SEQUENCE, #LOOP_START#, Gpib_Send, ":INIT;*OPC?"
+,SEQUENCE, 40, Gpib_DebugData, "$DEBUG_OPC$"
+,SEQUENCE, 50, Gpib_Receive
+,SEQUENCE, 60, Gpib_SPL
+,SEQUENCE, 70, Gpib_Wait, "0", 5000
+,SEQUENCE, 80, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 90, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.0f"
+,SEQUENCE, 100, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.0f"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "PROFILE_OPC", "LOOP_CNT", "1"
+,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 130, Wait, $WAIT_MS$
+,SEQUENCE, 140, Jump, #LOOP_START#
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 160, Exit
+
+; ==============================================================================
+; 通信クローズ (CLOSE)
+; ==============================================================================
+COMMAND, "CLOSE"
+,SEQUENCE, 10, Gpib_Close
+,SEQUENCE, 20, Exit

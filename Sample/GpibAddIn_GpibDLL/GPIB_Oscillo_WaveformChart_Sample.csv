@@ -1,0 +1,70 @@
+; ==============================================================================
+; GPIB Macro Script: オシロスコープ波形取得 ＆ グラフ自動描画サンプル
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
+; 対象機器: Tektronix TDS2000 相当オシロスコープ (IEEE-488.2 バイナリ / ASCII 波形)
+; 準拠マニュアル: Manual/Apr/GpibAddIn/マクロスクリプト取扱説明書.Md
+; ==============================================================================
+TITLE, "TEK_OSC_WAVE"
+,DEVICEBOARD, 0
+,DEVICEADDRESS1ST, 2
+,DEVICEADDRESS2ND, -1
+,DELIMITER, 3
+,EOI, true
+,SERIALSTATUS, 1, "未使用"
+,SERIALSTATUS, 2, "未使用"
+,SERIALSTATUS, 3, "エラーキューあり(EAV)"
+,SERIALSTATUS, 4, "クエスチョナブルサマリ(QUES)"
+,SERIALSTATUS, 5, "メッセージあり(MAV)"
+,SERIALSTATUS, 6, "標準イベントサマリ(ESB)"
+,SERIALSTATUS, 7, "サービスリクエスト(RQS/MSS)"
+,SERIALSTATUS, 8, "オペレーションサマリ(OPER)"
+
+; ==============================================================================
+; 通信オープン・初期化 (INIT)
+; ==============================================================================
+COMMAND, "INIT"
+,PARAM, "CH_INIT", List, "初期チャネル", "CH1", "CH2"
+
+,SEQUENCE, 10, Gpib_Open
+,SEQUENCE, 20, Gpib_Init
+,SEQUENCE, 30, Gpib_Send, "HEADer OFF;:DATa:SOUrce $CH_INIT$"
+,SEQUENCE, 40, Exit
+
+; ==============================================================================
+; ASCII 波形データ取得 (GET_WAVE_ASCII)
+; ==============================================================================
+COMMAND, "GET_WAVE_ASCII", "RESULT_DATA"
+,PARAM, "CHANNEL", List, "対象チャネル", "CH1", "CH2"
+,PARAM, "POINTS", List, "取得点数", "16", "64", "256"
+,PARAM, "RESULT_DATA", Range, "波形応答セル", ""
+,PARAM, "DEBUG_WAVE", Text, "模擬ASCII波形16点正弦波", "0.000,0.383,0.707,0.924,1.000,0.924,0.707,0.383,0.000,-0.383,-0.707,-0.924,-1.000,-0.924,-0.707,-0.383"
+
+,SEQUENCE, 10, Gpib_Send, ":DATa:SOUrce $CHANNEL$;:DATa:ENCdg ASCIi;:DATa:STARt 1;:DATa:STOP $POINTS$"
+,SEQUENCE, 20, Gpib_Send, ":CURVe?"
+,SEQUENCE, 30, Gpib_DebugData, "$DEBUG_WAVE$"
+,SEQUENCE, 40, Gpib_Receive
+,SEQUENCE, 50, Gpib_Wait, "0", 5000
+,SEQUENCE, 60, Set_Data, "RESULT_DATA", "R:%s"
+,SEQUENCE, 70, Exit
+
+; ==============================================================================
+; IEEE-488.2 バイナリブロック波形取得 (GET_WAVE_BINARY)
+; ==============================================================================
+COMMAND, "GET_WAVE_BINARY", "RESULT_DATA"
+,PARAM, "CHANNEL", List, "対象チャネル", "CH1", "CH2"
+,PARAM, "RESULT_DATA", Range, "バイナリ波形応答セル", ""
+,PARAM, "DEBUG_BIN", Text, "模擬IEEE-488.2ブロック", "#2160123456789ABCDEF"
+
+,SEQUENCE, 10, Gpib_Send, ":DATa:SOUrce $CHANNEL$;:DATa:ENCdg RIBinary;:DATa:WIDth 1;:CURVe?"
+,SEQUENCE, 20, Gpib_DebugData, "$DEBUG_BIN$"
+,SEQUENCE, 30, Gpib_Receive
+,SEQUENCE, 40, Gpib_Wait, "0", 5000
+,SEQUENCE, 50, Set_Data, "RESULT_DATA", "R:%s"
+,SEQUENCE, 60, Exit
+
+; ==============================================================================
+; 通信クローズ (CLOSE)
+; ==============================================================================
+COMMAND, "CLOSE"
+,SEQUENCE, 10, Gpib_Close
+,SEQUENCE, 20, Exit
