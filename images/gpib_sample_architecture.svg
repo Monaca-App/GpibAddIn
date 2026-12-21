@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 360" width="1120" height="360" font-family="'Yu Gothic UI', 'Meiryo', sans-serif">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="24" y="32" font-size="16" font-weight="bold" fill="#0f172a">GpibAddIn ＆ 仮想計測器エミュレータ システム全体連携アーキテクチャ</text>
+
+  <!-- 左: Excel サンプルブック -->
+  <rect x="24" y="54" width="270" height="282" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="24" y="54" width="270" height="32" rx="10" fill="#2563eb"/>
+  <rect x="24" y="76" width="270" height="10" fill="#2563eb"/>
+  <text x="159" y="75" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1. Excel サンプルブック (*.xlsx)</text>
+
+  <rect x="40" y="102" width="238" height="60" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="159" y="124" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">使い方シート（環境起動ボタン）</text>
+  <text x="159" y="144" font-size="11" fill="#475569" text-anchor="middle">Gpib 起動 / VisaEmulator / TermEmulator</text>
+
+  <rect x="40" y="176" width="238" height="64" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="159" y="198" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">実行シート（Start / Step / 各行実行）</text>
+  <text x="159" y="217" font-size="11" fill="#475569" text-anchor="middle">GPIB Board Open / 計測器コマンド</text>
+  <text x="159" y="232" font-size="10.5" fill="#64748b" text-anchor="middle">ループ掃引（I-V / 波形取得 / SRQ待機）</text>
+
+  <rect x="40" y="254" width="238" height="66" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="159" y="276" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="middle">測定値セル ＆ 波形グラフ自動描画</text>
+  <text x="159" y="295" font-size="11" fill="#475569" text-anchor="middle">DCV / 抵抗 / I-V 特性 / オシロ波形</text>
+
+  <!-- 中央: GpibAddIn -->
+  <rect x="374" y="54" width="316" height="282" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="374" y="54" width="316" height="32" rx="10" fill="#16a34a"/>
+  <rect x="374" y="76" width="316" height="10" fill="#16a34a"/>
+  <text x="532" y="75" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2. GpibAddIn（Excel インプロセス連携）</text>
+
+  <rect x="392" y="102" width="280" height="64" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.2"/>
+  <text x="532" y="124" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">Monaca Gpib コンソール / 解析エンジン</text>
+  <text x="532" y="143" font-size="11" fill="#475569" text-anchor="middle">SCPI 送受信・数値パース・SRQ 監視</text>
+  <text x="532" y="158" font-size="10.5" fill="#15803d" text-anchor="middle">プロファイル起動（--profile=...）対応</text>
+
+  <rect x="392" y="180" width="280" height="64" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.2"/>
+  <text x="532" y="202" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">マルチドライバ抽象化レイヤー</text>
+  <text x="532" y="221" font-size="11" fill="#475569" text-anchor="middle">CGPIB.DLL（内蔵 Sim）/ NI-488.2 / VISA</text>
+  <text x="532" y="236" font-size="10.5" fill="#64748b" text-anchor="middle">MonacaVisaEmu32.dll / TermAddIn-VISA</text>
+
+  <rect x="392" y="258" width="280" height="62" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.2"/>
+  <text x="532" y="280" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">機種別コマンド定義（CSV）</text>
+  <text x="532" y="299" font-size="11" fill="#475569" text-anchor="middle">DMM / 電源 / 電子負荷 / オシロ / スペアナ</text>
+
+  <!-- 右: 3 系統の接続先 -->
+  <rect x="770" y="54" width="326" height="282" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" filter="url(#shadow)"/>
+  <rect x="770" y="54" width="326" height="32" rx="10" fill="#ea580c"/>
+  <rect x="770" y="76" width="326" height="10" fill="#ea580c"/>
+  <text x="933" y="75" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3. 接続先（実機レス 3 方式 ＋ 実機）</text>
+
+  <rect x="788" y="98" width="290" height="58" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.2"/>
+  <text x="933" y="119" font-size="12" font-weight="bold" fill="#9a3412" text-anchor="middle">A. 内蔵シミュレーション (CGPIB.DLL)</text>
+  <text x="933" y="138" font-size="11" fill="#475569" text-anchor="middle">外部ツール不要・全 17 サンプル即時実行</text>
+
+  <rect x="788" y="166" width="290" height="54" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.2"/>
+  <text x="933" y="187" font-size="12" font-weight="bold" fill="#9a3412" text-anchor="middle">B. Monaca VisaEmulator (NamedPipe)</text>
+  <text x="933" y="205" font-size="11" fill="#475569" text-anchor="middle">VISA API 互換（GPIB0::22 等）実機レス検証</text>
+
+  <rect x="788" y="230" width="290" height="48" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.2"/>
+  <text x="933" y="250" font-size="12" font-weight="bold" fill="#9a3412" text-anchor="middle">C. TermAddIn-VISA ＋ TermEmulator</text>
+  <text x="933" y="267" font-size="11" fill="#475569" text-anchor="middle">TCP/LXI Raw (Port 5025) 経由の VISA 制御</text>
+
+  <rect x="788" y="286" width="290" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="933" y="309" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="middle">実機計測器（NI-GPIB / Keysight / CONTEC）</text>
+
+  <!-- 矢印 -->
+  <line x1="294" y1="205" x2="372" y2="205" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <text x="333" y="197" font-size="10.5" font-weight="bold" fill="#1d4ed8" text-anchor="middle">SCPI 指示</text>
+
+  <line x1="374" y1="286" x2="296" y2="286" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+  <text x="335" y="302" font-size="10.5" font-weight="bold" fill="#15803d" text-anchor="middle">測定値書戻</text>
+
+  <line x1="690" y1="127" x2="768" y2="127" stroke="#ea580c" stroke-width="2" marker-end="url(#arrowOrange)"/>
+  <line x1="690" y1="193" x2="768" y2="193" stroke="#ea580c" stroke-width="2" marker-end="url(#arrowOrange)"/>
+  <line x1="690" y1="254" x2="768" y2="254" stroke="#ea580c" stroke-width="2" marker-end="url(#arrowOrange)"/>
+  <line x1="690" y1="305" x2="768" y2="305" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrowSlate)"/>
+</svg>
