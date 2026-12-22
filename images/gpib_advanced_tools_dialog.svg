@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 480" width="790" height="480" font-family="'Meiryo UI','Yu Gothic UI','Segoe UI',sans-serif">
+  <defs>
+    <filter id="sh" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="790" height="480" fill="#F1F5F9"/>
+  <rect x="12" y="12" width="766" height="456" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#sh)"/>
+  <path d="M 22 12 L 768 12 Q 778 12 778 22 L 778 48 L 12 48 L 12 22 Q 12 12 22 12 Z" fill="url(#hdr)"/>
+  <circle cx="28" cy="30" r="6" fill="#38BDF8"/>
+  <text x="42" y="34" font-size="13.5" font-weight="bold" fill="#FFFFFF">GPIB 上級者向け計測解析ツール</text>
+  <text x="730" y="34" font-size="10.5" fill="#DBEAFE" text-anchor="end">GpibAdvancedToolsDialog</text>
+  <rect x="746" y="20" width="22" height="18" rx="3" fill="#EF4444"/>
+  <text x="757" y="33" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">×</text>
+  <rect x="28" y="58" width="182" height="28" rx="6" fill="#2563EB"/>
+  <text x="119" y="76" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">バイナリ波形 ＆ FFT</text>
+  <rect x="218" y="58" width="260" height="28" rx="6" fill="#E2E8F0"/>
+  <text x="348" y="76" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="middle">自動スイープ ＆ 2D ヒートマップ</text>
+  <rect x="486" y="58" width="169" height="28" rx="6" fill="#E2E8F0"/>
+  <text x="570.5" y="76" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="middle">通信ログ差分 ＆ 遅延</text>
+
+  <rect x="28" y="96" width="360" height="152" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="28" y="96" width="360" height="26" rx="8" fill="#DBEAFE"/>
+  <text x="40" y="113" font-size="11.5" font-weight="bold" fill="#1E40AF">■ IEEE 488.2 バイナリ波形取得 ＆ FFT 解析</text>
+  <text x="42" y="142" font-size="11" fill="#334155">• #N... Definite-Length Block 波形を自動復調</text>
+  <text x="42" y="163" font-size="11" fill="#334155">• 時間軸波形プロット＋FFT 周波数スペクトラム描画</text>
+  <text x="42" y="184" font-size="11" fill="#334155">• ピーク周波数・Vpp・Vrms・DC オフセットを自動算出</text>
+  <text x="42" y="205" font-size="11" fill="#334155">• 波形・FFT 生データを CSV へエクスポート</text>
+  <rect x="402" y="96" width="360" height="152" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <rect x="402" y="96" width="360" height="26" rx="8" fill="#DCFCE7"/>
+  <text x="414" y="113" font-size="11.5" font-weight="bold" fill="#166534">■ 自動スイープ ＆ ログ差分タイミング解析</text>
+  <text x="416" y="142" font-size="11" fill="#334155">• 1 軸 / 2 軸掃引（電圧×周波数等）の 2D ヒートマップ表示</text>
+  <text x="416" y="163" font-size="11" fill="#334155">• 基準ログ A と比較ログ B の電文差分をハイライト対比</text>
+  <text x="416" y="184" font-size="11" fill="#334155">• 応答時間 Δt (ms) の増減・ボトルネック箇所を自動抽出</text>
+  <text x="416" y="205" font-size="11" fill="#334155">• 回帰試験・ファームウェア更新前後の比較に最適</text>
+
+  <rect x="28" y="428" width="380" height="30" rx="5" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="40" y="447" font-size="11" fill="#1E40AF">オシロ波形復調・パラメータ掃引・回帰ログ比較を 1 画面に統合</text>
+  <rect x="670" y="428" width="92" height="30" rx="5" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="716" y="447" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="middle">閉じる</text>
+  <rect x="526" y="428" width="134" height="30" rx="5" fill="#FFFFFF" stroke="#94A3B8"/>
+  <text x="593" y="447" font-size="11.5" font-weight="bold" fill="#334155" text-anchor="middle">CSV エクスポート</text>
+
+</svg>
