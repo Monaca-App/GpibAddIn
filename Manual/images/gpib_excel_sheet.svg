@@ -5,16 +5,16 @@
       <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.14" />
     </filter>
     <linearGradient id="btnGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="100%" stop-color="#E2E8F0" />
+      <stop offset="0%" stop-color="#5B9BD5" />
+      <stop offset="100%" stop-color="#1F4E79" />
     </linearGradient>
     <linearGradient id="startBtnGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ECFDF5" />
-      <stop offset="100%" stop-color="#BBF7D0" />
+      <stop offset="0%" stop-color="#70AD47" />
+      <stop offset="100%" stop-color="#386620" />
     </linearGradient>
     <linearGradient id="stepBtnGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#EFF6FF" />
-      <stop offset="100%" stop-color="#BFDBFE" />
+      <stop offset="0%" stop-color="#EDB12D" />
+      <stop offset="100%" stop-color="#9E6B00" />
     </linearGradient>
     <style>
       .ui { font-family: 'Meiryo UI', 'Yu Gothic UI', 'Segoe UI', sans-serif; }
@@ -75,13 +75,13 @@
 
       <!-- A2:A3 [Start] -->
       <rect x="38" y="0" width="92" height="52" fill="#F0F0F0" stroke="#64748B" stroke-width="1" />
-      <rect x="43" y="5" width="82" height="42" rx="4" fill="url(#startBtnGrad)" stroke="#16A34A" stroke-width="1.5" />
-      <text x="84" y="31" class="ui" font-size="13" font-weight="700" fill="#14532D" text-anchor="middle">Start</text>
+      <rect x="43" y="5" width="82" height="42" rx="2" fill="url(#startBtnGrad)" stroke="#234114" stroke-width="1.5" />
+      <text x="84" y="31" class="ui" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Start</text>
 
       <!-- B2:B3 [Step] -->
       <rect x="130" y="0" width="92" height="52" fill="#F0F0F0" stroke="#64748B" stroke-width="1" />
-      <rect x="135" y="5" width="82" height="42" rx="4" fill="url(#stepBtnGrad)" stroke="#2563EB" stroke-width="1.5" />
-      <text x="176" y="31" class="ui" font-size="13" font-weight="700" fill="#1E3A8A" text-anchor="middle">Step</text>
+      <rect x="135" y="5" width="82" height="42" rx="2" fill="url(#stepBtnGrad)" stroke="#664500" stroke-width="1.5" />
+      <text x="176" y="31" class="ui" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Step</text>
 
       <!-- C2/C3 開始位置 -->
       <rect x="222" y="0" width="166" height="25" class="seq-hdr" />
@@ -121,8 +121,8 @@
       <text x="19" y="41" class="col-txt">6</text>
 
       <rect x="38" y="0" width="92" height="50" fill="#F0F0F0" stroke="#64748B" stroke-width="1" />
-      <rect x="45" y="6" width="78" height="38" rx="4" fill="url(#btnGrad)" stroke="#64748B" stroke-width="1.2" />
-      <text x="84" y="29" class="ui" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">実行</text>
+      <rect x="45" y="6" width="78" height="38" rx="2" fill="url(#btnGrad)" stroke="#12304D" stroke-width="1.5" />
+      <text x="84" y="29" class="ui" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">実行</text>
 
       <rect x="130" y="0" width="92" height="24" class="seq-hdr" />
       <text x="176" y="16" class="seq-hdr-txt">Wait(ms)</text>
@@ -163,8 +163,8 @@
       <text x="19" y="41" class="col-txt">8</text>
 
       <rect x="38" y="0" width="92" height="50" fill="#F0F0F0" stroke="#64748B" stroke-width="1" />
-      <rect x="45" y="6" width="78" height="38" rx="4" fill="url(#btnGrad)" stroke="#2563EB" stroke-width="1.5" />
-      <text x="84" y="29" class="ui" font-size="12" font-weight="700" fill="#1E3A8A" text-anchor="middle">実行</text>
+      <rect x="45" y="6" width="78" height="38" rx="2" fill="url(#btnGrad)" stroke="#12304D" stroke-width="1.5" />
+      <text x="84" y="29" class="ui" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">実行</text>
 
       <rect x="130" y="0" width="92" height="24" class="seq-hdr" />
       <text x="176" y="16" class="seq-hdr-txt">Wait(ms)</text>
@@ -208,8 +208,8 @@
       <text x="19" y="41" class="col-txt">10</text>
 
       <rect x="38" y="0" width="92" height="50" fill="#F0F0F0" stroke="#64748B" stroke-width="1" />
-      <rect x="45" y="6" width="78" height="38" rx="4" fill="url(#btnGrad)" stroke="#64748B" stroke-width="1.2" />
-      <text x="84" y="29" class="ui" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">実行</text>
+      <rect x="45" y="6" width="78" height="38" rx="2" fill="url(#btnGrad)" stroke="#12304D" stroke-width="1.5" />
+      <text x="84" y="29" class="ui" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">実行</text>
 
       <rect x="130" y="0" width="92" height="24" class="seq-hdr" />
       <text x="176" y="16" class="seq-hdr-txt">Wait(ms)</text>
@@ -251,8 +251,8 @@
       <text x="19" y="41" class="col-txt">12</text>
 
       <rect x="38" y="0" width="92" height="50" fill="#F0F0F0" stroke="#64748B" stroke-width="1" />
-      <rect x="45" y="6" width="78" height="38" rx="4" fill="url(#btnGrad)" stroke="#64748B" stroke-width="1.2" />
-      <text x="84" y="29" class="ui" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">実行</text>
+      <rect x="45" y="6" width="78" height="38" rx="2" fill="url(#btnGrad)" stroke="#12304D" stroke-width="1.5" />
+      <text x="84" y="29" class="ui" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">実行</text>
 
       <rect x="130" y="0" width="92" height="24" class="seq-hdr" />
       <text x="176" y="16" class="seq-hdr-txt">Wait(ms)</text>

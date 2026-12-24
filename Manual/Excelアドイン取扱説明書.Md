@@ -377,3 +377,9 @@ GPIB (IEEE-488) バスを介した計測器・電源・オシロスコープ制�
     *   [ファイル読込 (`Read_File`)](./Core/File/Read_File.Md) / [ファイル書込 (`Write_File`)](./Core/File/Write_File.Md) / [ファイル追記 (`Append_File`)](./Core/File/Append_File.Md) / [行読込 (`Read_Line`)](./Core/File/Read_Line.Md) / [行書込 (`Write_Line`)](./Core/File/Write_Line.Md)
 *   **透過ポート通信制御（`Core\Port`：全 4 コマンド ※TermAddIn 専用・GpibAddIn 非対応）**:
     *   [ポート文字列送信 (`PortSend`)](./Core/Port/PortSend.Md) / [CR終端送信 (`SendCR`)](./Core/Port/SendCR.Md) / [ポート応答受信 (`PortReceive`)](./Core/Port/PortReceive.Md) / [ポートクエリ送受信 (`PortQuery`)](./Core/Port/PortQuery.Md)
+
+---
+
+### シートボタン方式（セル内ハイパーリンク標準・ActiveX 非依存）
+
+新規配置および配布サンプルの実行ボタン（`Start` / `Step` / `実行` / 環境起動）は ActiveX コントロールを使用しない **セル内ハイパーリンク方式** で動作します（Excel で ActiveX が無効化された環境でも動作します）。旧版の ActiveX ボタンを含むブックは、リボンの「スタイル適用 / ボタン整列」からワンクリックで新方式へ一括移行できます。

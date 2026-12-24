@@ -1,6 +1,10 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="980" height="550" viewBox="0 0 980 550">
   <defs>
+    <linearGradient id="envBtnGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9B60CC" />
+      <stop offset="100%" stop-color="#56237E" />
+    </linearGradient>
     <style>
       .ui { font-family: 'Yu Gothic UI', 'Meiryo UI', 'Segoe UI', sans-serif; }
       .mono { font-family: 'Consolas', 'Segoe UI', monospace; }
@@ -8,9 +12,9 @@
       .val-cell { fill: #FFFFFF; stroke: #BFBFBF; stroke-width: 1; }
       .grid-cell { fill: #FFFFFF; stroke: #E2E8F0; stroke-width: 1; }
       .col-hdr { fill: #F1F5F9; stroke: #CBD5E1; stroke-width: 1; }
-      .btn-env { fill: #E0F2FE; stroke: #0284C7; stroke-width: 1.5; rx: 4; }
-      .btn-start { fill: #DCFCE7; stroke: #16A34A; stroke-width: 1.5; rx: 4; }
-      .btn-step { fill: #FEF9C3; stroke: #CA8A04; stroke-width: 1.5; rx: 4; }
+      .btn-env { fill: url(#envBtnGrad); stroke: #361452; stroke-width: 1.5; rx: 2; }
+      .btn-start { fill: #70AD47; stroke: #234114; stroke-width: 1.5; rx: 2; }
+      .btn-step { fill: #EDB12D; stroke: #664500; stroke-width: 1.5; rx: 2; }
     </style>
   </defs>
 
@@ -105,7 +109,7 @@
     <!-- ブロック 1: TermEmulator (MonacaBtn_EnvE_*) -->
     <rect x="40" y="24" width="160" height="48" class="hdr-cell" />
     <rect x="46" y="30" width="148" height="36" class="btn-env" />
-    <text x="120" y="52" class="ui" font-size="11.5" font-weight="700" fill="#0369A1" text-anchor="middle">Emulator起動</text>
+    <text x="120" y="52" class="ui" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Emulator起動</text>
     <rect x="200" y="24" width="130" height="24" class="hdr-cell" /><text x="265" y="40" class="ui" font-size="10.5" font-weight="700" fill="#1E293B" text-anchor="middle">オプション</text>
     <rect x="200" y="48" width="130" height="24" class="val-cell" /><text x="265" y="64" class="ui" font-size="10" fill="#94A3B8" text-anchor="middle">(空欄可)</text>
     <rect x="330" y="24" width="610" height="24" class="hdr-cell" /><text x="635" y="40" class="ui" font-size="10.5" font-weight="700" fill="#1E293B" text-anchor="middle">ロードファイル (+連結)  [MonacaBtn_EnvE_*]</text>
@@ -114,7 +118,7 @@
     <!-- ブロック 2: TermAddIn (MonacaBtn_EnvT_*) -->
     <rect x="40" y="72" width="160" height="48" class="hdr-cell" />
     <rect x="46" y="78" width="148" height="36" class="btn-env" />
-    <text x="120" y="100" class="ui" font-size="11.5" font-weight="700" fill="#0369A1" text-anchor="middle">Term起動</text>
+    <text x="120" y="100" class="ui" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Term起動</text>
     <rect x="200" y="72" width="130" height="24" class="hdr-cell" /><text x="265" y="88" class="ui" font-size="10.5" font-weight="700" fill="#1E293B" text-anchor="middle">オプション</text>
     <rect x="200" y="96" width="130" height="24" class="val-cell" /><text x="265" y="112" class="mono" font-size="10.5" fill="#0F172A" text-anchor="middle">P1</text>
     <rect x="330" y="72" width="610" height="24" class="hdr-cell" /><text x="635" y="88" class="ui" font-size="10.5" font-weight="700" fill="#1E293B" text-anchor="middle">ロードファイル (+連結)  [MonacaBtn_EnvT_*]</text>
@@ -123,7 +127,7 @@
     <!-- ブロック 3: GpibAddIn (MonacaBtn_EnvG_*) -->
     <rect x="40" y="120" width="160" height="48" class="hdr-cell" />
     <rect x="46" y="126" width="148" height="36" class="btn-env" />
-    <text x="120" y="148" class="ui" font-size="11.5" font-weight="700" fill="#0369A1" text-anchor="middle">GPIB起動</text>
+    <text x="120" y="148" class="ui" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">GPIB起動</text>
     <rect x="200" y="120" width="130" height="24" class="hdr-cell" /><text x="265" y="136" class="ui" font-size="10.5" font-weight="700" fill="#1E293B" text-anchor="middle">オプション</text>
     <rect x="200" y="144" width="130" height="24" class="val-cell" /><text x="265" y="160" class="ui" font-size="10" fill="#94A3B8" text-anchor="middle">(空欄可)</text>
     <rect x="330" y="120" width="610" height="24" class="hdr-cell" /><text x="635" y="136" class="ui" font-size="10.5" font-weight="700" fill="#1E293B" text-anchor="middle">ロードファイル (+連結)  [MonacaBtn_EnvG_*]</text>
@@ -132,7 +136,7 @@
     <!-- ブロック 4: DB制御 (DBAddIn EnvD / DbEmulator EnvB) -->
     <rect x="40" y="168" width="160" height="48" class="hdr-cell" />
     <rect x="46" y="174" width="148" height="36" class="btn-env" />
-    <text x="120" y="196" class="ui" font-size="11" font-weight="700" fill="#0369A1" text-anchor="middle">DB / DbEmu起動</text>
+    <text x="120" y="196" class="ui" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">DB / DbEmu起動</text>
     <rect x="200" y="168" width="130" height="24" class="hdr-cell" /><text x="265" y="184" class="ui" font-size="10.5" font-weight="700" fill="#1E293B" text-anchor="middle">オプション</text>
     <rect x="200" y="192" width="130" height="24" class="val-cell" /><text x="265" y="208" class="ui" font-size="10" fill="#94A3B8" text-anchor="middle">(空欄可)</text>
     <rect x="330" y="168" width="610" height="24" class="hdr-cell" /><text x="635" y="184" class="ui" font-size="10.5" font-weight="700" fill="#1E293B" text-anchor="middle">ロードファイル (+連結)  [MonacaBtn_EnvD_* / EnvB_*]</text>
@@ -141,7 +145,7 @@
     <!-- ブロック 5: Vision制御 (VisionAddIn EnvV / VisionEmulator EnvI) -->
     <rect x="40" y="216" width="160" height="48" class="hdr-cell" />
     <rect x="46" y="222" width="148" height="36" class="btn-env" />
-    <text x="120" y="244" class="ui" font-size="10.5" font-weight="700" fill="#0369A1" text-anchor="middle">Vision / VisionEmu起動</text>
+    <text x="120" y="244" class="ui" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Vision / VisionEmu起動</text>
     <rect x="200" y="216" width="130" height="24" class="hdr-cell" /><text x="265" y="232" class="ui" font-size="10.5" font-weight="700" fill="#1E293B" text-anchor="middle">オプション</text>
     <rect x="200" y="240" width="130" height="24" class="val-cell" /><text x="265" y="256" class="ui" font-size="10" fill="#94A3B8" text-anchor="middle">(空欄可)</text>
     <rect x="330" y="216" width="610" height="24" class="hdr-cell" /><text x="635" y="232" class="ui" font-size="10.5" font-weight="700" fill="#1E293B" text-anchor="middle">ロードファイル (+連結)  [MonacaBtn_EnvV_* / EnvI_*]</text>
