@@ -1,77 +1,61 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 340" width="1040" height="340" font-family="Segoe UI, Meiryo, sans-serif">
-  <rect width="1040" height="340" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="0" y="0" width="1040" height="34" rx="8" fill="#185c37"/>
-  <rect x="0" y="20" width="1040" height="14" fill="#185c37"/>
-  <text x="18" y="22" fill="#ffffff" font-size="13" font-weight="700">Microsoft Excel (.xlsx) — GpibAddIn リボン構成（共通ツール 8 ボタン統合）</text>
-  <rect x="0" y="34" width="1040" height="28" fill="#eef2f6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 340" width="1080" height="340" font-family="Segoe UI, Meiryo, sans-serif">
+  <rect width="1080" height="340" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="1080" height="34" rx="8" fill="#185c37"/>
+  <rect x="0" y="20" width="1080" height="14" fill="#185c37"/>
+  <text x="18" y="22" fill="#ffffff" font-size="13" font-weight="700">Microsoft Excel (.xlsx) — GpibAddIn リボン構成（共通ツール 11 ボタン統合）</text>
+  <rect x="0" y="34" width="1080" height="28" fill="#eef2f6"/>
   <text x="20" y="53" fill="#475569" font-size="12">ファイル</text>
   <text x="82" y="53" fill="#475569" font-size="12">ホーム</text>
   <text x="138" y="53" fill="#475569" font-size="12">挿入</text>
   <rect x="184" y="37" width="84" height="25" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
   <text x="198" y="54" fill="#185c37" font-size="12" font-weight="700">アドイン</text>
-  <rect x="0" y="62" width="1040" height="118" fill="#ffffff" stroke="#cbd5e1"/>
-  <!-- 共通ツール (8ボタン統合・導入済み限定有効化) -->
-  <rect x="10" y="70" width="548" height="102" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="284" y="165" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">① ツール（全製品共通・8ボタン統合／導入済みアドインのみ有効）</text>
-  <rect x="18" y="80" width="62" height="68" rx="4" fill="#dbeafe" stroke="#2563eb"/>
-  <text x="49" y="112" text-anchor="middle" fill="#1e40af" font-size="10" font-weight="700">ツール</text>
-  <text x="49" y="128" text-anchor="middle" fill="#1e40af" font-size="10" font-weight="700">起動</text>
-  <rect x="85" y="80" width="62" height="68" rx="4" fill="#e0f2fe" stroke="#0284c7"/>
-  <text x="116" y="112" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">スタイル</text>
-  <text x="116" y="128" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">保存</text>
-  <rect x="152" y="80" width="62" height="68" rx="4" fill="#dcfce7" stroke="#16a34a"/>
-  <text x="183" y="112" text-anchor="middle" fill="#15803d" font-size="10" font-weight="700">Start</text>
-  <text x="183" y="128" text-anchor="middle" fill="#15803d" font-size="9.5">ボタン配置</text>
-  <rect x="219" y="80" width="62" height="68" rx="4" fill="#2563eb"/>
-  <text x="250" y="112" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">コマンド</text>
-  <text x="250" y="128" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">配置</text>
-  <rect x="286" y="80" width="62" height="68" rx="4" fill="#ede9fe" stroke="#7c3aed"/>
-  <text x="317" y="112" text-anchor="middle" fill="#5b21b6" font-size="10" font-weight="700">環境起動</text>
-  <text x="317" y="128" text-anchor="middle" fill="#5b21b6" font-size="10" font-weight="700">配置</text>
-  <rect x="353" y="80" width="62" height="68" rx="4" fill="#fee2e2" stroke="#dc2626"/>
-  <text x="384" y="112" text-anchor="middle" fill="#b91c1c" font-size="9.5" font-weight="700">シーケンス</text>
-  <text x="384" y="128" text-anchor="middle" fill="#b91c1c" font-size="10" font-weight="700">削除</text>
-  <rect x="420" y="80" width="62" height="68" rx="4" fill="#e0e7ff" stroke="#4f46e5"/>
-  <text x="451" y="112" text-anchor="middle" fill="#4338ca" font-size="10" font-weight="700">スタイル</text>
-  <text x="451" y="128" text-anchor="middle" fill="#4338ca" font-size="10" font-weight="700">適用</text>
-  <rect x="487" y="80" width="64" height="68" rx="4" fill="#f3e8ff" stroke="#9333ea"/>
-  <text x="519" y="112" text-anchor="middle" fill="#7e22ce" font-size="9.5" font-weight="700">テレメトリ</text>
-  <text x="519" y="128" text-anchor="middle" fill="#7e22ce" font-size="10" font-weight="700">分析</text>
-  <!-- 製品専用グループ -->
-  <rect x="568" y="70" width="156" height="102" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
-  <text x="646" y="165" text-anchor="middle" fill="#0284c7" font-size="11" font-weight="700">② GPIB制御（専用 2 ボタン）</text>
-  <rect x="576" y="80" width="66" height="68" rx="4" fill="#dcfce7" stroke="#16a34a"/>
-  <text x="609" y="112" text-anchor="middle" fill="#15803d" font-size="10" font-weight="700">サンプル</text>
-  <text x="609" y="128" text-anchor="middle" fill="#15803d" font-size="10" font-weight="700">シート</text>
-  <rect x="648" y="80" width="66" height="68" rx="4" fill="#fef3c7" stroke="#d97706"/>
-  <text x="681" y="112" text-anchor="middle" fill="#b45309" font-size="10" font-weight="700">同期</text>
-  <text x="681" y="128" text-anchor="middle" fill="#b45309" font-size="10" font-weight="700">スイープ</text>
-  <!-- 右側ガイドカード -->
-  <rect x="790" y="70" width="238" height="252" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
-  <rect x="790" y="70" width="238" height="28" rx="6" fill="#0f766e"/>
-  <text x="802" y="89" fill="#ffffff" font-size="11" font-weight="700">④ GpibAddIn 統合操作</text>
-  <rect x="802" y="108" width="214" height="42" rx="4" fill="#f0fdfa" stroke="#14b8a6"/>
-  <text x="909" y="126" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="700">3 層コマンド統一 ＆ 導入済み限定</text>
-  <text x="909" y="142" text-anchor="middle" fill="#115e59" font-size="9.5">CSV / 製品プリミティブ / Core 24件</text>
-  <text x="800" y="172" fill="#334155" font-size="10.5">• ツール起動から Monaca GPIB 表示</text>
-  <text x="800" y="192" fill="#334155" font-size="10.5">• コマンド配置で全 GPIB / Core 直接配置</text>
-  <text x="800" y="212" fill="#334155" font-size="10.5">• CSV なしの単発測定にも対応</text>
-  <text x="800" y="232" fill="#334155" font-size="10.5">• 環境起動配置で GPIB / VisaEmulator</text>
-  <text x="800" y="252" fill="#334155" font-size="10.5">• シングルインスタンス保護で安全運用</text>
-  <rect x="802" y="295" width="214" height="19" rx="3" fill="#eff6ff" stroke="#93c5fd"/>
-  <text x="909" y="308" text-anchor="middle" fill="#1d4ed8" font-size="9.5" font-weight="700">インプロセス統合アーキテクチャ</text>
-  <!-- 下部制御ブロック説明 -->
-  <rect x="10" y="194" width="770" height="128" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="24" y="218" fill="#0f172a" font-size="12" font-weight="700">③ セル内ハイパーリンク方式 4 列制御ブロック ＆ 2 行 1 ステップ構成（ActiveX・VBA 不要）</text>
-  <rect x="24" y="232" width="110" height="32" fill="#3B7A57" stroke="#1E462F"/>
-  <text x="79" y="253" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Start</text>
-  <rect x="134" y="232" width="110" height="32" fill="#B87333" stroke="#7A491B"/>
-  <text x="189" y="253" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Step</text>
-  <rect x="244" y="232" width="150" height="32" fill="#f8fafc" stroke="#94a3b8"/>
-  <text x="319" y="253" text-anchor="middle" fill="#334155" font-size="11">開始位置: C6</text>
-  <rect x="394" y="232" width="150" height="32" fill="#fef9c3" stroke="#ca8a04"/>
-  <text x="469" y="253" text-anchor="middle" fill="#854d0e" font-size="11">現在位置: C6</text>
-  <text x="24" y="290" fill="#475569" font-size="11">※ 複数アドイン同時導入時も共通「ツール」8 ボタンへ自動統合され、導入済みアドインのみ有効化されます。</text>
-  <text x="24" y="308" fill="#475569" font-size="11">※ コマンド配置ピッカーからミニシーケンス CSV・製品プリミティブ・Core 共通コマンドを横断配置できます。</text>
+  <rect x="0" y="62" width="1080" height="122" fill="#ffffff" stroke="#cbd5e1"/>
+  <!-- 共通ツール (11ボタン統合・導入済み限定有効化) -->
+  <rect x="10" y="70" width="738" height="106" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="379" y="168" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">① ツール（全製品共通・11ボタン統合／導入済みアドインのみ有効）</text>
+  <rect x="18" y="80" width="60" height="68" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="48" y="111" text-anchor="middle" fill="#1e40af" font-size="9.5" font-weight="700">ツール</text>
+  <text x="48" y="127" text-anchor="middle" fill="#1e40af" font-size="9.5" font-weight="700">起動</text>
+  <rect x="84" y="80" width="60" height="68" rx="4" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="114" y="111" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">スタイル</text>
+  <text x="114" y="127" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">保存</text>
+  <rect x="150" y="80" width="60" height="68" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="180" y="111" text-anchor="middle" fill="#15803d" font-size="9.5" font-weight="700">Start</text>
+  <text x="180" y="127" text-anchor="middle" fill="#15803d" font-size="9.5" font-weight="700">ボタン配置</text>
+  <rect x="216" y="80" width="60" height="68" rx="4" fill="#2563eb" stroke="#1d4ed8"/>
+  <text x="246" y="111" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">コマンド</text>
+  <text x="246" y="127" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">配置</text>
+  <rect x="282" y="80" width="60" height="68" rx="4" fill="#e0e7ff" stroke="#4f46e5"/>
+  <text x="312" y="111" text-anchor="middle" fill="#3730a3" font-size="9.5" font-weight="700">シート</text>
+  <text x="312" y="127" text-anchor="middle" fill="#3730a3" font-size="9.5" font-weight="700">作成</text>
+  <rect x="348" y="80" width="60" height="68" rx="4" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="378" y="111" text-anchor="middle" fill="#5b21b6" font-size="9.5" font-weight="700">環境起動</text>
+  <text x="378" y="127" text-anchor="middle" fill="#5b21b6" font-size="9.5" font-weight="700">配置</text>
+  <rect x="414" y="80" width="60" height="68" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="444" y="111" text-anchor="middle" fill="#b91c1c" font-size="9.5" font-weight="700">シーケンス</text>
+  <text x="444" y="127" text-anchor="middle" fill="#b91c1c" font-size="9.5" font-weight="700">削除</text>
+  <rect x="480" y="80" width="60" height="68" rx="4" fill="#e0e7ff" stroke="#4f46e5"/>
+  <text x="510" y="111" text-anchor="middle" fill="#4338ca" font-size="9.5" font-weight="700">スタイル</text>
+  <text x="510" y="127" text-anchor="middle" fill="#4338ca" font-size="9.5" font-weight="700">適用</text>
+  <rect x="546" y="80" width="60" height="68" rx="4" fill="#d1fae5" stroke="#059669"/>
+  <text x="576" y="111" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="700">管理図</text>
+  <text x="576" y="127" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="700">生成</text>
+  <rect x="612" y="80" width="60" height="68" rx="4" fill="#f3e8ff" stroke="#9333ea"/>
+  <text x="642" y="111" text-anchor="middle" fill="#7e22ce" font-size="9.5" font-weight="700">テレメトリ</text>
+  <text x="642" y="127" text-anchor="middle" fill="#7e22ce" font-size="9.5" font-weight="700">分析</text>
+  <rect x="678" y="80" width="60" height="68" rx="4" fill="#fef3c7" stroke="#d97706"/>
+  <text x="708" y="111" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="700">Seq</text>
+  <text x="708" y="127" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="700">Analyzer</text>
+  <rect x="760" y="70" width="308" height="106" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="914" y="168" text-anchor="middle" fill="#16a34a" font-size="10.5" font-weight="700">② GPIB制御（専用 1 ボタン）</text>
+  <rect x="872" y="80" width="84" height="68" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="914" y="111" text-anchor="middle" fill="#15803d" font-size="10" font-weight="700">同期</text>
+  <text x="914" y="127" text-anchor="middle" fill="#15803d" font-size="10" font-weight="700">スイープ</text>
+  <rect x="16" y="198" width="1048" height="126" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="30" y="222" fill="#0f172a" font-size="12" font-weight="700">共通「ツール」11 ボタン構成のポイント（ActiveX 非依存・.xlsx 標準）</text>
+  <text x="30" y="246" fill="#334155" font-size="11">・①「ツール起動 / コマンド配置 / シート作成 / 環境起動配置」は導入済みアドインのみ有効（未導入製品は非表示）。</text>
+  <text x="30" y="268" fill="#334155" font-size="11">・②「GPIB制御」は GPIB 固有の「同期スイープ」のみへ集約。サンプルシート作成は①「シート作成」へ統合。</text>
+  <text x="30" y="290" fill="#334155" font-size="11">・「管理図生成」は選択した数値列から全製品共通で SPC 管理図を生成。「SeqAnalyzer」は現在ブック連携で仕様書・報告書作成を起動。</text>
+  <text x="30" y="310" fill="#64748b" font-size="10">※ 複数アドイン共存時、①「ツール」グループは先頭ロードされたアドインのみが 1 回だけ描画します。</text>
 </svg>
